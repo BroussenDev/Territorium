@@ -5,6 +5,12 @@
 OpenFront is licensed under AGPL-3.0.  
 See [Contributors](https://github.com/openfrontio/OpenFrontIO/graphs/contributors) for code contributors.
 
+## Art
+
+### Docmation
+
+The Territorium logo, visual identity and the in-game icons (buildings, units and interface) were designed by Docmation.
+
 ## Map Data
 
 ### OpenStreetMap
