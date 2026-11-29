@@ -28,6 +28,7 @@ import { QuickChatExecution } from "./QuickChatExecution";
 import { RetreatExecution } from "./RetreatExecution";
 import { SetCapitalExecution } from "./SetCapitalExecution";
 import { SpawnExecution } from "./SpawnExecution";
+import { SpawnTimerExecution } from "./SpawnTimerExecution";
 import { TargetPlayerExecution } from "./TargetPlayerExecution";
 import { TransportShipExecution } from "./TransportShipExecution";
 import { TribeSpawner } from "./TribeSpawner";
@@ -168,6 +169,10 @@ export class Executor {
       numTribes,
       this.purchasedTribeNames,
     );
+  }
+
+  spawnTimer(): SpawnTimerExecution {
+    return new SpawnTimerExecution(this.gameID);
   }
 
   spawnPlayers(): SpawnExecution[] {

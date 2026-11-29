@@ -5,7 +5,6 @@ import { Executor } from "./execution/ExecutionManager";
 import { NationsModeExecution } from "./execution/NationsModeExecution";
 import { ObjectiveExecution } from "./execution/ObjectiveExecution";
 import { RecomputeRailClusterExecution } from "./execution/RecomputeRailClusterExecution";
-import { SpawnTimerExecution } from "./execution/SpawnTimerExecution";
 import { SurvivalExecution } from "./execution/SurvivalExecution";
 import { WinCheckExecution } from "./execution/WinCheckExecution";
 import {
@@ -174,7 +173,7 @@ export class GameRunner {
 
   init() {
     if (this.game.config().gameConfig().gameType !== GameType.Singleplayer) {
-      this.game.addExecution(new SpawnTimerExecution());
+      this.game.addExecution(this.execManager.spawnTimer());
     }
     if (this.game.config().spawnNations()) {
       this.game.addExecution(...this.execManager.nationExecutions());

@@ -34,6 +34,9 @@ export class SpawnExecution implements Execution {
     // callers (PlayerSpawner, NationExecution) are trusted and place players
     // deliberately, including at the end of the spawn phase; a client may not.
     private fromIntent: boolean = false,
+    // The end-of-phase placement (SpawnTimerExecution): a no-op for a player
+    // who has spawned in the meantime, so it never moves a real pick.
+    private onlyIfUnspawned: boolean = false,
   ) {
     this.random = new PseudoRandom(
       simpleHash(playerInfo.id) + simpleHash(gameID),
@@ -60,6 +63,9 @@ export class SpawnExecution implements Execution {
     let player: Player | null = null;
     if (this.mg.hasPlayer(this.playerInfo.id)) {
       player = this.mg.player(this.playerInfo.id);
+      if (this.onlyIfUnspawned && player.hasSpawned()) {
+        return;
+      }
     } else {
       player = this.mg.addPlayer(this.playerInfo);
     }
