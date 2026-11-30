@@ -59,6 +59,12 @@ export interface SteamMicroTxnBridge {
   // The dialog can be approved before anything subscribes, so approvals queue
   // up. Draining is destructive.
   consumePending(): Promise<MicroTxnAuthorization[]>;
+  // Shells from 0.2.15: puts the overlay's surface on screen and resolves
+  // once Steam can draw on it. Steam opens its purchase dialog the moment
+  // the order starts, so this runs before the checkout.
+  prepareOverlay?(): Promise<boolean>;
+  // Hides that surface again when no purchase wait follows.
+  releaseOverlay?(): void;
 }
 
 // window.openfrontDesktop is declared `unknown` by DesktopShell.ts (kept loose
@@ -437,10 +443,15 @@ async function runPurchase(
   request: PurchaseRequest,
   navigate: (url: string) => void,
 ): Promise<PurchaseOutcome> {
+  const steamBridge = provider === "steam" ? steamMicroTxn() : null;
+  if (steamBridge?.prepareOverlay) await steamBridge.prepareOverlay();
   const result = await createPaymentsCheckout({
     provider,
     ...request,
   } as PaymentsCheckoutRequest);
+  if (!result.ok || result.data.handoff !== "client_overlay") {
+    steamBridge?.releaseOverlay?.();
+  }
   if (!result.ok) return checkoutError(result);
 
   const { handoff, redirectUrl, orderId } = result.data;

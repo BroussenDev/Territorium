@@ -348,6 +348,25 @@ describe("startPurchase — redirect handoff", () => {
 });
 
 describe("startPurchase — Steam overlay handoff", () => {
+  it("readies the overlay before the order starts, and releases it when no wait follows", async () => {
+    const shell = installShell();
+    const order: string[] = [];
+    (shell.bridge as any).prepareOverlay = vi.fn(async () => {
+      order.push("prepare");
+      return true;
+    });
+    (shell.bridge as any).releaseOverlay = vi.fn();
+    checkoutMock.mockImplementation(async () => {
+      order.push("checkout");
+      return { ok: false, status: 500, error: "server_error" } as any;
+    });
+
+    await startPurchase(PACK, { navigate });
+
+    expect(order).toEqual(["prepare", "checkout"]);
+    expect((shell.bridge as any).releaseOverlay).toHaveBeenCalled();
+  });
+
   it("finalizes with the INTERNAL order id once Steam reports authorization", async () => {
     const shell = installShell();
     checkoutMock.mockResolvedValue(okOverlay("1234"));
