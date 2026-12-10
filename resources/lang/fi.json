@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Aloita maksullinen {tier} -tilaus nyt? Ilmainen pääsysi päättyy välittömästi: {days, plural, one {# päivää jäljellä} other {# päivää on jäljellä}} ei palauteta eikä lisätty maksettuun aikaan.",
     "confirm_subscribe_over_grant_no_days": "Aloita maksullinen {tier} -tilaus nyt? Ilmainen käyttösi päättyy välittömästi, eikä siihen jäljellä olevaa aikaa palauteta eikä sitä lisätä maksettuun aikaan.",
     "confirm_tier_change_steam": "Tilaa {tier} nyt? Uusi tasosi alkaa heti täydellä hinnalla, eikä kuluvan kuukauden loppuosaa hyvitetä.",
-    "confirm_tier_switch_currency": "Vaihdetaanko numeroon {tier}? Uusi 30 päivän jakso alkaa nyt ja nykyisen tilauksesi jäljellä olevat päivät menetetään.",
+    "confirm_tier_switch_currency": "Vaihdetaanko tasoon {tier}? Uusi 30 päivän jakso alkaa nyt.",
     "confirm_upgrade": "Päivitä numeroon {tier}? Sinulta veloitetaan nyt suhteellinen erotus.",
     "cosmetics": "Kosmetiikka",
     "crowns": "Kruunuja",
     "currency_pack_purchase_success": "Valuuttapaketin osto onnistui!",
     "custom_amount": "Valitse Summa",
     "custom_currency_purchase_success": "Smaragdiostos onnistui!",
+    "days_carried_over": "+{days} päivää siirretty",
+    "days_converted_note": "Jäljellä olevat päiväsi muunnetaan uudelle tasolle.",
     "editions": {
       "content": "Sisältö",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Vaihda Salvo-tilaa",
     "preview_skin_colors": "Ihon värit",
     "preview_team_colors": "Joukkueen värit",
-    "price_per_month": "/kk",
+    "price_per_month": "/ 30 päivää",
     "purchase_currency": "Osta {currency}",
     "purchase_failed": "Osto epäonnistui. Yritä uudelleen.",
     "purchase_pending": "Ostostasi käsitellään edelleen. Se näkyy tililläsi pian – tarkista tilaushistoriasi, jos se ei näy.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Herra",
     "souverain": "Suvereeni",
     "vassal": "Vasalli"
+  },
+  "support_replies": {
+    "mark_read": "Merkitse luetuksi",
+    "open": "Avaa pyyntöni",
+    "title": "Tiimi vastasi pyyntöösi {ref}",
+    "title_many": "Tiimi vastasi {count} pyyntöösi"
   },
   "survival_lobby": {
     "description": "Selviytymisen säännöt ovat kaikille samat: valitse kartta, kutsu ystäväsi ja aloita, kun olette valmiita. Voit myös pelata yksin.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideat ja tiekartta",
       "links": "Uusi Linkit-ikkuna kokoaa yhteen ohjekeskuksen, wikin, palvelimien tilan, tulostaulut, kehittäjien API:n, lehdistöpaketin ja Discordin.",
       "links_title": "Kaikki Territorium-linkit"
+    },
+    "v0_1_186": {
+      "support_replies": "Tiimin vastaukset tukipyyntöihisi näkyvät nyt valikossa, ja painikkeella avaat pyyntösi.",
+      "support_replies_title": "Tukivastaukset pelissä",
+      "tier_change": "Kun vaihdat tilaustasoa, jäljellä olevat päiväsi muunnetaan uudelle tasolle sen sijaan, että ne menetettäisiin.",
+      "tier_change_title": "Reilummat tilausmuutokset",
+      "video_legend": "Pelin lopun video näyttää nyt viisi parasta pelaajaa nimineen ja maa-alueen osuuksineen, päivittyen pelin edetessä. Oma rivisi on korostettu.",
+      "video_legend_title": "Selite videossa"
     }
   },
   "win_modal": {

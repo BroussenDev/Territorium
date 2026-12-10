@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Starta en betald {tier}-prenumeration nu? Din kostnadsfria tillgång upphör omedelbart: {days, plural, one {# dag kvar på den är} other {# dagar kvar på den}} återbetalas inte och läggs inte till din betalda tid.",
     "confirm_subscribe_over_grant_no_days": "Starta en betald {tier}-prenumeration nu? Din kostnadsfria åtkomst upphör omedelbart, och tiden som är kvar på den återbetalas inte och läggs inte till din betalda tid.",
     "confirm_tier_change_steam": "Prenumerera på {tier} nu? Din nya nivå börjar omedelbart till fullt pris, och resten av din nuvarande månad återbetalas inte.",
-    "confirm_tier_switch_currency": "Byta till {tier}? En ny 30-dagarsperiod börjar nu och dagarna kvar på ditt nuvarande abonnemang går förlorade.",
+    "confirm_tier_switch_currency": "Byta till {tier}? En ny period på 30 dagar börjar nu.",
     "confirm_upgrade": "Uppgradera till {tier}? Du kommer att debiteras den proportionella skillnaden nu.",
     "cosmetics": "Kosmetika",
     "crowns": "Kronor",
     "currency_pack_purchase_success": "Valutapaketköpet lyckades!",
     "custom_amount": "Välj Belopp",
     "custom_currency_purchase_success": "Smaragdköpet lyckades!",
+    "days_carried_over": "+{days} dagar överförda",
+    "days_converted_note": "Dina återstående dagar omvandlas till den nya nivån.",
     "editions": {
       "content": "Innehåll",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Växla Salvo-läge",
     "preview_skin_colors": "Hudfärger",
     "preview_team_colors": "Lagfärger",
-    "price_per_month": "/mån",
+    "price_per_month": "/ 30 dagar",
     "purchase_currency": "Köp {currency}",
     "purchase_failed": "Köpet misslyckades. Försök igen.",
     "purchase_pending": "Ditt köp bearbetas fortfarande. Den kommer att dyka upp på ditt konto inom kort – kontrollera din beställningshistorik om den inte gör det.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Lord",
     "souverain": "Suverän",
     "vassal": "Vasall"
+  },
+  "support_replies": {
+    "mark_read": "Markera som läst",
+    "open": "Öppna mina ärenden",
+    "title": "Teamet har svarat på ditt ärende {ref}",
+    "title_many": "Teamet har svarat på {count} av dina ärenden"
   },
   "survival_lobby": {
     "description": "Reglerna för Överlevnad är desamma för alla: välj karta, bjud in dina vänner och starta när ni är redo. Du kan också spela ensam.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Idéer och färdplan",
       "links": "Ett nytt fönster Länkar samlar hjälpcentret, wikin, serverstatus, topplistor, utvecklar-API, pressmaterial och Discord.",
       "links_title": "Alla Territorium-länkar"
+    },
+    "v0_1_186": {
+      "support_replies": "Teamets svar på dina supportärenden visas nu i menyn, med en knapp för att öppna dina ärenden.",
+      "support_replies_title": "Supportsvar i spelet",
+      "tier_change": "När du byter prenumerationsnivå omvandlas dina återstående dagar till den nya nivån i stället för att försvinna.",
+      "tier_change_title": "Rättvisare prenumerationsbyten",
+      "video_legend": "Videon i slutet av spelet visar nu de 5 bästa spelarna med namn och andel av landet, uppdaterat under spelets gång. Din egen rad är markerad.",
+      "video_legend_title": "Teckenförklaring i videon"
     }
   },
   "win_modal": {

@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Avviare adesso un abbonamento a pagamento {tier}? Il tuo accesso gratuito termina immediatamente: il {days, plural, one {# giorno rimasto è} other {# giorni rimasti sono}} non verrà rimborsato e non verrà aggiunto al tempo pagato.",
     "confirm_subscribe_over_grant_no_days": "Avviare adesso un abbonamento a pagamento {tier}? Il tuo accesso gratuito termina immediatamente e il tempo rimasto non verrà rimborsato né aggiunto al tempo pagato.",
     "confirm_tier_change_steam": "Iscriviti a {tier} adesso? Il tuo nuovo livello inizia immediatamente a prezzo pieno e il resto del mese corrente non viene rimborsato.",
-    "confirm_tier_switch_currency": "Passare a {tier}? Ora inizia un nuovo periodo di 30 giorni e i giorni rimanenti del tuo abbonamento attuale andranno persi.",
+    "confirm_tier_switch_currency": "Passare a {tier}? Un nuovo periodo di 30 giorni inizia adesso.",
     "confirm_upgrade": "Aggiornare a {tier}? Ti verrà addebitata la differenza proporzionale adesso.",
     "cosmetics": "Cosmetici",
     "crowns": "Corone",
     "currency_pack_purchase_success": "Acquisto del pacchetto di valuta riuscito!",
     "custom_amount": "Scegli Importo",
     "custom_currency_purchase_success": "Acquisto smeraldo riuscito!",
+    "days_carried_over": "+{days} giorni riportati",
+    "days_converted_note": "I giorni rimanenti vengono convertiti nel nuovo livello.",
     "editions": {
       "content": "Contenuto",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Attiva/disattiva la modalità Salvo",
     "preview_skin_colors": "Colori della pelle",
     "preview_team_colors": "I colori della squadra",
-    "price_per_month": "/mese",
+    "price_per_month": "/ 30 giorni",
     "purchase_currency": "Acquista {currency}",
     "purchase_failed": "Acquisto fallito. Per favore riprova.",
     "purchase_pending": "Il tuo acquisto è ancora in fase di elaborazione. Apparirà a breve nel tuo account: se così non fosse, controlla la cronologia degli ordini.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Signore",
     "souverain": "Sovrano",
     "vassal": "Vassallo"
+  },
+  "support_replies": {
+    "mark_read": "Segna come letto",
+    "open": "Apri le mie richieste",
+    "title": "Il team ha risposto alla tua richiesta {ref}",
+    "title_many": "Il team ha risposto a {count} delle tue richieste"
   },
   "survival_lobby": {
     "description": "Le regole della Sopravvivenza sono uguali per tutti: scegli la mappa, invita i tuoi amici e inizia quando siete pronti. Puoi anche giocare da solo.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Idee e roadmap",
       "links": "Una nuova finestra Link raccoglie il centro assistenza, la wiki, lo stato dei server, le classifiche, l'API per sviluppatori, il press kit e Discord.",
       "links_title": "Tutti i link di Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Le risposte del team alle tue richieste di assistenza compaiono ora nel menu, con un pulsante per aprire le tue richieste.",
+      "support_replies_title": "Risposte del supporto nel gioco",
+      "tier_change": "Quando cambi livello di abbonamento, i giorni rimanenti vengono convertiti nel nuovo livello invece di andare persi.",
+      "tier_change_title": "Cambi di abbonamento più equi",
+      "video_legend": "Il video di fine partita mostra ora i primi 5 giocatori con nome e quota di territorio, aggiornati durante la partita. La tua voce è evidenziata.",
+      "video_legend_title": "Legenda nel video"
     }
   },
   "win_modal": {

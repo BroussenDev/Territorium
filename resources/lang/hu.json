@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Elkezd most fizetős {tier} előfizetést? Ingyenes hozzáférése azonnal véget ér: az {days, plural, one {# nap van hátra} other {# nap van hátra}} nem kerül visszatérítésre, és nem adják hozzá a fizetett idejéhez.",
     "confirm_subscribe_over_grant_no_days": "Elkezd most fizetős {tier} előfizetést? Ingyenes hozzáférése azonnal lejár, és a rajta maradt időt nem térítjük vissza, és nem adjuk hozzá a fizetett idejéhez.",
     "confirm_tier_change_steam": "Feliratkozol most a(z) {tier} szintre? Az új szint azonnal, teljes áron indul, és az aktuális hónap hátralévő részének díját nem térítjük vissza.",
-    "confirm_tier_switch_currency": "Váltás erre: {tier}? Új 30 napos időszak kezdődik, és a jelenlegi előfizetéséből hátralévő napok elvesznek.",
+    "confirm_tier_switch_currency": "Váltás erre: {tier}? Most kezdődik egy új 30 napos időszak.",
     "confirm_upgrade": "Frissítesz {tier} szintre? Most a különbözet arányosított részét számítjuk fel.",
     "cosmetics": "Kinézet",
     "crowns": "Koronák",
     "currency_pack_purchase_success": "Valuta csomag vásárlása sikeres!",
     "custom_amount": "Válassz összeget",
     "custom_currency_purchase_success": "Sikeres smaragd vásárlás!",
+    "days_carried_over": "+{days} nap átvéve",
+    "days_converted_note": "A hátralévő napjaid átváltódnak az új szintre.",
     "editions": {
       "content": "Tartalom",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Sortűz-üzemmód váltása",
     "preview_skin_colors": "Mintaszín",
     "preview_team_colors": "Csapatszín",
-    "price_per_month": "/hó",
+    "price_per_month": "/ 30 nap",
     "purchase_currency": "Vásárlás {currency}",
     "purchase_failed": "A sikertelen vásárlás. Kérjük, próbálja újra.",
     "purchase_pending": "A vásárlás feldolgozása még folyamatban van. Hamarosan megjelenik a fiókodban — ha mégsem, ellenőrizd a rendelési előzményeket.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Lord",
     "souverain": "Szuverén",
     "vassal": "Vazallus"
+  },
+  "support_replies": {
+    "mark_read": "Megjelölés olvasottként",
+    "open": "Kéréseim megnyitása",
+    "title": "A csapat válaszolt a(z) {ref} kérésedre",
+    "title_many": "A csapat válaszolt {count} kérésedre"
   },
   "survival_lobby": {
     "description": "A túlélés szabályai mindenkinek ugyanazok: válaszd ki a térképet, hívd meg a barátaidat, és kezdjétek, amikor készen álltok. Egyedül is játszhatsz.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ötletek és ütemterv",
       "links": "Az új Hivatkozások ablakban megtalálod a súgóközpontot, a wikit, a szerverek állapotát, a ranglistákat, a fejlesztői API-t, a sajtócsomagot és a Discordot.",
       "links_title": "Az összes Territorium-hivatkozás"
+    },
+    "v0_1_186": {
+      "support_replies": "A csapat válaszai a támogatási kéréseidre mostantól a menüben jelennek meg, egy gombbal a kéréseid megnyitásához.",
+      "support_replies_title": "Támogatási válaszok a játékban",
+      "tier_change": "Ha előfizetési szintet váltasz, a hátralévő napjaid az új szintre váltódnak át, ahelyett hogy elvesznének.",
+      "tier_change_title": "Igazságosabb előfizetésváltás",
+      "video_legend": "A játék végi videó mostantól az 5 legjobb játékost mutatja nevükkel és területi részesedésükkel, a játék során frissülve. A saját sorod ki van emelve.",
+      "video_legend_title": "Jelmagyarázat a videóban"
     }
   },
   "win_modal": {

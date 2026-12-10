@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Kas alustada kohe tasulise {tier} tellimust? Teie tasuta juurdepääs lõpeb kohe: {days, plural, one {# päeva on jäänud} other {# päeva on jäänud}} ei tagastata ega lisata teie tasutud ajale.",
     "confirm_subscribe_over_grant_no_days": "Kas alustada kohe tasulise {tier} tellimust? Teie tasuta juurdepääs lõpeb kohe ning sellele jäänud aega ei tagastata ega lisata teie tasutud ajale.",
     "confirm_tier_change_steam": "Kas tellida {tier} kohe? Teie uus tase algab kohe täishinnaga ja ülejäänud jooksva kuu eest raha ei tagastata.",
-    "confirm_tier_switch_currency": "Kas lülituda numbrile {tier}? Uus 30-päevane periood algab kohe ja teie praeguse tellimusega jäänud päevad lähevad kaotsi.",
+    "confirm_tier_switch_currency": "Vahetada tasemele {tier}? Uus 30-päevane periood algab nüüd.",
     "confirm_upgrade": "Kas minna üle versioonile {tier}? Teilt võetakse nüüd proportsionaalselt vahe.",
     "cosmetics": "Kosmeetika",
     "crowns": "Kroonid",
     "currency_pack_purchase_success": "Valuutapaketi ost õnnestus!",
     "custom_amount": "Valige Summa",
     "custom_currency_purchase_success": "Smaragdi ost õnnestus!",
+    "days_carried_over": "+{days} päeva üle kantud",
+    "days_converted_note": "Su allesjäänud päevad teisendatakse uuele tasemele.",
     "editions": {
       "content": "Sisu",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Salvo režiimi sisse- ja väljalülitamine",
     "preview_skin_colors": "Nahavärvid",
     "preview_team_colors": "Meeskonna värvid",
-    "price_per_month": "/kuu",
+    "price_per_month": "/ 30 päeva",
     "purchase_currency": "Ostke {currency}",
     "purchase_failed": "Ost ebaõnnestus. Palun proovi uuesti.",
     "purchase_pending": "Teie ostu veel töödeldakse. See ilmub peagi teie kontole – kontrollige oma tellimuste ajalugu, kui seda ei juhtu.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Issand",
     "souverain": "Suveräänne",
     "vassal": "Vasall"
+  },
+  "support_replies": {
+    "mark_read": "Märgi loetuks",
+    "open": "Ava minu päringud",
+    "title": "Tiim vastas sinu päringule {ref}",
+    "title_many": "Tiim vastas {count} sinu päringule"
   },
   "survival_lobby": {
     "description": "Ellujäämise reeglid on kõigile samad: vali kaart, kutsu sõbrad ja alusta, kui olete valmis. Võid mängida ka üksi.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideed ja arendusplaan",
       "links": "Uus Linkide aken koondab abikeskuse, vikipeedia, serverite oleku, edetabelid, arendajate API, pressikomplekti ja Discordi.",
       "links_title": "Kõik Territoriumi lingid"
+    },
+    "v0_1_186": {
+      "support_replies": "Tiimi vastused sinu tugipäringutele ilmuvad nüüd menüüsse koos nupuga, millega oma päringud avada.",
+      "support_replies_title": "Toe vastused mängus",
+      "tier_change": "Kui vahetad tellimuse taset, teisendatakse su allesjäänud päevad uuele tasemele, mitte ei kao ära.",
+      "tier_change_title": "Õiglasemad tellimuse muutmised",
+      "video_legend": "Mängu lõpu video näitab nüüd 5 parimat mängijat nende nimede ja maa-osakaaluga, mis uueneb mängu käigus. Sinu enda rida on esile tõstetud.",
+      "video_legend_title": "Legend videos"
     }
   },
   "win_modal": {

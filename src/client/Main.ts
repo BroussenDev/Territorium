@@ -185,6 +185,7 @@ import "./ChallengesModal";
 import { showDevNoticeIfNeeded } from "./DevNotice";
 import { rememberPublicJoin } from "./PlayAgain";
 import { isSteamLocked, unlockSteamForAdmin } from "./SteamLaunch";
+import { startSupportRepliesWatch } from "./SupportReplies";
 import "./TournamentMatchBanner";
 import "./TournamentsModal";
 import { refreshTournamentsTab } from "./TournamentsTab";
@@ -1287,6 +1288,8 @@ class Client {
       showDevNoticeIfNeeded();
       // The team's answers to the player's bug reports, web and Steam app.
       void showBugRepliesIfAny();
+      // Staff answers to support requests: checked at load, then every few minutes.
+      startSupportRepliesWatch();
       showWhatsNewIfNeeded();
     }
     void refreshTournamentsTab();

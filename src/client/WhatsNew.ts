@@ -38,7 +38,7 @@ import { translateText } from "./Utils";
  *
  * The older `image` field (a still screenshot) still works.
  */
-export const WHATS_NEW_ID = "v0_1_185";
+export const WHATS_NEW_ID = "v0_1_186";
 
 export type WhatsNewIcon =
   | "video"
@@ -63,10 +63,9 @@ export type WhatsNewItem = {
 };
 
 export const WHATS_NEW_ITEMS: WhatsNewItem[] = [
-  { key: "game_menu", icon: "tips" },
-  { key: "bug_report", icon: "shield" },
-  { key: "ideas", icon: "star" },
-  { key: "links", icon: "discord" },
+  { key: "video_legend", icon: "video" },
+  { key: "support_replies", icon: "shield" },
+  { key: "tier_change", icon: "star" },
 ];
 const SEEN_KEY = "territorium.whatsNewSeen";
 

@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Començar ara una subscripció de pagament {tier}? El vostre accés gratuït finalitza immediatament: el {days, plural, one {Queden # dies} other {Queden # dies}} no es reemborsa ni s'afegeix al vostre temps de pagament.",
     "confirm_subscribe_over_grant_no_days": "Començar ara una subscripció de pagament {tier}? El vostre accés gratuït finalitza immediatament i el temps restant no es reemborsa ni s'afegeix al vostre temps de pagament.",
     "confirm_tier_change_steam": "Subscriu-te a {tier} ara? El vostre nou nivell comença immediatament al preu total i la resta del mes actual no es reemborsarà.",
-    "confirm_tier_switch_currency": "Canviar a {tier}? Ara comença un nou període de 30 dies i es perden els dies restants de la vostra subscripció actual.",
+    "confirm_tier_switch_currency": "Canviar a {tier}? Un nou període de 30 dies comença ara.",
     "confirm_upgrade": "Actualitzar a {tier}? Ara se us cobrarà la diferència prorratejada.",
     "cosmetics": "Cosmètics",
     "crowns": "Corones",
     "currency_pack_purchase_success": "Compra d'un paquet de divises amb èxit!",
     "custom_amount": "Trieu Import",
     "custom_currency_purchase_success": "Compra de maragda reeixida!",
+    "days_carried_over": "+{days} dies traspassats",
+    "days_converted_note": "Els teus dies restants es converteixen al nou nivell.",
     "editions": {
       "content": "Contingut",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Canvia el mode Salvo",
     "preview_skin_colors": "Colors de pell",
     "preview_team_colors": "Colors de l'equip",
-    "price_per_month": "/mes",
+    "price_per_month": "/ 30 dies",
     "purchase_currency": "Compra {currency}",
     "purchase_failed": "La compra ha fallat. Si us plau, torna-ho a provar.",
     "purchase_pending": "La teva compra encara s'està processant. Aviat apareixerà al vostre compte; comproveu l'historial de comandes si no ho fa.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Senyor",
     "souverain": "Sobirà",
     "vassal": "Vassall"
+  },
+  "support_replies": {
+    "mark_read": "Marca com a llegit",
+    "open": "Obre les meves sol·licituds",
+    "title": "L'equip ha respost a la teva sol·licitud {ref}",
+    "title_many": "L'equip ha respost a {count} de les teves sol·licituds"
   },
   "survival_lobby": {
     "description": "Les regles de Supervivència són iguals per a tothom: tria el mapa, convida els teus amics i comença quan estigueu a punt. També pots jugar sol.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Idees i full de ruta",
       "links": "Una nova finestra d'enllaços reuneix el centre d'ajuda, la wiki, l'estat dels servidors, les classificacions, l'API per a desenvolupadors, el kit de premsa i Discord.",
       "links_title": "Tots els enllaços de Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Les respostes de l'equip a les teves sol·licituds de suport apareixen ara al menú, amb un botó per obrir les teves sol·licituds.",
+      "support_replies_title": "Respostes del suport al joc",
+      "tier_change": "Quan canvies de nivell de subscripció, els teus dies restants es converteixen al nou nivell en lloc de perdre's.",
+      "tier_change_title": "Canvis de subscripció més justos",
+      "video_legend": "El vídeo de final de partida mostra ara el top 5 de jugadors amb el seu nom i el percentatge del territori, actualitzat durant la partida. La teva pròpia entrada apareix ressaltada.",
+      "video_legend_title": "Llegenda al vídeo"
     }
   },
   "win_modal": {

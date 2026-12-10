@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Ĉu komenci pagitan {tier}-abonon nun? Via senpaga aliro tuj finiĝas: la {days, plural, one {# tago restas sur ĝi} other {# tagoj restas por ĝi}} ne estas repagita kaj ne aldonita al via pagita tempo.",
     "confirm_subscribe_over_grant_no_days": "Ĉu komenci pagitan {tier}-abonon nun? Via senpaga aliro tuj finiĝas, kaj la tempo restanta sur ĝi ne estas repagita kaj ne aldonita al via pagita tempo.",
     "confirm_tier_change_steam": "Ĉu aboni al {tier} nun? Via nova nivelo komenciĝas tuj je plena prezo, kaj la resto de via nuna monato ne estas repagata.",
-    "confirm_tier_switch_currency": "Ĉu ŝanĝi al {tier}? Nova 30-taga periodo komenciĝas nun kaj la tagoj restantaj en via nuna abono estas perditaj.",
+    "confirm_tier_switch_currency": "Ŝanĝi al {tier}? Nova 30-taga periodo komenciĝas nun.",
     "confirm_upgrade": "Ĉu plialtigi al {tier}? Ni tuj pagigos la diferencon rilatume.",
     "cosmetics": "Kosmetikaĵoj",
     "crowns": "Kronoj",
     "currency_pack_purchase_success": "Sukcesa aĉeto de valuta pakaĵo!",
     "custom_amount": "Elektu Kvanton",
     "custom_currency_purchase_success": "Smeralda aĉeto sukcesa!",
+    "days_carried_over": "+{days} tagoj transprenitaj",
+    "days_converted_note": "Viaj restantaj tagoj estas konvertitaj al la nova nivelo.",
     "editions": {
       "content": "Enhavo",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Ŝaltigu Salvo-Reĝimon",
     "preview_skin_colors": "Haŭtaj koloroj",
     "preview_team_colors": "Teamkoloroj",
-    "price_per_month": " monate",
+    "price_per_month": "/ 30 tagoj",
     "purchase_currency": "Aĉetu {currency}",
     "purchase_failed": "Malsukcesis aĉeti. Bonvolu provi denove.",
     "purchase_pending": "Via aĉeto ankoraŭ estas prilaborita. Ĝi aperos en via konto baldaŭ — kontrolu vian mendhistorion se ĝi ne aperas.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Sinjoro",
     "souverain": "Suvereno",
     "vassal": "Vasalo"
+  },
+  "support_replies": {
+    "mark_read": "Marki kiel legita",
+    "open": "Malfermi miajn petojn",
+    "title": "La teamo respondis al via peto {ref}",
+    "title_many": "La teamo respondis al {count} el viaj petoj"
   },
   "survival_lobby": {
     "description": "La reguloj de Postvivado samas por ĉiuj: elektu la mapon, invitu viajn amikojn kaj komencu kiam vi pretas. Vi ankaŭ povas ludi sole.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideoj kaj vojmapo",
       "links": "Nova fenestro Ligiloj kolektas la helpocentron, la vikion, la staton de la serviloj, la gvidtabelojn, la programisto-API, la gazetaron kaj Discord.",
       "links_title": "Ĉiuj ligiloj de Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Respondoj de la teamo al viaj subtenaj petoj nun aperas en la menuo, kun butono por malfermi viajn petojn.",
+      "support_replies_title": "Subtenaj respondoj en la ludo",
+      "tier_change": "Kiam vi ŝanĝas abonan nivelon, viaj restantaj tagoj estas konvertitaj al la nova nivelo anstataŭ perdiĝi.",
+      "tier_change_title": "Pli justaj ŝanĝoj de abono",
+      "video_legend": "La video je la fino de la ludo nun montras la 5 plej bonajn ludantojn kun iliaj nomoj kaj parto de la tero, ĝisdatigita dum la ludo. Via propra linio estas elstarigita.",
+      "video_legend_title": "Klarigo en la video"
     }
   },
   "win_modal": {

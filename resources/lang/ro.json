@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Dorești să începi acum un abonament plătit de tip {tier}? Accesul tău gratuit se încheie imediat: {days, plural, one {# zi rămasă} other {# zile rămase}} nu se rambursează și nu se adaugă la perioada plătită.",
     "confirm_subscribe_over_grant_no_days": "Începe un abonament plătit {tier} acum? Accesul tău gratuit se încheie imediat, iar timpul rămas nu este rambursat și nu este adăugat la timpul tău plătit.",
     "confirm_tier_change_steam": "Abonează-te la {tier} acum? Noul tău nivel începe imediat la prețul maxim, iar restul lunii tale nu este rambursat.",
-    "confirm_tier_switch_currency": "Treci la {tier}? O nouă perioadă de 30 de zile începe acum și zilele rămase din abonamentul curent se pierd.",
+    "confirm_tier_switch_currency": "Treci la {tier}? O nouă perioadă de 30 de zile începe acum.",
     "confirm_upgrade": "Faceți upgrade la {tier}? Veți fi taxat acum diferența pro ratat.",
     "cosmetics": "Cosmeticele",
     "crowns": "Coroanele",
     "currency_pack_purchase_success": "Pachetul valutar cumpărat cu succes!",
     "custom_amount": "Alege suma",
     "custom_currency_purchase_success": "Achiziție de smarald reușită!",
+    "days_carried_over": "+{days} zile reportate",
+    "days_converted_note": "Zilele rămase sunt convertite în noul nivel.",
     "editions": {
       "content": "Conținut",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Comută modul salvo",
     "preview_skin_colors": "Culoarea skin-ului",
     "preview_team_colors": "Culoarea echipei",
-    "price_per_month": "/mo",
+    "price_per_month": "/ 30 de zile",
     "purchase_currency": "Cumpărați {currency}",
     "purchase_failed": "Achiziția a eșuat. Te rugăm să încerci din nou.",
     "purchase_pending": "Achiziția este încă în curs de procesare. Va apărea în scurt timp în contul dvs. - verificați istoricul comenzilor dacă nu este.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Doamne",
     "souverain": "Suveran",
     "vassal": "Vasal"
+  },
+  "support_replies": {
+    "mark_read": "Marchează ca citit",
+    "open": "Deschide cererile mele",
+    "title": "Echipa a răspuns la cererea ta {ref}",
+    "title_many": "Echipa a răspuns la {count} dintre cererile tale"
   },
   "survival_lobby": {
     "description": "Regulile Supraviețuirii sunt aceleași pentru toți: alege harta, invită-ți prietenii și începe când sunteți gata. Poți juca și singur.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Idei și plan de dezvoltare",
       "links": "O nouă fereastră Linkuri adună centrul de ajutor, wiki-ul, starea serverelor, clasamentele, API-ul pentru dezvoltatori, kitul de presă și Discord.",
       "links_title": "Toate linkurile Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Răspunsurile echipei la cererile tale de suport apar acum în meniu, cu un buton pentru a-ți deschide cererile.",
+      "support_replies_title": "Răspunsuri de la suport în joc",
+      "tier_change": "Când schimbi nivelul abonamentului, zilele rămase sunt convertite în noul nivel în loc să se piardă.",
+      "tier_change_title": "Schimbări de abonament mai echitabile",
+      "video_legend": "Videoclipul de la sfârșitul jocului arată acum primii 5 jucători cu numele și ponderea teritoriului, actualizate pe parcursul jocului. Rândul tău este evidențiat.",
+      "video_legend_title": "Legendă în videoclip"
     }
   },
   "win_modal": {

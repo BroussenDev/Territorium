@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "今すぐ有料 {tier} サブスクリプションを開始しますか?無料アクセスはすぐに終了します。{days, plural, one {残り # 日です} other {残り # 日です}} は返金されず、有給時間にも追加されません。",
     "confirm_subscribe_over_grant_no_days": "今すぐ有料 {tier} サブスクリプションを開始しますか?無料アクセスはすぐに終了し、残った時間は返金されず、有料時間に追加されません。",
     "confirm_tier_change_steam": "今すぐ {tier} を登録しますか？新しいプランはすぐに通常価格で開始され、今月の残り分は返金されません。",
-    "confirm_tier_switch_currency": "{tier} に切り替えますか?新しい 30 日間の期間が開始され、現在のサブスクリプションに残っている日数は失われます。",
+    "confirm_tier_switch_currency": "{tier} に切り替えますか?新しい 30 日間の期間が今から始まります。",
     "confirm_upgrade": "{tier}にアップグレードしますか？差額が今すぐ請求されます。",
     "cosmetics": "見た目",
     "crowns": "クラウン",
     "currency_pack_purchase_success": "通貨パックを購入しました！",
     "custom_amount": "金額を選択する",
     "custom_currency_purchase_success": "エメラルド購入成功しました！",
+    "days_carried_over": "+{days} 日を引き継ぎました",
+    "days_converted_note": "残りの日数は新しいティアに引き継がれます。",
     "editions": {
       "content": "内容",
       "deluxe": "デラックス",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "一斉射撃モードに切り替え",
     "preview_skin_colors": "スキンの色",
     "preview_team_colors": "チームの色",
-    "price_per_month": "/月",
+    "price_per_month": "/ 30日",
     "purchase_currency": "{currency} を購入",
     "purchase_failed": "購入に失敗しました。やり直してください。",
     "purchase_pending": "購入はまだ処理中です。間もなくアカウントに表示されます。そうでない場合は注文履歴を確認してください。",
@@ -3268,6 +3270,12 @@
     "seigneur": "主",
     "souverain": "ソブリン",
     "vassal": "家臣"
+  },
+  "support_replies": {
+    "mark_read": "既読にする",
+    "open": "マイリクエストを開く",
+    "title": "チームがあなたのリクエスト {ref} に返信しました",
+    "title_many": "チームがあなたの {count} 件のリクエストに返信しました"
   },
   "survival_lobby": {
     "description": "サバイバルのルールは全員共通：マップを選び、友達を招待して、準備ができたら開始。ソロでも遊べます。",
@@ -3899,6 +3907,14 @@
       "ideas_title": "アイデアとロードマップ",
       "links": "新しい「リンク」ウィンドウに、ヘルプセンター、wiki、サーバーステータス、ランキング、開発者向けAPI、プレスキット、Discordがまとまりました。",
       "links_title": "Territoriumのリンク一覧"
+    },
+    "v0_1_186": {
+      "support_replies": "サポートリクエストへのチームからの返信が、メニューに表示されるようになりました。リクエストを開くボタン付きです。",
+      "support_replies_title": "ゲーム内でサポートの返信",
+      "tier_change": "サブスクリプションのティアを変更すると、残り日数は失われず、新しいティアに引き継がれます。",
+      "tier_change_title": "より公平なサブスクリプション変更",
+      "video_legend": "ゲーム終了時の動画に、上位5人の名前と領土の割合が表示され、ゲームの進行に合わせて更新されます。自分の行は強調表示されます。",
+      "video_legend_title": "動画の凡例"
     }
   },
   "win_modal": {

@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Začít nyní placené předplatné {tier}? Váš bezplatný přístup okamžitě skončí: {days, plural, one {Zbývá # den} other {Zbývá # dní}} nebude vráceno a nebude přidáno k vašemu zaplacenému času.",
     "confirm_subscribe_over_grant_no_days": "Začít nyní placené předplatné {tier}? Váš bezplatný přístup okamžitě skončí a čas, který na něm zbývá, se nevrací a nepřičítá se k vašemu zaplacenému času.",
     "confirm_tier_change_steam": "Přihlásit se k odběru {tier} nyní? Vaše nová úroveň začíná okamžitě za plnou cenu a zbytek vašeho aktuálního měsíce se nevrací.",
-    "confirm_tier_switch_currency": "Přepnout na {tier}? Nyní začíná nové 30denní období a zbývající dny vašeho aktuálního předplatného jsou ztraceny.",
+    "confirm_tier_switch_currency": "Přejít na {tier}? Nyní začíná nové 30denní období.",
     "confirm_upgrade": "Přejít na vyšší předplatné {tier}? Poměrný rozdíl v ceně vám bude naúčtován hned.",
     "cosmetics": "Kosmetické předměty",
     "crowns": "Koruny",
     "currency_pack_purchase_success": "Nákup balíčku s měnou proběhl úspěšně!",
     "custom_amount": "Vyberte množství",
     "custom_currency_purchase_success": "Nákup Emerald byl úspěšný!",
+    "days_carried_over": "+{days} dní převedeno",
+    "days_converted_note": "Zbývající dny se převedou na novou úroveň.",
     "editions": {
       "content": "Obsah",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Přepnout režim salvy",
     "preview_skin_colors": "Barvy skinu",
     "preview_team_colors": "Barvy týmu",
-    "price_per_month": "/měsíc",
+    "price_per_month": "/ 30 dní",
     "purchase_currency": "Koupit {currency}",
     "purchase_failed": "Nákup se nezdařil. Zkuste to prosím znovu.",
     "purchase_pending": "Váš nákup se stále zpracovává. Brzy se objeví ve vašem účtu – pokud ne, zkontrolujte historii objednávek.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Pane",
     "souverain": "Suverénní",
     "vassal": "Vassal"
+  },
+  "support_replies": {
+    "mark_read": "Označit jako přečtené",
+    "open": "Otevřít moje požadavky",
+    "title": "Tým odpověděl na váš požadavek {ref}",
+    "title_many": "Tým odpověděl na {count} vašich požadavků"
   },
   "survival_lobby": {
     "description": "Pravidla přežití jsou pro všechny stejná: vyberte mapu, pozvěte přátele a začněte, až budete připraveni. Hrát můžete i sami.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Nápady a plán vývoje",
       "links": "Nové okno Odkazy shromažďuje centrum nápovědy, wiki, stav serverů, žebříčky, vývojářské API, tiskový balíček a Discord.",
       "links_title": "Všechny odkazy Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Odpovědi týmu na vaše požadavky na podporu se nyní zobrazují v nabídce, s tlačítkem pro otevření vašich požadavků.",
+      "support_replies_title": "Odpovědi podpory ve hře",
+      "tier_change": "Když změníte úroveň předplatného, zbývající dny se převedou na novou úroveň místo propadnutí.",
+      "tier_change_title": "Spravedlivější změny předplatného",
+      "video_legend": "Video na konci hry nyní ukazuje 5 nejlepších hráčů s jejich jmény a podílem území, aktualizované v průběhu hry. Váš vlastní řádek je zvýrazněn.",
+      "video_legend_title": "Legenda ve videu"
     }
   },
   "win_modal": {

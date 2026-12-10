@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Začeti plačljivo naročnino {tier} zdaj? Vaš brezplačen dostop se takoj konča: {days, plural, one {Še # dan} other {Še # dni}} ni povrnjen in ni dodan vašemu plačanemu času.",
     "confirm_subscribe_over_grant_no_days": "Začeti plačljivo naročnino {tier} zdaj? Vaš brezplačni dostop se takoj konča, preostali čas pa se ne povrne in se ne doda vašemu plačanemu času.",
     "confirm_tier_change_steam": "Se naročite na {tier} zdaj? Vaša nova stopnja se začne takoj po polni ceni, preostanek tekočega meseca pa vam ne bo povrnjen.",
-    "confirm_tier_switch_currency": "Preklopite na {tier}? Zdaj se začne novo 30-dnevno obdobje in preostali dnevi vaše trenutne naročnine se izgubijo.",
+    "confirm_tier_switch_currency": "Preklop na {tier}? Novo 30-dnevno obdobje se začne zdaj.",
     "confirm_upgrade": "Nadgraditi na {tier}? Zdaj vam bomo zaračunali sorazmerno razliko.",
     "cosmetics": "Kozmetika",
     "crowns": "Krone",
     "currency_pack_purchase_success": "Nakup paketa valut uspešen!",
     "custom_amount": "Izberite Znesek",
     "custom_currency_purchase_success": "Smaragdni nakup uspešen!",
+    "days_carried_over": "+{days} dni prenesenih",
+    "days_converted_note": "Preostali dnevi se pretvorijo v novo raven.",
     "editions": {
       "content": "Vsebina",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Preklop načina Salvo",
     "preview_skin_colors": "Barve kože",
     "preview_team_colors": "Barve ekipe",
-    "price_per_month": "/mes",
+    "price_per_month": "/ 30 dni",
     "purchase_currency": "Nakup {currency}",
     "purchase_failed": "Nakup ni uspel. prosim poskusite ponovno",
     "purchase_pending": "Vaš nakup je še v obdelavi. Kmalu se bo prikazal v vašem računu - če se ne prikaže, preverite zgodovino naročil.",
@@ -3268,6 +3270,12 @@
     "seigneur": "gospod",
     "souverain": "Suvereno",
     "vassal": "Vasal"
+  },
+  "support_replies": {
+    "mark_read": "Označi kot prebrano",
+    "open": "Odpri moje zahteve",
+    "title": "Ekipa je odgovorila na vašo zahtevo {ref}",
+    "title_many": "Ekipa je odgovorila na {count} vaših zahtev"
   },
   "survival_lobby": {
     "description": "Pravila preživetja so enaka za vse: izberite zemljevid, povabite prijatelje in začnite, ko ste pripravljeni. Igrate lahko tudi sami.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideje in načrt razvoja",
       "links": "Novo okno Povezave zbira center za pomoč, wiki, stanje strežnikov, lestvice, razvijalski API, medijski paket in Discord.",
       "links_title": "Vse povezave Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Odgovori ekipe na vaše zahteve za podporo se zdaj prikažejo v meniju, z gumbom za odpiranje vaših zahtev.",
+      "support_replies_title": "Odgovori podpore v igri",
+      "tier_change": "Ko spremenite raven naročnine, se preostali dnevi pretvorijo v novo raven, namesto da bi propadli.",
+      "tier_change_title": "Pravičnejše spremembe naročnine",
+      "video_legend": "Video ob koncu igre zdaj prikazuje 5 najboljših igralcev z imeni in deležem ozemlja, posodobljen med igro. Vaš vnos je poudarjen.",
+      "video_legend_title": "Legenda v videu"
     }
   },
   "win_modal": {

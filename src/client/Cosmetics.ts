@@ -777,7 +777,7 @@ async function purchaseListingWithCurrency(
   const currentTier = userMe.player.subscription?.tier ?? null;
   if (isSub && currentTier !== null && currentTier !== listing.name) {
     const confirmed = await showInGameConfirm(
-      translateText("store.confirm_tier_switch_currency", { tier: itemName }),
+      `${translateText("store.confirm_tier_switch_currency", { tier: itemName })} ${translateText("store.days_converted_note")}`,
       {
         heading: translateText("account_modal.change_tier"),
         variant: "warning",
@@ -833,12 +833,16 @@ async function purchaseListingWithCurrency(
   // The new balance, subscription and its signup bonus reward all come with
   // the fresh profile.
   await broadcastFreshUserMe();
+  const successText = translateText(
+    isSub
+      ? "store.subscription_purchase_success"
+      : "store.currency_pack_purchase_success",
+  );
+  const carried = result.convertedDays ?? 0;
   await showInGameAlert(
-    translateText(
-      isSub
-        ? "store.subscription_purchase_success"
-        : "store.currency_pack_purchase_success",
-    ),
+    isSub && carried > 0
+      ? `${successText}\n${translateText("store.days_carried_over", { days: carried })}`
+      : successText,
   );
 }
 

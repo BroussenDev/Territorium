@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Započnite sada plaćenu pretplatu {tier}? Vaš besplatni pristup prestaje odmah: {days, plural, one {Ostao je # dan} other {Ostalo je # dana}} se ne vraća i ne dodaje se vašem plaćenom vremenu.",
     "confirm_subscribe_over_grant_no_days": "Započnite sada plaćenu pretplatu {tier}? Vaš besplatni pristup se odmah završava, a preostalo vreme se ne vraća i ne dodaje vašem plaćenom vremenu.",
     "confirm_tier_change_steam": "Želite li da se pretplatite na paket {tier} sada? Vaš novi paket počinje odmah po punoj ceni, a preostali deo tekućeg meseca se ne refundira.",
-    "confirm_tier_switch_currency": "Prebacite na {tier}? Novi period od 30 dana počinje sada i izgubljeni su dani preostali za vašu trenutnu pretplatu.",
+    "confirm_tier_switch_currency": "Preći na {tier}? Novi period od 30 dana počinje sada.",
     "confirm_upgrade": "Želite li da pređete na {tier}? Sada će vam biti naplaćena srazmerna razlika.",
     "cosmetics": "Dekoracije",
     "crowns": "Krunice",
     "currency_pack_purchase_success": "Kupovina paketa valute je uspešna!",
     "custom_amount": "Izaberite iznos",
     "custom_currency_purchase_success": "Kupovina smaragda uspela!",
+    "days_carried_over": "+{days} dana preneseno",
+    "days_converted_note": "Preostali dani se pretvaraju u novi nivo.",
     "editions": {
       "content": "Sadržaj",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Uključi/isključi rafalni režim",
     "preview_skin_colors": "Boje skina",
     "preview_team_colors": "Boje tima",
-    "price_per_month": "/mesečno",
+    "price_per_month": "/ 30 dana",
     "purchase_currency": "Kupi {currency}",
     "purchase_failed": "Kupovina nije uspela. Molimo pokušajte ponovo.",
     "purchase_pending": "Vaša kupovina se i dalje obrađuje. Uskoro će se pojaviti na vašem nalogu — ako se to ne desi, proverite istoriju porudžbina.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Gospode",
     "souverain": "Suveren",
     "vassal": "Vasal"
+  },
+  "support_replies": {
+    "mark_read": "Označi kao pročitano",
+    "open": "Otvori moje zahtjeve",
+    "title": "Tim je odgovorio na tvoj zahtjev {ref}",
+    "title_many": "Tim je odgovorio na {count} tvojih zahtjeva"
   },
   "survival_lobby": {
     "description": "Pravila preživljavanja ista su za sve: izaberite mapu, pozovite prijatelje i počnite kad ste spremni. Možete igrati i sami.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideje i plan razvoja",
       "links": "Novi prozor Linkovi okuplja centar za pomoć, wiki, status servera, ljestvice, API za programere, press kit i Discord.",
       "links_title": "Svi linkovi Territoriuma"
+    },
+    "v0_1_186": {
+      "support_replies": "Odgovori tima na tvoje zahtjeve za podršku sada se pojavljuju u meniju, s dugmetom za otvaranje tvojih zahtjeva.",
+      "support_replies_title": "Odgovori podrške u igri",
+      "tier_change": "Kad promijeniš nivo pretplate, preostali dani se pretvaraju u novi nivo umjesto da propadnu.",
+      "tier_change_title": "Pravednije promjene pretplate",
+      "video_legend": "Video na kraju igre sada prikazuje 5 najboljih igrača s imenima i udjelom teritorije, ažurirano tokom igre. Tvoj vlastiti red je istaknut.",
+      "video_legend_title": "Legenda u videu"
     }
   },
   "win_modal": {

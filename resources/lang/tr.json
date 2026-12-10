@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Şimdi ücretli bir {tier} aboneliği başlatılsın mı? Ücretsiz erişiminiz anında sona erer: {days, plural, one {# gün kaldı} other {# kalan gün sayısı}} iade edilmez ve ücretli sürenize eklenmez.",
     "confirm_subscribe_over_grant_no_days": "Şimdi ücretli bir {tier} aboneliği başlatılsın mı? Ücretsiz erişiminiz anında sona erer ve kalan süre iade edilmez ve ücretli sürenize eklenmez.",
     "confirm_tier_change_steam": "{tier}'a şimdi abone olmak ister misiniz? Yeni seviyeniz hemen tam fiyatla başlar ve içinde bulunduğunuz ayın geri kalanı için geri ödeme yapılmaz.",
-    "confirm_tier_switch_currency": "{tier}'ye geçilsin mi? Artık 30 günlük yeni bir dönem başlıyor ve mevcut aboneliğinizde kalan günler kayboluyor.",
+    "confirm_tier_switch_currency": "{tier} seviyesine geçilsin mi? Yeni bir 30 günlük dönem şimdi başlıyor.",
     "confirm_upgrade": "{tier}'ye yükseltilsin mi? Artık sizden eşit olarak dağıtılan fark tahsil edilecektir.",
     "cosmetics": "Kozmetik",
     "crowns": "Kronlar",
     "currency_pack_purchase_success": "Para paketi satın alımı başarılı!",
     "custom_amount": "Tutar Seçin",
     "custom_currency_purchase_success": "Zümrüt satın alımı başarılı!",
+    "days_carried_over": "+{days} gün aktarıldı",
+    "days_converted_note": "Kalan günlerin yeni seviyeye dönüştürülür.",
     "editions": {
       "content": "İçerik",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Salvo Modunu Değiştir",
     "preview_skin_colors": "Ten renkleri",
     "preview_team_colors": "Takım renkleri",
-    "price_per_month": "/ay",
+    "price_per_month": "/ 30 gün",
     "purchase_currency": "Satın al {currency}",
     "purchase_failed": "Satın alma başarısız oldu. Lütfen tekrar deneyin.",
     "purchase_pending": "Satın alma işleminiz hâlâ işleniyor. Kısa süre içinde hesabınızda görünecektir; görünmüyorsa sipariş geçmişinizi kontrol edin.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Tanrım",
     "souverain": "Egemen",
     "vassal": "Vasal"
+  },
+  "support_replies": {
+    "mark_read": "Okundu olarak işaretle",
+    "open": "Taleplerimi aç",
+    "title": "Ekip {ref} talebine yanıt verdi",
+    "title_many": "Ekip {count} talebine yanıt verdi"
   },
   "survival_lobby": {
     "description": "Hayatta Kalma kuralları herkes için aynıdır: haritayı seç, arkadaşlarını davet et ve hazır olduğunuzda başlayın. Tek başına da oynayabilirsin.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Fikirler ve yol haritası",
       "links": "Yeni Bağlantılar penceresi yardım merkezini, wiki'yi, sunucu durumunu, liderlik tablolarını, geliştirici API'sini, basın kitini ve Discord'u bir araya getirir.",
       "links_title": "Tüm Territorium bağlantıları"
+    },
+    "v0_1_186": {
+      "support_replies": "Ekibin destek taleplerine verdiği yanıtlar artık menüde görünüyor; taleplerini açmak için bir düğme var.",
+      "support_replies_title": "Oyunda destek yanıtları",
+      "tier_change": "Abonelik seviyeni değiştirdiğinde kalan günlerin kaybolmak yerine yeni seviyeye dönüştürülür.",
+      "tier_change_title": "Daha adil abonelik değişiklikleri",
+      "video_legend": "Oyun sonu videosu artık ilk 5 oyuncuyu adları ve toprak payıyla, oyun ilerledikçe güncellenerek gösteriyor. Kendi satırın vurgulanır.",
+      "video_legend_title": "Videoda gösterge"
     }
   },
   "win_modal": {

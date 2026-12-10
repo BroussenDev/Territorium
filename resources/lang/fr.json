@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Souscrire maintenant à l’abonnement de grade {tier} ? Votre accès gratuit prendra fin immédiatement ; {days, plural, one {le jour restant ne sera ni remboursé ni ajouté} other {les # jours restants ne seront ni remboursés ni ajoutés}} à la durée de votre abonnement payant.",
     "confirm_subscribe_over_grant_no_days": "Souscrire maintenant à l’abonnement de grade {tier} ? Votre accès gratuit prendra fin immédiatement et la durée restante ne sera ni remboursée ni ajoutée à votre abonnement payant.",
     "confirm_tier_change_steam": "Prendre un abonnement de grade {tier} maintenant ? Votre nouveau grade commencera immédiatement à plein prix et le reste de votre mois en cours ne sera pas remboursé.",
-    "confirm_tier_switch_currency": "Passer à {tier} ? Une nouvelle période de 30 jours commence maintenant et les jours restants de votre abonnement actuel sont perdus.",
+    "confirm_tier_switch_currency": "Passer à {tier} ? Une nouvelle période de 30 jours commence maintenant.",
     "confirm_upgrade": "Promouvoir à {tier} ? Vous serez maintenant débité de la différence au prorata.",
     "cosmetics": "Cosmétiques",
     "crowns": "Couronnes",
     "currency_pack_purchase_success": "Achat du pack de monnaie réussi !",
     "custom_amount": "Choisissez la quantité",
     "custom_currency_purchase_success": "Achat d'Émeraudes réussi !",
+    "days_carried_over": "+{days} jours reportés",
+    "days_converted_note": "Vos jours restants sont convertis dans le nouveau palier.",
     "editions": {
       "content": "Contenu",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Activer/désactiver le mode salve",
     "preview_skin_colors": "Couleurs du skin",
     "preview_team_colors": "Couleurs de l’équipe",
-    "price_per_month": "/mois",
+    "price_per_month": "/ 30 jours",
     "purchase_currency": "Acheter {currency}",
     "purchase_failed": "Échec de l'achat. Veuillez réessayer.",
     "purchase_pending": "Votre achat est toujours en cours de traitement. Il apparaîtra sur votre compte sous peu — vérifiez votre historique d'achats si ce n'est pas le cas.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Seigneur",
     "souverain": "Souverain",
     "vassal": "Vassal"
+  },
+  "support_replies": {
+    "mark_read": "Marquer comme lu",
+    "open": "Ouvrir mes demandes",
+    "title": "L'équipe a répondu à votre demande {ref}",
+    "title_many": "L'équipe a répondu à {count} de vos demandes"
   },
   "survival_lobby": {
     "description": "Les règles de la Survie sont les mêmes pour tous : choisissez la carte, invitez vos amis et lancez quand vous êtes prêts. Vous pouvez aussi jouer seul.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Idées et feuille de route",
       "links": "Une nouvelle fenêtre Liens regroupe le centre d'aide, le wiki, le statut des serveurs, les classements, l'API développeurs, le kit presse et Discord.",
       "links_title": "Tous les liens Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Les réponses de l'équipe à vos demandes d'assistance apparaissent désormais dans le menu, avec un bouton pour ouvrir vos demandes.",
+      "support_replies_title": "Réponses du support en jeu",
+      "tier_change": "Quand vous changez de palier d'abonnement, vos jours restants sont convertis dans le nouveau palier au lieu d'être perdus.",
+      "tier_change_title": "Changements d'abonnement plus justes",
+      "video_legend": "La vidéo de fin de partie affiche désormais le top 5 des joueurs avec leur nom et leur part du territoire, mis à jour au fil de la partie. Votre propre ligne est mise en avant.",
+      "video_legend_title": "Légende dans la vidéo"
     }
   },
   "win_modal": {

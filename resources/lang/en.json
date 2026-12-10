@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Start a paid {tier} subscription now? Your free access ends immediately: the {days, plural, one {# day left on it is} other {# days left on it are}} not refunded and not added to your paid time.",
     "confirm_subscribe_over_grant_no_days": "Start a paid {tier} subscription now? Your free access ends immediately, and the time left on it is not refunded and not added to your paid time.",
     "confirm_tier_change_steam": "Subscribe to {tier} now? Your new tier starts immediately at full price, and the rest of your current month is not refunded.",
-    "confirm_tier_switch_currency": "Switch to {tier}? A new 30-day period starts now and the days left on your current subscription are lost.",
+    "confirm_tier_switch_currency": "Switch to {tier}? A new 30-day period starts now.",
     "confirm_upgrade": "Upgrade to {tier}? You'll be charged the prorated difference now.",
     "cosmetics": "Cosmetics",
     "crowns": "Crowns",
     "currency_pack_purchase_success": "Currency pack purchase successful!",
     "custom_amount": "Choose Amount",
     "custom_currency_purchase_success": "Emerald purchase successful!",
+    "days_carried_over": "+{days} days carried over",
+    "days_converted_note": "Your remaining days are converted into the new tier.",
     "editions": {
       "content": "Content",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Toggle Salvo Mode",
     "preview_skin_colors": "Skin colors",
     "preview_team_colors": "Team colors",
-    "price_per_month": "/mo",
+    "price_per_month": "/ 30 days",
     "purchase_currency": "Purchase {currency}",
     "purchase_failed": "Purchase failed. Please try again.",
     "purchase_pending": "Your purchase is still being processed. It will appear in your account shortly — check your order history if it doesn't.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Lord",
     "souverain": "Sovereign",
     "vassal": "Vassal"
+  },
+  "support_replies": {
+    "mark_read": "Mark as read",
+    "open": "Open my requests",
+    "title": "The team replied to your request {ref}",
+    "title_many": "The team replied to {count} of your requests"
   },
   "survival_lobby": {
     "description": "Survival's rules are the same for everyone: pick the map, invite your friends and start when you're ready. You can also play alone.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideas and roadmap",
       "links": "A new Links window gathers the help center, wiki, server status, leaderboards, developer API, press kit and Discord.",
       "links_title": "All Territorium links"
+    },
+    "v0_1_186": {
+      "support_replies": "Replies from the team to your support requests now appear in the menu, with a button to open your requests.",
+      "support_replies_title": "Support answers in the game",
+      "tier_change": "When you change subscription tier, your remaining days are converted into the new tier instead of being lost.",
+      "tier_change_title": "Fairer subscription changes",
+      "video_legend": "The end-of-game video now shows the top 5 players with their names and share of the land, updated as the game goes. Your own entry is highlighted.",
+      "video_legend_title": "Video legend"
     }
   },
   "win_modal": {

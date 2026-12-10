@@ -1,5 +1,14 @@
 import { buildTerrainRGBA } from "../render/gl/utils/ColorUtils";
 import {
+  clipName,
+  countLand,
+  countOwners,
+  formatShare,
+  LegendEntry,
+  rankLegend,
+  visibleLegend,
+} from "./Legend";
+import {
   RgbColor,
   SNAPSHOT_OTHER_OWNER_INDEX,
   TerritoryRecording,
@@ -24,6 +33,9 @@ const BACKGROUND = "#0b1220";
 const TEXT_MUTED = "rgba(255, 255, 255, 0.68)";
 const PROGRESS_FILL = "#34d399";
 const FONT_FAMILY = '"Territorium Display", Inter, Arial, sans-serif';
+
+/** Top rows plus the viewing player's own row when they are outside it. */
+const LEGEND_ROWS = 6;
 
 export type VideoFormat = "square" | "vertical";
 
@@ -166,6 +178,9 @@ export interface VideoLayout {
   mapName: { x: number; y: number; maxWidth: number; size: number };
   tagline: { x: number; y: number; size: number };
   map: Box;
+  /** Where the top players list sits (beside or under the map). */
+  legend: Box;
+  legendRowHeight: number;
   clock: { x: number; y: number; size: number };
   progress: Box;
   result: { x: number; y: number; size: number };
@@ -198,7 +213,29 @@ export function videoLayout(format: VideoFormat): VideoLayout {
   const logoWidth = format === "vertical" ? 420 : 300;
   const logoHeight = Math.round((logoWidth * 64) / 403);
   const titleY = headerTop + logoHeight + (format === "vertical" ? 120 : 84);
-  const mapHeight = mapBottom - mapTop;
+  // Square: the legend is a column beside the map. Vertical: a band under it.
+  const legendRowHeight = 52;
+  const legendRows = LEGEND_ROWS;
+  const legendWidth = 300;
+  const legendHeight = legendRows * legendRowHeight + 16;
+  const square = format !== "vertical";
+  const mapHeight = square
+    ? mapBottom - mapTop
+    : mapBottom - mapTop - legendHeight - 24;
+  const mapWidth = square ? contentWidth - legendWidth - 24 : contentWidth;
+  const legend: Box = square
+    ? {
+        x: margin + mapWidth + 24,
+        y: mapTop,
+        width: legendWidth,
+        height: Math.min(legendHeight, mapBottom - mapTop),
+      }
+    : {
+        x: margin,
+        y: mapBottom - legendHeight,
+        width: contentWidth,
+        height: legendHeight,
+      };
   const clockY = mapBottom + 24;
   return {
     width,
@@ -216,7 +253,9 @@ export function videoLayout(format: VideoFormat): VideoLayout {
       y: titleY + (format === "vertical" ? 96 : 66),
       size: format === "vertical" ? 34 : 28,
     },
-    map: { x: margin, y: mapTop, width: contentWidth, height: mapHeight },
+    map: { x: margin, y: mapTop, width: mapWidth, height: mapHeight },
+    legend,
+    legendRowHeight,
     clock: { x: margin, y: clockY, size: 56 },
     progress: {
       x: margin,
@@ -253,7 +292,7 @@ function requireContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
 }
 
 /** Shrinks the font until `text` fits in `maxWidth`. */
-function fitFont(
+export function fitFont(
   ctx: CanvasRenderingContext2D,
   text: string,
   maxWidth: number,
@@ -284,6 +323,12 @@ export class TerritoryVideoComposer {
   private readonly terrainCanvas: HTMLCanvasElement;
   private readonly decoded = new Map<number, HTMLCanvasElement>();
   private static readonly CACHE_SIZE = 4;
+  private readonly landCells: number;
+  private readonly countsCache = new Map<number, Uint32Array>();
+  /** Legend order of the previous frame, for stable ranking. */
+  private legendOrder: number[] = [];
+  /** Animated vertical slot of each legend row (in rows). */
+  private readonly legendSlots = new Map<number, number>();
 
   constructor(
     private readonly recording: TerritoryRecording,
@@ -295,6 +340,7 @@ export class TerritoryVideoComposer {
     this.ctx = requireContext(canvas);
     this.layout = videoLayout(format);
     const { width, height } = recording.grid;
+    this.landCells = countLand(recording.terrain);
     this.terrainCanvas = createCanvas(width, height);
     const rgba = buildTerrainRGBA(recording.terrain, width, height);
     requireContext(this.terrainCanvas).putImageData(
@@ -325,6 +371,7 @@ export class TerritoryVideoComposer {
     }
     this.drawMapName();
     this.drawTerritories(timeline);
+    this.drawLegend(timeline);
     this.drawClock(timeline);
     this.drawProgress(frame);
     this.drawResult();
@@ -383,6 +430,107 @@ export class TerritoryVideoComposer {
     ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
     ctx.lineWidth = 2;
     ctx.strokeRect(map.x, map.y, map.width, map.height);
+  }
+
+  private countsOf(index: number): Uint32Array {
+    const frame = this.recording.frames[index];
+    if (frame.counts !== undefined) return frame.counts;
+    let counts = this.countsCache.get(index);
+    if (counts === undefined) {
+      counts = countOwners(frame.owners);
+      this.countsCache.set(index, counts);
+    }
+    return counts;
+  }
+
+  /** The legend entries for this frame (ranked, stable on near-ties). */
+  legendAt(timeline: FrameTimeline): LegendEntry[] {
+    const names = this.recording.names;
+    if (names === undefined) return [];
+    const ranked = rankLegend(
+      {
+        from: this.countsOf(timeline.from),
+        to: this.countsOf(timeline.to),
+        mix: timeline.mix,
+        names,
+        landCells: this.landCells,
+        ownIndex: this.recording.ownIndex ?? 0,
+      },
+      this.legendOrder,
+    );
+    this.legendOrder = ranked.map((e) => e.index);
+    return visibleLegend(ranked);
+  }
+
+  private drawLegend(timeline: FrameTimeline): void {
+    const rows = this.legendAt(timeline);
+    if (rows.length === 0) return;
+    const L = this.layout;
+    const ctx = this.ctx;
+    const { legend, legendRowHeight: rowH } = L;
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+    ctx.fillRect(legend.x, legend.y, legend.width, legend.height);
+    ctx.textBaseline = "middle";
+    const live = new Set(rows.map((r) => r.index));
+    for (const key of this.legendSlots.keys()) {
+      if (!live.has(key)) this.legendSlots.delete(key);
+    }
+    rows.forEach((row, slot) => {
+      // Rows glide to their slot instead of jumping when the order changes.
+      const current = this.legendSlots.get(row.index) ?? slot;
+      const next = current + (slot - current) * 0.3;
+      this.legendSlots.set(
+        row.index,
+        Math.abs(slot - next) < 0.01 ? slot : next,
+      );
+      const cy = legend.y + 8 + (next + 0.5) * rowH;
+      const [r, g, b] = this.recording.colors[row.index] ?? OTHER_OWNER_RGB;
+      if (row.isOwn) {
+        ctx.fillStyle = "rgba(52, 211, 153, 0.22)";
+        ctx.fillRect(
+          legend.x + 4,
+          cy - rowH / 2 + 2,
+          legend.width - 8,
+          rowH - 4,
+        );
+        ctx.strokeStyle = PROGRESS_FILL;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(
+          legend.x + 4,
+          cy - rowH / 2 + 2,
+          legend.width - 8,
+          rowH - 4,
+        );
+      }
+      const pad = 16;
+      ctx.textAlign = "left";
+      ctx.fillStyle = TEXT_MUTED;
+      ctx.font = `700 22px ${FONT_FAMILY}`;
+      ctx.fillText(`${row.rank}`, legend.x + pad, cy);
+      ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+      ctx.beginPath();
+      ctx.arc(legend.x + pad + 44, cy, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      const shareText = formatShare(row.share);
+      ctx.font = `700 24px ${FONT_FAMILY}`;
+      const shareWidth = ctx.measureText(shareText).width;
+      const nameX = legend.x + pad + 68;
+      const maxName = legend.width - pad - 68 - shareWidth - 14 - 8;
+      const name = clipName(row.name);
+      const size = fitFont(ctx, name, maxName, 26, row.isOwn ? 800 : 600);
+      ctx.font = `${row.isOwn ? 800 : 600} ${size}px ${FONT_FAMILY}`;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(name, nameX, cy);
+      ctx.textAlign = "right";
+      ctx.font = `700 24px ${FONT_FAMILY}`;
+      ctx.fillStyle = row.isOwn ? PROGRESS_FILL : TEXT_MUTED;
+      ctx.fillText(shareText, legend.x + legend.width - 8 - 8, cy);
+    });
+    ctx.restore();
   }
 
   private drawClock(timeline: FrameTimeline): void {

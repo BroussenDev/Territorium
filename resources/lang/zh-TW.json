@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "立即開始付費 {tier} 訂閱嗎？您的免費體驗將立即結束： 剩餘的 {days, plural, other {#}} 天將不會退款並且不會加入到您付費的部分。",
     "confirm_subscribe_over_grant_no_days": "立即開始付費 {tier} 訂閱嗎？您的免費體驗將立即結束： 剩餘的時間將不會退款並且不會加入到您付費的部分。",
     "confirm_tier_change_steam": "馬上訂閱 {tier}？您的新訂閱等級將會以全額價格馬上啟用，本月剩餘的訂閱將不會被退還。",
-    "confirm_tier_switch_currency": "切換到{tier}？新的 30 天期限現在開始，目前訂閱的剩餘天數將遺失。",
+    "confirm_tier_switch_currency": "切換到 {tier}?新的 30 天週期將立即開始。",
     "confirm_upgrade": "升級為 {tier}？您將會被立即按比例收取差價。",
     "cosmetics": "裝飾品",
     "crowns": "皇冠",
     "currency_pack_purchase_success": "貨幣組合包購買成功！",
     "custom_amount": "選擇金額",
     "custom_currency_purchase_success": "翡翠購買成功！",
+    "days_carried_over": "+{days} 天已結轉",
+    "days_converted_note": "你的剩餘天數將轉換為新的等級。",
     "editions": {
       "content": "內容",
       "deluxe": "豪華版",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "切換齊射模式",
     "preview_skin_colors": "外觀顏色",
     "preview_team_colors": "團隊顏色",
-    "price_per_month": "/月",
+    "price_per_month": "/ 30 天",
     "purchase_currency": "購買 {currency}",
     "purchase_failed": "購買失敗。請再試一次。",
     "purchase_pending": "您的購買仍在處理中。其將會稍後出現在您的帳號──如果未出現的話請檢查您的購買紀錄。",
@@ -3268,6 +3270,12 @@
     "seigneur": "主",
     "souverain": "君主",
     "vassal": "附庸"
+  },
+  "support_replies": {
+    "mark_read": "標記為已讀",
+    "open": "開啟我的請求",
+    "title": "團隊已回覆你的請求 {ref}",
+    "title_many": "團隊已回覆你的 {count} 個請求"
   },
   "survival_lobby": {
     "description": "生存模式的規則對所有人相同：選擇地圖，邀請好友，準備好後開始。你也可以獨自遊玩。",
@@ -3899,6 +3907,14 @@
       "ideas_title": "創意與路線圖",
       "links": "全新的「連結」視窗匯集了說明中心、維基、伺服器狀態、排行榜、開發者 API、新聞資料包和 Discord。",
       "links_title": "Territorium 所有連結"
+    },
+    "v0_1_186": {
+      "support_replies": "團隊對你的支援請求的回覆現在會顯示在選單中,並附有開啟你的請求的按鈕。",
+      "support_replies_title": "遊戲內的客服回覆",
+      "tier_change": "變更訂閱等級時,你的剩餘天數會轉換為新等級,而不是作廢。",
+      "tier_change_title": "更公平的訂閱變更",
+      "video_legend": "遊戲結束影片現在會顯示前 5 名玩家的名稱和領土占比,並隨遊戲進程更新。你自己的項目會醒目標示。",
+      "video_legend_title": "影片圖例"
     }
   },
   "win_modal": {

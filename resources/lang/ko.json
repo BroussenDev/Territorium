@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "지금 유료 {tier} 구독을 시작하시겠습니까? 무료 이용은 즉시 종료되며 남은 {days, plural, other {#일}}은 환불되지 않고 유료 기간에 추가되지 않습니다.",
     "confirm_subscribe_over_grant_no_days": "지금 유료 {tier} 구독을 시작하시겠습니까? 무료 이용은 즉시 종료되며 남은 기간은 환불되지 않고 유료 기간에 추가되지 않습니다.",
     "confirm_tier_change_steam": "지금 {tier}에 구독하시겠습니까? 새 등급은 정가로 즉시 시작되며, 이번 달 남은 기간은 환불되지 않습니다.",
-    "confirm_tier_switch_currency": "{tier}로 전환하시겠습니까? 이제 새로운 30일 기간이 시작되며 현재 구독에 남은 일수가 손실됩니다.",
+    "confirm_tier_switch_currency": "{tier}(으)로 전환하시겠습니까? 새로운 30일 기간이 지금 시작됩니다.",
     "confirm_upgrade": "{tier}(으)로 업그레이드하시겠습니까? 지금 일할 계산된 차액이 청구됩니다.",
     "cosmetics": "치장 아이템",
     "crowns": "왕관",
     "currency_pack_purchase_success": "재화 팩 구매 성공!",
     "custom_amount": "수량 선택",
     "custom_currency_purchase_success": "에메랄드 구매 성공!",
+    "days_carried_over": "+{days}일 이월됨",
+    "days_converted_note": "남은 일수는 새 등급으로 전환됩니다.",
     "editions": {
       "content": "구성",
       "deluxe": "디럭스",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "일제사격 모드 전환",
     "preview_skin_colors": "스킨 색상",
     "preview_team_colors": "팀 색상",
-    "price_per_month": "/월",
+    "price_per_month": "/ 30일",
     "purchase_currency": "{currency} 구매",
     "purchase_failed": "구매하지 못했습니다. 다시 시도해 주세요.",
     "purchase_pending": "구매 처리가 진행 중입니다. 곧 계정에 반영됩니다 — 반영되지 않으면 주문 내역을 확인해 보세요.",
@@ -3268,6 +3270,12 @@
     "seigneur": "주님",
     "souverain": "주권자",
     "vassal": "가신"
+  },
+  "support_replies": {
+    "mark_read": "읽음으로 표시",
+    "open": "내 요청 열기",
+    "title": "팀이 회원님의 요청 {ref}에 답변했습니다",
+    "title_many": "팀이 회원님의 요청 {count}건에 답변했습니다"
   },
   "survival_lobby": {
     "description": "서바이벌 규칙은 모두에게 같습니다: 지도를 고르고, 친구를 초대하고, 준비되면 시작하세요. 혼자서도 플레이할 수 있습니다.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "아이디어와 로드맵",
       "links": "새 링크 창에서 도움말 센터, 위키, 서버 상태, 리더보드, 개발자 API, 프레스 킷, Discord를 한곳에서 볼 수 있어요.",
       "links_title": "Territorium의 모든 링크"
+    },
+    "v0_1_186": {
+      "support_replies": "지원 요청에 대한 팀의 답변이 이제 메뉴에 표시되며, 요청을 여는 버튼이 함께 제공됩니다.",
+      "support_replies_title": "게임 내 지원 답변",
+      "tier_change": "구독 등급을 변경하면 남은 일수가 사라지지 않고 새 등급으로 전환됩니다.",
+      "tier_change_title": "더 공정한 구독 변경",
+      "video_legend": "게임 종료 영상에 이제 상위 5명의 이름과 영토 점유율이 표시되며, 게임이 진행되는 동안 갱신됩니다. 내 항목은 강조됩니다.",
+      "video_legend_title": "영상 범례"
     }
   },
   "win_modal": {

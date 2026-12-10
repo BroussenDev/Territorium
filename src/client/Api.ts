@@ -1688,7 +1688,9 @@ export async function fetchTribeStats(
 }
 
 export type PurchaseWithCurrencyResult =
-  | { ok: true }
+  // `convertedDays`: days of the previous subscription tier carried over into
+  // the new one (absent when nothing was converted).
+  | { ok: true; convertedDays?: number }
   // 400 "Insufficient balance": the balance moved since the client's
   // pre-check. Nothing charged.
   | { ok: false; code: "insufficient_balance" }
@@ -1766,7 +1768,18 @@ export async function purchaseWithCurrency(
       );
       return { ok: false, code: "failed" };
     }
-    return { ok: true };
+    let convertedDays: number | undefined;
+    try {
+      const body = (await response.json()) as { convertedDays?: unknown };
+      if (typeof body?.convertedDays === "number" && body.convertedDays > 0) {
+        convertedDays = Math.floor(body.convertedDays);
+      }
+    } catch {
+      // No body, or not JSON: nothing was converted.
+    }
+    return convertedDays === undefined
+      ? { ok: true }
+      : { ok: true, convertedDays };
   } catch (e) {
     console.error("purchaseWithCurrency: request failed", e);
     return { ok: false, code: "failed" };

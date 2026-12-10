@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Jetzt ein kostenpflichtiges {tier}-Abonnement starten? Ihr kostenloser Zugang endet sofort: Die {days, plural, one {Es sind noch # Tage übrig} other {Es sind noch # Tage übrig}} werden nicht zurückerstattet und nicht zu Ihrer bezahlten Zeit hinzugefügt.",
     "confirm_subscribe_over_grant_no_days": "Jetzt ein kostenpflichtiges {tier}-Abonnement starten? Ihr kostenloser Zugang endet sofort und die verbleibende Zeit wird nicht erstattet und nicht zu Ihrer bezahlten Zeit hinzugefügt.",
     "confirm_tier_change_steam": "Jetzt {tier} abonnieren? Ihre neue Stufe beginnt sofort zum vollen Preis und der Rest Ihres aktuellen Monats wird nicht erstattet.",
-    "confirm_tier_switch_currency": "Auf {tier} wechseln? Jetzt beginnt ein neuer 30-Tage-Zeitraum und die verbleibenden Tage Ihres aktuellen Abonnements gehen verloren.",
+    "confirm_tier_switch_currency": "Zu {tier} wechseln? Jetzt beginnt ein neuer 30-Tage-Zeitraum.",
     "confirm_upgrade": "Upgrade auf {tier}? Die anteilige Differenz wird Ihnen jetzt in Rechnung gestellt.",
     "cosmetics": "Kosmetik",
     "crowns": "Kronen",
     "currency_pack_purchase_success": "Kauf des Währungspakets erfolgreich!",
     "custom_amount": "Wählen Sie Betrag",
     "custom_currency_purchase_success": "Smaragdkauf erfolgreich!",
+    "days_carried_over": "+{days} Tage übernommen",
+    "days_converted_note": "Ihre verbleibenden Tage werden in die neue Stufe umgewandelt.",
     "editions": {
       "content": "Inhalt",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Schalten Sie den Salvo-Modus um",
     "preview_skin_colors": "Hautfarben",
     "preview_team_colors": "Teamfarben",
-    "price_per_month": "/Mo",
+    "price_per_month": "/ 30 Tage",
     "purchase_currency": "Kauf {currency}",
     "purchase_failed": "Der Kauf ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "purchase_pending": "Ihr Kauf wird noch bearbeitet. Es wird in Kürze in Ihrem Konto angezeigt. Überprüfen Sie gegebenenfalls Ihren Bestellverlauf.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Herr",
     "souverain": "Souverän",
     "vassal": "Vasall"
+  },
+  "support_replies": {
+    "mark_read": "Als gelesen markieren",
+    "open": "Meine Anfragen öffnen",
+    "title": "Das Team hat auf Ihre Anfrage {ref} geantwortet",
+    "title_many": "Das Team hat auf {count} Ihrer Anfragen geantwortet"
   },
   "survival_lobby": {
     "description": "Die Regeln des Überlebensmodus sind für alle gleich: Wählt die Karte, ladet eure Freunde ein und startet, wenn ihr bereit seid. Ihr könnt auch allein spielen.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideen und Fahrplan",
       "links": "Ein neues Fenster «Links» bündelt das Hilfecenter, das Wiki, den Serverstatus, die Ranglisten, die Entwickler-API, das Pressekit und Discord.",
       "links_title": "Alle Territorium-Links"
+    },
+    "v0_1_186": {
+      "support_replies": "Antworten des Teams auf Ihre Support-Anfragen erscheinen jetzt im Menü, mit einer Schaltfläche, um Ihre Anfragen zu öffnen.",
+      "support_replies_title": "Support-Antworten im Spiel",
+      "tier_change": "Wenn Sie die Abostufe wechseln, werden Ihre verbleibenden Tage in die neue Stufe umgewandelt, statt zu verfallen.",
+      "tier_change_title": "Fairere Abowechsel",
+      "video_legend": "Das Video am Spielende zeigt jetzt die Top 5 der Spieler mit Namen und Landanteil, aktualisiert im Spielverlauf. Ihr eigener Eintrag ist hervorgehoben.",
+      "video_legend_title": "Legende im Video"
     }
   },
   "win_modal": {

@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Vil du starte et betalt {tier}-abonnement nu? Din gratis adgang slutter med det samme: {days, plural, one {# dag tilbage på det er} other {# dage tilbage på det er}} refunderes ikke og føjes ikke til din betalte tid.",
     "confirm_subscribe_over_grant_no_days": "Vil du starte et betalt {tier}-abonnement nu? Din gratis adgang slutter med det samme, og den tid, der er tilbage på den, refunderes ikke og lægges ikke til din betalte tid.",
     "confirm_tier_change_steam": "Vil du abonnere på {tier} nu? Dit nye niveau starter med det samme til fuld pris, og resten af din nuværende måned refunderes ikke.",
-    "confirm_tier_switch_currency": "Skift til {tier}? En ny 30-dages periode starter nu, og de dage, der er tilbage på dit nuværende abonnement, går tabt.",
+    "confirm_tier_switch_currency": "Skift til {tier}? En ny periode på 30 dage starter nu.",
     "confirm_upgrade": "Opgrader til {tier}? Du opkræves den forholdsmæssige difference nu.",
     "cosmetics": "Kosmetik",
     "crowns": "Kroner",
     "currency_pack_purchase_success": "Valutapakke købt!",
     "custom_amount": "Vælg Beløb",
     "custom_currency_purchase_success": "Emerald-køb lykkedes!",
+    "days_carried_over": "+{days} dage overført",
+    "days_converted_note": "Dine resterende dage omregnes til det nye niveau.",
     "editions": {
       "content": "Indhold",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Skift Salvo-tilstand",
     "preview_skin_colors": "Hudfarver",
     "preview_team_colors": "Holdfarver",
-    "price_per_month": "/md",
+    "price_per_month": "/ 30 dage",
     "purchase_currency": "Køb {currency}",
     "purchase_failed": "Køb mislykkedes. Prøv venligst igen.",
     "purchase_pending": "Dit køb behandles stadig. Den vil snart blive vist på din konto – tjek din ordrehistorik, hvis den ikke gør det.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Herre",
     "souverain": "suveræn",
     "vassal": "Vassal"
+  },
+  "support_replies": {
+    "mark_read": "Markér som læst",
+    "open": "Åbn mine henvendelser",
+    "title": "Teamet har svaret på din henvendelse {ref}",
+    "title_many": "Teamet har svaret på {count} af dine henvendelser"
   },
   "survival_lobby": {
     "description": "Reglerne for Overlevelse er de samme for alle: vælg kortet, inviter dine venner og start, når I er klar. Du kan også spille alene.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Idéer og køreplan",
       "links": "Et nyt vindue med links samler hjælpecenteret, wikien, serverstatus, ranglister, udvikler-API, pressekit og Discord.",
       "links_title": "Alle Territorium-links"
+    },
+    "v0_1_186": {
+      "support_replies": "Teamets svar på dine supporthenvendelser vises nu i menuen, med en knap til at åbne dine henvendelser.",
+      "support_replies_title": "Supportsvar i spillet",
+      "tier_change": "Når du skifter abonnementsniveau, omregnes dine resterende dage til det nye niveau i stedet for at gå tabt.",
+      "tier_change_title": "Mere retfærdige abonnementsskift",
+      "video_legend": "Videoen ved spillets slutning viser nu de 5 bedste spillere med navn og andel af landet, opdateret undervejs. Din egen linje er fremhævet.",
+      "video_legend_title": "Forklaring i videoen"
     }
   },
   "win_modal": {

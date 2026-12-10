@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Een betaald {tier} abbonement nu starten? Je gratis toegang eindigt onmiddelijk: de {days, plural, one {# dag resterend} other {# dagen resterend}} erop zijn niet terugbetaald en worden niet toegevoegd aan je betaalde tijd.",
     "confirm_subscribe_over_grant_no_days": "Een betaald {tier} abonnement nu starten? Je gratis toegang eindigt onmiddellijk, en de resterende tijd wordt niet terugbetaald en niet toegevoegd aan je betaalde tijd.",
     "confirm_tier_change_steam": "Nu abonneren op {tier}? Je nieuwe rang begint onmiddellijk tegen de volle prijs, en de rest van je huidige maand wordt niet terugbetaald.",
-    "confirm_tier_switch_currency": "Overschakelen naar {tier}? Er gaat nu een nieuwe periode van 30 dagen in en de resterende dagen van uw huidige abonnement gaan verloren.",
+    "confirm_tier_switch_currency": "Overstappen naar {tier}? Er begint nu een nieuwe periode van 30 dagen.",
     "confirm_upgrade": "Upgrade naar {tier}? Je zult nu het afgeschreven verschil in rekening brengen.",
     "cosmetics": "Cosmetica",
     "crowns": "Kronen",
     "currency_pack_purchase_success": "Aankoop valutapakket geslaagd!",
     "custom_amount": "Kies aantal",
     "custom_currency_purchase_success": "Emerald-aankoop succesvol!",
+    "days_carried_over": "+{days} dagen overgenomen",
+    "days_converted_note": "Je resterende dagen worden omgezet naar het nieuwe niveau.",
     "editions": {
       "content": "Inhoud",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Salvo modus in-/uitschakelen",
     "preview_skin_colors": "Skin kleuren",
     "preview_team_colors": "Team kleuren",
-    "price_per_month": "/maand",
+    "price_per_month": "/ 30 dagen",
     "purchase_currency": "Koop {currency}",
     "purchase_failed": "Aankoop mislukt. Probeer het opnieuw.",
     "purchase_pending": "Uw aankoop wordt nog steeds verwerkt. Het verschijnt binnenkort op uw account - bekijk uw bestelgeschiedenis als dit niet het geval is.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Heer",
     "souverain": "Soeverein",
     "vassal": "Vazal"
+  },
+  "support_replies": {
+    "mark_read": "Markeren als gelezen",
+    "open": "Mijn verzoeken openen",
+    "title": "Het team heeft gereageerd op je verzoek {ref}",
+    "title_many": "Het team heeft gereageerd op {count} van je verzoeken"
   },
   "survival_lobby": {
     "description": "De regels van Overleven zijn voor iedereen gelijk: kies de kaart, nodig je vrienden uit en begin wanneer jullie klaar zijn. Je kunt ook alleen spelen.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideeën en roadmap",
       "links": "Een nieuw venster Links bundelt het helpcentrum, de wiki, de serverstatus, de ranglijsten, de ontwikkelaars-API, het pressekit en Discord.",
       "links_title": "Alle Territorium-links"
+    },
+    "v0_1_186": {
+      "support_replies": "Antwoorden van het team op je supportverzoeken verschijnen nu in het menu, met een knop om je verzoeken te openen.",
+      "support_replies_title": "Supportantwoorden in het spel",
+      "tier_change": "Als je van abonnementsniveau wisselt, worden je resterende dagen omgezet naar het nieuwe niveau in plaats van te vervallen.",
+      "tier_change_title": "Eerlijkere abonnementswissels",
+      "video_legend": "De video aan het einde van het spel toont nu de top 5 spelers met naam en aandeel van het land, bijgewerkt tijdens het spel. Je eigen regel is gemarkeerd.",
+      "video_legend_title": "Legenda in de video"
     }
   },
   "win_modal": {

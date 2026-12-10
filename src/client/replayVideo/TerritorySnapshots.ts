@@ -40,13 +40,16 @@ export type SnapshotSource = Pick<
   | "ownerID"
   | "terrainByte"
   | "playerBySmallID"
->;
+> &
+  Partial<Pick<GameView, "myPlayer">>;
 
 export interface TerritorySnapshot {
   /** Game tick the snapshot was taken at. */
   tick: number;
   /** Palette index per grid cell, row-major. 0 = no owner. */
   owners: Uint8Array;
+  /** Cells owned per palette index, counted while sampling (legend shares). */
+  counts?: Uint32Array;
 }
 
 /** Everything the video renderer needs, read-only once recording is over. */
@@ -56,6 +59,10 @@ export interface TerritoryRecording {
   terrain: Uint8Array;
   /** Palette: index -> colour. Index 0 is unused (no owner). */
   colors: readonly RgbColor[];
+  /** Display name per palette index, as the game shows it in game. */
+  names?: readonly string[];
+  /** Palette index of the viewing player, 0 when none. */
+  ownIndex?: number;
   frames: readonly TerritorySnapshot[];
 }
 
@@ -165,6 +172,17 @@ export class OwnerPalette {
   colors(): RgbColor[] {
     return this.colorList.slice();
   }
+
+  /** Owner smallID per palette index (0 for the unused slot). */
+  smallIDs(): number[] {
+    const ids: number[] = new Array(this.colorList.length).fill(0);
+    for (const [smallID, index] of this.indexBySmallID) {
+      if (index < ids.length && index !== SNAPSHOT_OTHER_OWNER_INDEX) {
+        ids[index] = smallID;
+      }
+    }
+    return ids;
+  }
 }
 
 /**
@@ -180,6 +198,7 @@ export function sampleRows(
   terrain: Uint8Array | null,
   fromRow: number,
   toRow: number,
+  counts: Uint32Array | null = null,
 ): void {
   const { scale, width } = grid;
   const half = Math.floor(scale / 2);
@@ -193,6 +212,7 @@ export function sampleRows(
       let index = palette.known(smallID);
       if (index < 0) index = palette.register(smallID, colorOf(smallID));
       owners[cell] = index;
+      if (counts !== null) counts[index]++;
       if (terrain !== null) terrain[cell] = source.terrainByte(ref);
     }
   }
@@ -201,6 +221,7 @@ export function sampleRows(
 interface CaptureJob {
   tick: number;
   owners: Uint8Array;
+  counts: Uint32Array;
   nextRow: number;
 }
 
@@ -234,6 +255,7 @@ export class TerritorySnapshotRecorder implements Controller {
   private readonly listeners = new Set<() => void>();
   private frames: TerritorySnapshot[] = [];
   private readonly terrain: Uint8Array;
+  private names: string[] = [""];
   private job: CaptureJob | null = null;
   private finalRequested = false;
 
@@ -294,6 +316,8 @@ export class TerritorySnapshotRecorder implements Controller {
       grid: this.grid,
       terrain: this.terrain,
       colors: this.palette.colors(),
+      names: this.namesNow(),
+      ownIndex: this.ownIndex(),
       frames: this.frames,
     };
   }
@@ -320,6 +344,7 @@ export class TerritorySnapshotRecorder implements Controller {
     this.job = {
       tick,
       owners: new Uint8Array(this.grid.width * this.grid.height),
+      counts: new Uint32Array(SNAPSHOT_OTHER_OWNER_INDEX + 1),
       nextRow: 0,
     };
     this.schedule(() => this.runSlice());
@@ -342,6 +367,7 @@ export class TerritorySnapshotRecorder implements Controller {
         this.terrain,
         from,
         to,
+        job.counts,
       );
       job.nextRow = to;
       if (this.now() - started >= SLICE_BUDGET_MS) break;
@@ -351,7 +377,7 @@ export class TerritorySnapshotRecorder implements Controller {
       return;
     }
     this.job = null;
-    this.keep({ tick: job.tick, owners: job.owners });
+    this.keep({ tick: job.tick, owners: job.owners, counts: job.counts });
   }
 
   private keep(frame: TerritorySnapshot): void {
@@ -366,6 +392,34 @@ export class TerritorySnapshotRecorder implements Controller {
 
   private notify(): void {
     for (const listener of this.listeners) listener();
+  }
+
+  // Names are read once per palette slot, the first time it is requested.
+  private namesNow(): string[] {
+    const ids = this.palette.smallIDs();
+    for (let i = this.names.length; i < ids.length; i++) {
+      this.names[i] = this.nameOf(ids[i]);
+    }
+    return this.names.slice();
+  }
+
+  private ownIndex(): number {
+    try {
+      const me = this.game.myPlayer?.();
+      return me ? Math.max(0, this.palette.known(me.smallID())) : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  /** The name the game already shows publicly for this owner. */
+  private nameOf(smallID: number): string {
+    try {
+      const owner = this.game.playerBySmallID(smallID);
+      return owner.isPlayer() ? owner.mapDisplayName() : "";
+    } catch {
+      return "";
+    }
   }
 
   private colorOf(smallID: number): RgbColor | null {

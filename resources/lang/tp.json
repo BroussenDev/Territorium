@@ -94,6 +94,18 @@
       "weak": "[P1] li wawa ala."
     }
   },
+  "clan_modal": {
+    "copy_invite_link": "o kama jo e linja pi toki kama",
+    "invite_link_copied": "sina jo e linja pi toki kama",
+    "invite_clan_not_found": "kulupu ni li lon ala.",
+    "invite_joined": "sina kama lon [{tag}]!",
+    "via_invite_link": "tan linja pi toki kama"
+  },
+  "cosmetics": {
+    "history_days": "musi li awen {days} suno",
+    "history_days_info": "musi sina en musi pi pali sin li awen lon lipu pi tenpo pini lon suno {days}, ala suno {base}. o lukin e ona lon lipu sina, lipu musi.",
+    "view_game_history": "o lukin e lipu pi musi mi"
+  },
   "difficulty": {
     "Balanced": "pona",
     "Impossible": "ken ala",
@@ -307,6 +319,11 @@
     "fantasy": "ma ante",
     "regional": "ma lili"
   },
+  "map_editor": {
+    "publish_error_email_unverified": "o pona e nimi leko sina (email) la, sina ken pana e lipu ma.",
+    "publish_error_weekly_limit": "sina ken pana e lipu ma 3 lon esun pi suno 7: o pali sin tan tenpo kama.",
+    "publish_rule_gallery_only": "lipu li kama tan lipu kulupu la, ona li tawa ma lipu pi musi ni taso. ona li tawa Steam Workshop taso la, sina o pana e ona tan ilo Steam."
+  },
   "player_panel": {
     "trade_cooldown": "tenpo lili la sina ken pali e ni"
   },
@@ -375,6 +392,18 @@
     "options_title": "ken",
     "start": "o open",
     "title": "jan musi wan"
+  },
+  "store": {
+    "confirm_tier_switch_currency": "sina wile ante tawa {tier} anu seme? tenpo sin pi tenpo suno 30 li open tan tenpo ni.",
+    "days_carried_over": "+{days} tenpo suno li tawa",
+    "days_converted_note": "tenpo suno pi sina li awen la, ona li ante tawa sijelo sin.",
+    "price_per_month": "/ tenpo suno 30"
+  },
+  "support_replies": {
+    "mark_read": "o pana e nimi 'lukin'",
+    "open": "o open e wile mi",
+    "title": "kulupu li toki e wile sina {ref}",
+    "title_many": "kulupu li toki e wile {count} sina"
   },
   "unit_type": {
     "atom_bomb": "ilo pi pakala wawa pi kipisi ijo",
@@ -547,23 +576,14 @@
       "ideas_title": "pilin en lipu tawa kama",
       "links": "poki lawa sin li lon e lipu pona, lipu sona, lipu ilo, lipu nanpa, lipu pali, lipu toki, en Discord.",
       "links_title": "lipu ale pi Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "toki pi kulupu tawa wile sina pi pana sona li lon lipu ilo. ilo open li lon.",
+      "support_replies_title": "toki pi pana sona lon musi",
+      "tier_change": "sina ante e sijelo pi lanpan suli la, tenpo suno pi awen sina li ante tawa sijelo sin. ona li weka ala.",
+      "tier_change_title": "ante pi lanpan suli li pona mute",
+      "video_legend": "sitelen tawa pi pini musi li pana e jan nanpa luka. nimi jan en ma ona li lon. ona li ante lon musi. linja sina li suli.",
+      "video_legend_title": "lipu pi sitelen tawa"
     }
-  },
-  "cosmetics": {
-    "history_days": "musi li awen {days} suno",
-    "history_days_info": "musi sina en musi pi pali sin li awen lon lipu pi tenpo pini lon suno {days}, ala suno {base}. o lukin e ona lon lipu sina, lipu musi.",
-    "view_game_history": "o lukin e lipu pi musi mi"
-  },
-  "map_editor": {
-    "publish_error_email_unverified": "o pona e nimi leko sina (email) la, sina ken pana e lipu ma.",
-    "publish_error_weekly_limit": "sina ken pana e lipu ma 3 lon esun pi suno 7: o pali sin tan tenpo kama.",
-    "publish_rule_gallery_only": "lipu li kama tan lipu kulupu la, ona li tawa ma lipu pi musi ni taso. ona li tawa Steam Workshop taso la, sina o pana e ona tan ilo Steam."
-  },
-  "clan_modal": {
-    "copy_invite_link": "o kama jo e linja pi toki kama",
-    "invite_link_copied": "sina jo e linja pi toki kama",
-    "invite_clan_not_found": "kulupu ni li lon ala.",
-    "invite_joined": "sina kama lon [{tag}]!",
-    "via_invite_link": "tan linja pi toki kama"
   }
 }

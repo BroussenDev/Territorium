@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Bắt đầu đăng ký {tier} ngay bây giờ? Quyền truy cập miễn phí của bạn sẽ kết thúc ngay lập tức: {days, plural, one {# ngày còn lại sẽ} other {# ngày còn lại sẽ}} không được hoàn lại và không được cộng vào thời gian trả phí của bạn.",
     "confirm_subscribe_over_grant_no_days": "Bắt đầu đăng ký {tier} ngay bây giờ? Quyền truy cập miễn phí của bạn sẽ kết thúc ngay lập tức, và thời gian còn lại sẽ không được hoàn lại và không được cộng vào thời gian trả phí của bạn.",
     "confirm_tier_change_steam": "Đăng ký {tier} ngay? Gói mới của bạn sẽ có hiệu lực ngay với giá đầy đủ và phần còn lại của tháng hiện tại sẽ không được hoàn lại tiền.",
-    "confirm_tier_switch_currency": "Chuyển sang {tier}? Khoảng thời gian 30 ngày mới bắt đầu ngay bây giờ và số ngày còn lại của đăng ký hiện tại của bạn sẽ bị mất.",
+    "confirm_tier_switch_currency": "Chuyển sang {tier}? Một chu kỳ 30 ngày mới bắt đầu ngay bây giờ.",
     "confirm_upgrade": "Nâng cấp lên gói {tier}? Bạn sẽ chỉ phải thanh toán phần chênh lệch theo tỷ lệ ngay bây giờ.",
     "cosmetics": "Vật trang trí",
     "crowns": "Vương miện",
     "currency_pack_purchase_success": "Mua gói tiền tệ thành công!",
     "custom_amount": "Chọn số lượng",
     "custom_currency_purchase_success": "Mua ngọc lục bảo thành công!",
+    "days_carried_over": "+{days} ngày được chuyển sang",
+    "days_converted_note": "Số ngày còn lại của bạn được quy đổi sang gói mới.",
     "editions": {
       "content": "Nội dung",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Chuyển sang chế độ bắn hàng loạt",
     "preview_skin_colors": "Màu Skin",
     "preview_team_colors": "Màu Đội",
-    "price_per_month": "/tháng",
+    "price_per_month": "/ 30 ngày",
     "purchase_currency": "Mua {currency}",
     "purchase_failed": "Giao dịch mua thất bại. Vui lòng thử lại.",
     "purchase_pending": "Giao dịch của bạn vẫn đang được xử lý. Sản phẩm sẽ sớm xuất hiện trong tài khoản — hãy kiểm tra lịch sử đơn hàng nếu không thấy.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Chúa ơi",
     "souverain": "có chủ quyền",
     "vassal": "chư hầu"
+  },
+  "support_replies": {
+    "mark_read": "Đánh dấu đã đọc",
+    "open": "Mở các yêu cầu của tôi",
+    "title": "Đội ngũ đã trả lời yêu cầu {ref} của bạn",
+    "title_many": "Đội ngũ đã trả lời {count} yêu cầu của bạn"
   },
   "survival_lobby": {
     "description": "Luật Sinh tồn giống nhau cho mọi người: chọn bản đồ, mời bạn bè và bắt đầu khi sẵn sàng. Bạn cũng có thể chơi một mình.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ý tưởng và lộ trình phát triển",
       "links": "Cửa sổ Liên kết mới tập hợp trung tâm trợ giúp, wiki, trạng thái máy chủ, bảng xếp hạng, API cho nhà phát triển, bộ tài liệu báo chí và Discord.",
       "links_title": "Tất cả liên kết Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Phản hồi của đội ngũ cho các yêu cầu hỗ trợ của bạn giờ xuất hiện trong menu, kèm nút mở các yêu cầu của bạn.",
+      "support_replies_title": "Phản hồi hỗ trợ ngay trong game",
+      "tier_change": "Khi bạn đổi gói đăng ký, số ngày còn lại được quy đổi sang gói mới thay vì bị mất.",
+      "tier_change_title": "Đổi gói đăng ký công bằng hơn",
+      "video_legend": "Video cuối trận giờ hiển thị top 5 người chơi cùng tên và tỷ lệ lãnh thổ, cập nhật theo diễn biến trận đấu. Dòng của bạn được làm nổi bật.",
+      "video_legend_title": "Chú giải trong video"
     }
   },
   "win_modal": {

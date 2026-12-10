@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Mulai berlangganan {tier} berbayar sekarang? Akses gratis Anda segera berakhir: {days, plural, one {# hari tersisa} other {# hari tersisa}} tidak dikembalikan dan tidak ditambahkan ke waktu berbayar Anda.",
     "confirm_subscribe_over_grant_no_days": "Mulai berlangganan {tier} berbayar sekarang? Akses gratis Anda segera berakhir, dan waktu yang tersisa tidak dikembalikan atau ditambahkan ke waktu berbayar Anda.",
     "confirm_tier_change_steam": "Berlangganan {tier} sekarang? Tingkatan baru Anda akan segera dimulai dengan harga penuh, dan sisa bulan ini tidak akan dikembalikan.",
-    "confirm_tier_switch_currency": "Beralih ke {tier}? Periode 30 hari baru dimulai sekarang dan sisa hari pada langganan Anda saat ini akan hilang.",
+    "confirm_tier_switch_currency": "Beralih ke {tier}? Periode 30 hari yang baru dimulai sekarang.",
     "confirm_upgrade": "Tingkatkan ke {tier}? Anda akan dikenakan biaya selisih prorata sekarang.",
     "cosmetics": "Kosmetik",
     "crowns": "Mahkota",
     "currency_pack_purchase_success": "Pembelian paket mata uang berhasil!",
     "custom_amount": "Pilih Jumlah",
     "custom_currency_purchase_success": "Pembelian zamrud berhasil!",
+    "days_carried_over": "+{days} hari dibawa",
+    "days_converted_note": "Sisa harimu dikonversi ke tingkat yang baru.",
     "editions": {
       "content": "Isi",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Alihkan Mode Salvo",
     "preview_skin_colors": "Warna kulit",
     "preview_team_colors": "Warna tim",
-    "price_per_month": "/bln",
+    "price_per_month": "/ 30 hari",
     "purchase_currency": "Beli {currency}",
     "purchase_failed": "Pembelian gagal. Silakan coba lagi.",
     "purchase_pending": "Pembelian Anda masih diproses. Ini akan segera muncul di akun Anda — periksa riwayat pesanan Anda jika tidak.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Yang mulia",
     "souverain": "Berdaulat",
     "vassal": "Pengikut"
+  },
+  "support_replies": {
+    "mark_read": "Tandai sudah dibaca",
+    "open": "Buka permintaanku",
+    "title": "Tim telah membalas permintaanmu {ref}",
+    "title_many": "Tim telah membalas {count} permintaanmu"
   },
   "survival_lobby": {
     "description": "Aturan Bertahan Hidup sama untuk semua: pilih peta, undang teman, dan mulai saat kalian siap. Kamu juga bisa bermain sendiri.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ide dan peta jalan",
       "links": "Jendela Tautan baru memuat pusat bantuan, wiki, status server, papan peringkat, API pengembang, kit pers, dan Discord.",
       "links_title": "Semua tautan Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Balasan tim atas permintaan dukunganmu kini muncul di menu, dengan tombol untuk membuka permintaanmu.",
+      "support_replies_title": "Jawaban dukungan di dalam game",
+      "tier_change": "Saat kamu mengganti tingkat langganan, sisa harimu dikonversi ke tingkat baru, bukan hilang.",
+      "tier_change_title": "Perubahan langganan yang lebih adil",
+      "video_legend": "Video akhir permainan kini menampilkan 5 pemain teratas beserta nama dan persentase wilayahnya, diperbarui selama permainan. Barismu sendiri disorot.",
+      "video_legend_title": "Legenda di video"
     }
   },
   "win_modal": {

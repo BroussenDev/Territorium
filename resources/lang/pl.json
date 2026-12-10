@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "Rozpocząć płatną subskrypcję {tier} teraz? Twój bezpłatny dostęp kończy się natychmiast: {days, plural, one {Pozostało # dnia} other {Pozostało # dni}} nie zostanie zwrócone i nie zostanie dodane do opłaconego czasu.",
     "confirm_subscribe_over_grant_no_days": "Rozpocząć płatną subskrypcję {tier} teraz? Twój bezpłatny dostęp kończy się natychmiast, a pozostały czas nie jest zwracany i nie jest dodawany do czasu opłaconego.",
     "confirm_tier_change_steam": "Subskrybujesz teraz {tier}? Twój nowy poziom rozpoczyna się natychmiast w pełnej cenie, a reszta bieżącego miesiąca nie podlega zwrotowi.",
-    "confirm_tier_switch_currency": "Przełączyć na {tier}? Rozpoczyna się teraz nowy 30-dniowy okres, a pozostałe dni aktualnej subskrypcji przepadają.",
+    "confirm_tier_switch_currency": "Przejść na {tier}? Nowy 30-dniowy okres zaczyna się teraz.",
     "confirm_upgrade": "Uaktualnić do {tier}? Teraz zostanie Ci naliczona proporcjonalna różnica.",
     "cosmetics": "Kosmetyki",
     "crowns": "Korony",
     "currency_pack_purchase_success": "Zakup pakietu walutowego powiódł się!",
     "custom_amount": "Wybierz kwotę",
     "custom_currency_purchase_success": "Zakup szmaragdowy udany!",
+    "days_carried_over": "+{days} dni przeniesionych",
+    "days_converted_note": "Twoje pozostałe dni zostaną przeliczone na nowy poziom.",
     "editions": {
       "content": "Zawartość",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Przełącz tryb salwy",
     "preview_skin_colors": "Kolory skóry",
     "preview_team_colors": "Kolory drużyny",
-    "price_per_month": "/mies",
+    "price_per_month": "/ 30 dni",
     "purchase_currency": "Kup {currency}",
     "purchase_failed": "Zakup nie powiódł się. Spróbuj ponownie.",
     "purchase_pending": "Twój zakup jest nadal przetwarzany. Wkrótce pojawi się na Twoim koncie — jeśli nie, sprawdź historię zamówień.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Lord",
     "souverain": "Suwerenny",
     "vassal": "Wasal"
+  },
+  "support_replies": {
+    "mark_read": "Oznacz jako przeczytane",
+    "open": "Otwórz moje zgłoszenia",
+    "title": "Zespół odpowiedział na Twoje zgłoszenie {ref}",
+    "title_many": "Zespół odpowiedział na {count} Twoich zgłoszeń"
   },
   "survival_lobby": {
     "description": "Zasady Przetrwania są takie same dla wszystkich: wybierz mapę, zaproś znajomych i zacznij, gdy będziecie gotowi. Możesz też grać sam.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Pomysły i plan rozwoju",
       "links": "Nowe okno Linki zbiera centrum pomocy, wiki, status serwerów, tabele wyników, API dla deweloperów, zestaw prasowy i Discord.",
       "links_title": "Wszystkie linki Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Odpowiedzi zespołu na Twoje zgłoszenia do pomocy pojawiają się teraz w menu, z przyciskiem otwierającym Twoje zgłoszenia.",
+      "support_replies_title": "Odpowiedzi pomocy w grze",
+      "tier_change": "Gdy zmieniasz poziom subskrypcji, pozostałe dni są przeliczane na nowy poziom zamiast przepadać.",
+      "tier_change_title": "Uczciwsze zmiany subskrypcji",
+      "video_legend": "Film na koniec gry pokazuje teraz 5 najlepszych graczy z nazwami i udziałem w terytorium, aktualizowany w trakcie gry. Twój wpis jest wyróżniony.",
+      "video_legend_title": "Legenda w filmie"
     }
   },
   "win_modal": {

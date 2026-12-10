@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "立即开始付费 {tier} 订阅吗？您的免费访问立即结束：{days, plural, one {还剩#天} other {还剩#天}} 不会退还，也不会添加到您的付费时间中。",
     "confirm_subscribe_over_grant_no_days": "立即开始付费 {tier} 订阅吗？您的免费访问将立即结束，剩余的时间不会退还，也不会添加到您的付费时间中。",
     "confirm_tier_change_steam": "现在就订阅{tier}吗？您的新套餐将立即以全价开始，并且当月剩余费用不予退还。",
-    "confirm_tier_switch_currency": "切换到{tier}？新的 30 天期限现在开始，当前订阅的剩余天数将丢失。",
+    "confirm_tier_switch_currency": "切换到 {tier}?新的 30 天周期将立即开始。",
     "confirm_upgrade": "升级到{tier}？现在您需要支付按比例分配的差价。",
     "cosmetics": "化妆品",
     "crowns": "皇冠",
     "currency_pack_purchase_success": "货币合集包购买成功！",
     "custom_amount": "选择金额",
     "custom_currency_purchase_success": "翡翠购买成功！",
+    "days_carried_over": "+{days} 天已结转",
+    "days_converted_note": "你的剩余天数将转换为新的等级。",
     "editions": {
       "content": "内容",
       "deluxe": "豪华版",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "切换齐射模式",
     "preview_skin_colors": "肤色",
     "preview_team_colors": "球队颜色",
-    "price_per_month": "/月",
+    "price_per_month": "/ 30 天",
     "purchase_currency": "购买{currency}",
     "purchase_failed": "购买失败。请再试一次。",
     "purchase_pending": "您的购买仍在处理中。它很快就会出现在您的帐户中 - 如果没有出现，请检查您的订单历史记录。",
@@ -3268,6 +3270,12 @@
     "seigneur": "主",
     "souverain": "君主",
     "vassal": "附庸"
+  },
+  "support_replies": {
+    "mark_read": "标记为已读",
+    "open": "打开我的请求",
+    "title": "团队已回复你的请求 {ref}",
+    "title_many": "团队已回复你的 {count} 个请求"
   },
   "survival_lobby": {
     "description": "生存模式的规则对所有人相同：选择地图，邀请好友，准备好后开始。你也可以独自游玩。",
@@ -3899,6 +3907,14 @@
       "ideas_title": "创意与路线图",
       "links": "新的“链接”窗口汇集了帮助中心、维基、服务器状态、排行榜、开发者 API、媒体资料包和 Discord。",
       "links_title": "Territorium 全部链接"
+    },
+    "v0_1_186": {
+      "support_replies": "团队对你的支持请求的回复现在会显示在菜单中,并附有打开你的请求的按钮。",
+      "support_replies_title": "游戏内的客服回复",
+      "tier_change": "更改订阅等级时,你的剩余天数会转换为新等级,而不是作废。",
+      "tier_change_title": "更公平的订阅变更",
+      "video_legend": "游戏结束视频现在会显示前 5 名玩家的名称和领土占比,并随游戏进程更新。你自己的条目会高亮显示。",
+      "video_legend_title": "视频图例"
     }
   },
   "win_modal": {

@@ -3100,13 +3100,15 @@
     "confirm_subscribe_over_grant": "¿Iniciar una suscripción paga {tier} ahora? Su acceso gratuito finaliza inmediatamente: el {days, plural, one {# el día que queda es} other {# quedan días}} no se reembolsa ni se agrega a su tiempo pagado.",
     "confirm_subscribe_over_grant_no_days": "¿Iniciar una suscripción paga {tier} ahora? Su acceso gratuito finaliza inmediatamente y el tiempo restante no se reembolsa ni se agrega a su tiempo pago.",
     "confirm_tier_change_steam": "¿Suscribirse a {tier} ahora? Su nuevo nivel comienza inmediatamente al precio completo y el resto del mes actual no se reembolsa.",
-    "confirm_tier_switch_currency": "¿Cambiar a {tier}? Ahora comienza un nuevo período de 30 días y los días restantes de su suscripción actual se pierden.",
+    "confirm_tier_switch_currency": "¿Cambiar a {tier}? Un nuevo periodo de 30 días empieza ahora.",
     "confirm_upgrade": "¿Actualizar a {tier}? Se le cobrará la diferencia prorrateada ahora.",
     "cosmetics": "Cosméticos",
     "crowns": "coronas",
     "currency_pack_purchase_success": "¡Compra del paquete de divisas exitosa!",
     "custom_amount": "Elija cantidad",
     "custom_currency_purchase_success": "¡Compra de esmeralda exitosa!",
+    "days_carried_over": "+{days} días trasladados",
+    "days_converted_note": "Tus días restantes se convierten al nuevo nivel.",
     "editions": {
       "content": "Contenido",
       "deluxe": "Deluxe",
@@ -3159,7 +3161,7 @@
     "preview_salvo_toggle": "Alternar modo de salvación",
     "preview_skin_colors": "Colores de piel",
     "preview_team_colors": "Colores del equipo",
-    "price_per_month": "/mes",
+    "price_per_month": "/ 30 días",
     "purchase_currency": "Compra {currency}",
     "purchase_failed": "Compra fallida. Por favor inténtalo de nuevo.",
     "purchase_pending": "Tu compra aún se está procesando. Aparecerá en su cuenta en breve; consulte su historial de pedidos si no es así.",
@@ -3268,6 +3270,12 @@
     "seigneur": "Señor",
     "souverain": "soberano",
     "vassal": "vasallo"
+  },
+  "support_replies": {
+    "mark_read": "Marcar como leído",
+    "open": "Abrir mis solicitudes",
+    "title": "El equipo ha respondido a tu solicitud {ref}",
+    "title_many": "El equipo ha respondido a {count} de tus solicitudes"
   },
   "survival_lobby": {
     "description": "Las reglas de Supervivencia son iguales para todos: elige el mapa, invita a tus amigos y empieza cuando estéis listos. También puedes jugar solo.",
@@ -3899,6 +3907,14 @@
       "ideas_title": "Ideas y hoja de ruta",
       "links": "Una nueva ventana de Enlaces reúne el centro de ayuda, la wiki, el estado de los servidores, las clasificaciones, la API para desarrolladores, el kit de prensa y Discord.",
       "links_title": "Todos los enlaces de Territorium"
+    },
+    "v0_1_186": {
+      "support_replies": "Las respuestas del equipo a tus solicitudes de soporte aparecen ahora en el menú, con un botón para abrir tus solicitudes.",
+      "support_replies_title": "Respuestas de soporte en el juego",
+      "tier_change": "Al cambiar de nivel de suscripción, tus días restantes se convierten al nuevo nivel en lugar de perderse.",
+      "tier_change_title": "Cambios de suscripción más justos",
+      "video_legend": "El vídeo del final de la partida muestra ahora el top 5 de jugadores con su nombre y su porcentaje del territorio, actualizado a lo largo de la partida. Tu propia entrada aparece resaltada.",
+      "video_legend_title": "Leyenda en el vídeo"
     }
   },
   "win_modal": {
