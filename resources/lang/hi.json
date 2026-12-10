@@ -1615,6 +1615,20 @@
     "troops_max": "आपके सैनिक अधिकतम पर हैं: बर्बाद होने से बचाने के लिए हमला करें या निर्माण करें।",
     "under_attack": "आप पर हमला हो रहा है। जिस सीमा पर हमला हो रहा है वहाँ सैनिक रखें।"
   },
+  "gamepad": {
+    "hint_back": "वापस",
+    "hint_build": "निर्माण",
+    "hint_cancel": "रद्द करें",
+    "hint_click": "चुनें / हमला करें",
+    "hint_confirm": "पुष्टि करें",
+    "hint_menu": "मेनू",
+    "hint_navigate": "नेविगेट करें",
+    "hint_radial": "क्रियाएँ",
+    "hint_scroll": "स्क्रॉल",
+    "hint_tabs": "टैब",
+    "hint_troops": "सैनिक",
+    "hint_zoom": "ज़ूम"
+  },
   "graphics_check": {
     "fps_about": "लगभग {fps} FPS",
     "fps_more": "{fps} FPS से अधिक",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "दुनिया की आवाज़ें",
     "audio_world_sounds_desc": "निर्माण की आवाज़ें और ज़ूम करने पर शहरों, बंदरगाहों, कारखानों और रेलगाड़ियों का हल्का माहौल।",
     "audio_world_volume": "दुनिया की आवाज़ों की ध्वनि",
-    "audio_world_volume_desc": "निर्माण की आवाज़ें और माहौल कितने तेज़ हों।"
+    "audio_world_volume_desc": "निर्माण की आवाज़ें और माहौल कितने तेज़ हों।",
+    "controller_title": "कंट्रोलर",
+    "controller_enabled": "कंट्रोलर समर्थन",
+    "controller_enabled_desc": "गेमपैड से खेलें: दायाँ स्टिक कर्सर चलाता है, बायाँ स्टिक नक्शा चलाता है।",
+    "controller_cursor_speed": "कर्सर की गति",
+    "controller_cursor_speed_desc": "दायाँ स्टिक स्क्रीन पर कर्सर को कितनी तेज़ी से चलाता है।",
+    "controller_dead_zone": "स्टिक का डेड ज़ोन",
+    "controller_dead_zone_desc": "स्टिक की छोटी हलचल को अनदेखा करता है। कर्सर खिसकता हो तो इसे बढ़ाएँ।",
+    "controller_vibration": "कंपन",
+    "controller_vibration_desc": "किसी क्रिया की पुष्टि करने पर हल्का कंपन।"
   },
   "username": {
     "account_invalid_chars": "उपयोगकर्ता नाम में केवल अक्षर, संख्याएँ, अंडरस्कोर, हाइफ़न और शब्दों के बीच एकल रिक्त स्थान हो सकते हैं।",

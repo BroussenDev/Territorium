@@ -1615,6 +1615,20 @@
     "troops_max": "Dine tropper er på maksimum: angrib eller byg, så du ikke spilder dem.",
     "under_attack": "Du bliver angrebet. Hold tropper ved grænsen, der bliver ramt."
   },
+  "gamepad": {
+    "hint_back": "Tilbage",
+    "hint_build": "Byg",
+    "hint_cancel": "Annuller",
+    "hint_click": "Vælg / Angrib",
+    "hint_confirm": "Bekræft",
+    "hint_menu": "Menu",
+    "hint_navigate": "Naviger",
+    "hint_radial": "Handlinger",
+    "hint_scroll": "Rul",
+    "hint_tabs": "Faner",
+    "hint_troops": "Tropper",
+    "hint_zoom": "Zoom"
+  },
   "graphics_check": {
     "fps_about": "Omkring {fps} FPS",
     "fps_more": "Over {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Verdenslyde",
     "audio_world_sounds_desc": "Byggelyde og en blød stemning fra byer, havne, fabrikker og tog, når du zoomer ind.",
     "audio_world_volume": "Lydstyrke for verdenslyde",
-    "audio_world_volume_desc": "Hvor høje byggelydene og stemningen er."
+    "audio_world_volume_desc": "Hvor høje byggelydene og stemningen er.",
+    "controller_title": "Controller",
+    "controller_enabled": "Understøttelse af controller",
+    "controller_enabled_desc": "Spil med en controller: højre stick flytter markøren, venstre stick flytter kortet.",
+    "controller_cursor_speed": "Markørhastighed",
+    "controller_cursor_speed_desc": "Hvor hurtigt det højre stick flytter markøren på skærmen.",
+    "controller_dead_zone": "Stickens dødzone",
+    "controller_dead_zone_desc": "Ignorerer små stickbevægelser. Øg værdien, hvis markøren driver.",
+    "controller_vibration": "Vibration",
+    "controller_vibration_desc": "En kort vibration, når du bekræfter en handling."
   },
   "username": {
     "account_invalid_chars": "Brugernavn kan kun indeholde bogstaver, tal, understregninger, bindestreger og enkelte mellemrum mellem ord.",

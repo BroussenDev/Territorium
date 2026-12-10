@@ -8,6 +8,7 @@ import {
 } from "../core/game/UserSettings";
 import { favoriteSlotForKey } from "./EmojiKeys";
 import { escapeOpensMenu } from "./GameMenuKey";
+import { attachGamepadGame } from "./gamepad/GamepadController";
 import { Platform } from "./Platform";
 import { UIState } from "./UIState";
 import { ReplaySpeedMultiplier } from "./utilities/ReplaySpeedMultiplier";
@@ -320,6 +321,8 @@ export class InputHandler {
   private keybinds: Record<string, string> = {};
   private keybindAndEvent: Array<[string, KeybindEntry]> = [];
   private coordinateGridEnabled = false;
+  /** Releases the controller bindings of this match. */
+  private gamepadDetach: (() => void) | null = null;
 
   private readonly PAN_SPEED = 5;
   private readonly ZOOM_SPEED = 10;
@@ -356,6 +359,30 @@ export class InputHandler {
     this.eventBus.on(EmojiTableVisibleEvent, this.onEmojiTableVisible);
 
     this.initializePointerAndKeyboardEvents();
+    this.attachGamepad();
+  }
+
+  /**
+   * Lets a game controller drive this match. Every action goes through the
+   * events and DOM events the mouse and keyboard already produce (the cursor
+   * click is a pointer event on the canvas, B is an Escape key press).
+   */
+  private attachGamepad() {
+    this.gamepadDetach?.();
+    this.gamepadDetach = attachGamepadGame({
+      canvas: this.canvas,
+      pan: (dx, dy) => this.eventBus.emit(new DragEvent(dx, dy)),
+      zoom: (x, y, delta) => this.eventBus.emit(new ZoomEvent(x, y, delta)),
+      changeAttackRatio: (percent) =>
+        this.eventBus.emit(new AttackRatioEvent(percent)),
+      attackRatioIncrement: () => this.userSettings.attackRatioIncrement(),
+      showBuildMenu: (x, y) => this.eventBus.emit(new ShowBuildMenuEvent(x, y)),
+      showEmojiMenu: (x, y) => this.eventBus.emit(new ShowEmojiMenuEvent(x, y)),
+      centerCamera: () => this.eventBus.emit(new CenterCameraEvent()),
+      toggleGameMenu: () => this.eventBus.emit(new ToggleGameMenuEvent()),
+      boatAttack: () => this.eventBus.emit(new DoBoatAttackEvent()),
+      setAlternateView: (on) => this.eventBus.emit(new AlternateViewEvent(on)),
+    });
   }
 
   private onEmojiTableVisible = (e: EmojiTableVisibleEvent) => {
@@ -1490,6 +1517,8 @@ export class InputHandler {
   }
 
   destroy() {
+    this.gamepadDetach?.();
+    this.gamepadDetach = null;
     if (this.moveInterval !== null) {
       clearInterval(this.moveInterval);
       this.moveInterval = null;

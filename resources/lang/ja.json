@@ -1615,6 +1615,20 @@
     "troops_max": "兵力が上限に達しています。無駄にしないよう攻撃するか建築しましょう。",
     "under_attack": "攻撃を受けています。攻撃されている国境に兵を残しましょう。"
   },
+  "gamepad": {
+    "hint_back": "戻る",
+    "hint_build": "建設",
+    "hint_cancel": "キャンセル",
+    "hint_click": "選択 / 攻撃",
+    "hint_confirm": "決定",
+    "hint_menu": "メニュー",
+    "hint_navigate": "移動",
+    "hint_radial": "アクション",
+    "hint_scroll": "スクロール",
+    "hint_tabs": "タブ",
+    "hint_troops": "部隊",
+    "hint_zoom": "ズーム"
+  },
   "graphics_check": {
     "fps_about": "約 {fps} FPS",
     "fps_more": "{fps} FPS 以上",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "ワールドサウンド",
     "audio_world_sounds_desc": "建設音と、ズームしたときの都市・港・工場・列車のやわらかな環境音。",
     "audio_world_volume": "ワールドサウンドの音量",
-    "audio_world_volume_desc": "建設音と環境音の大きさ。"
+    "audio_world_volume_desc": "建設音と環境音の大きさ。",
+    "controller_title": "コントローラー",
+    "controller_enabled": "コントローラー対応",
+    "controller_enabled_desc": "ゲームパッドで遊べます。右スティックでカーソル、左スティックでマップを動かします。",
+    "controller_cursor_speed": "カーソル速度",
+    "controller_cursor_speed_desc": "右スティックで画面上のカーソルを動かす速さです。",
+    "controller_dead_zone": "スティックのデッドゾーン",
+    "controller_dead_zone_desc": "スティックの小さな動きを無視します。カーソルが勝手に動く場合は上げてください。",
+    "controller_vibration": "振動",
+    "controller_vibration_desc": "操作を決定したときに短く振動します。"
   },
   "username": {
     "account_invalid_chars": "ユーザー名は英字、数字、アンダースコア、ハイフンのみ使用できます。",

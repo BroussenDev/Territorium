@@ -1615,6 +1615,20 @@
     "troops_max": "Dina trupper är på maximum: anfall eller bygg så att du inte slösar bort dem.",
     "under_attack": "Du blir attackerad. Håll trupper vid gränsen som träffas."
   },
+  "gamepad": {
+    "hint_back": "Tillbaka",
+    "hint_build": "Bygg",
+    "hint_cancel": "Avbryt",
+    "hint_click": "Välj / Attackera",
+    "hint_confirm": "Bekräfta",
+    "hint_menu": "Meny",
+    "hint_navigate": "Navigera",
+    "hint_radial": "Handlingar",
+    "hint_scroll": "Rulla",
+    "hint_tabs": "Flikar",
+    "hint_troops": "Trupper",
+    "hint_zoom": "Zoom"
+  },
   "graphics_check": {
     "fps_about": "Cirka {fps} FPS",
     "fps_more": "Över {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Världsljud",
     "audio_world_sounds_desc": "Byggljud och en mjuk stämning från städer, hamnar, fabriker och tåg när du zoomar in.",
     "audio_world_volume": "Volym för världsljud",
-    "audio_world_volume_desc": "Hur högt byggljuden och stämningen låter."
+    "audio_world_volume_desc": "Hur högt byggljuden och stämningen låter.",
+    "controller_title": "Handkontroll",
+    "controller_enabled": "Stöd för handkontroll",
+    "controller_enabled_desc": "Spela med handkontroll: höger spak flyttar markören, vänster spak flyttar kartan.",
+    "controller_cursor_speed": "Markörens hastighet",
+    "controller_cursor_speed_desc": "Hur snabbt höger spak flyttar markören på skärmen.",
+    "controller_dead_zone": "Spakens dödzon",
+    "controller_dead_zone_desc": "Ignorerar små spakrörelser. Öka värdet om markören driver.",
+    "controller_vibration": "Vibration",
+    "controller_vibration_desc": "En kort vibration när du bekräftar en handling."
   },
   "username": {
     "account_invalid_chars": "Användarnamn kan bara innehålla bokstäver, siffror, understreck, bindestreck och enstaka mellanslag mellan ord.",

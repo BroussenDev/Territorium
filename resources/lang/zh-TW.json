@@ -1615,6 +1615,20 @@
     "troops_max": "你的兵力已達上限：進攻或建設，避免浪費。",
     "under_attack": "你正遭到進攻。在被攻擊的邊境保留部隊。"
   },
+  "gamepad": {
+    "hint_back": "返回",
+    "hint_build": "建造",
+    "hint_cancel": "取消",
+    "hint_click": "選擇 / 攻擊",
+    "hint_confirm": "確認",
+    "hint_menu": "選單",
+    "hint_navigate": "導覽",
+    "hint_radial": "操作",
+    "hint_scroll": "捲動",
+    "hint_tabs": "分頁",
+    "hint_troops": "部隊",
+    "hint_zoom": "縮放"
+  },
   "graphics_check": {
     "fps_about": "約 {fps} FPS",
     "fps_more": "超過 {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "世界音效",
     "audio_world_sounds_desc": "建造音效，以及放大時城市、港口、工廠和火車的輕柔環境音。",
     "audio_world_volume": "世界音效音量",
-    "audio_world_volume_desc": "建造音效和環境音的響度。"
+    "audio_world_volume_desc": "建造音效和環境音的響度。",
+    "controller_title": "控制器",
+    "controller_enabled": "控制器支援",
+    "controller_enabled_desc": "使用遊戲手把遊玩：右搖桿移動游標，左搖桿移動地圖。",
+    "controller_cursor_speed": "游標速度",
+    "controller_cursor_speed_desc": "右搖桿移動螢幕游標的速度。",
+    "controller_dead_zone": "搖桿死區",
+    "controller_dead_zone_desc": "忽略搖桿的細微移動。如果游標飄移，請調高。",
+    "controller_vibration": "震動",
+    "controller_vibration_desc": "確認操作時短暫震動。"
   },
   "username": {
     "account_invalid_chars": "使用者名稱只能包含字母、數字、底線、連字號、和單字間的單格空格。",

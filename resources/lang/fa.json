@@ -1615,6 +1615,20 @@
     "troops_max": "نیروهای شما به حداکثر رسیده‌اند: حمله کنید یا بسازید تا هدر نروند.",
     "under_attack": "به شما حمله می‌شود. نیرو در مرزی که هدف حمله است نگه دارید."
   },
+  "gamepad": {
+    "hint_back": "بازگشت",
+    "hint_build": "ساخت",
+    "hint_cancel": "لغو",
+    "hint_click": "انتخاب / حمله",
+    "hint_confirm": "تأیید",
+    "hint_menu": "منو",
+    "hint_navigate": "پیمایش",
+    "hint_radial": "اقدامات",
+    "hint_scroll": "اسکرول",
+    "hint_tabs": "زبانه‌ها",
+    "hint_troops": "نیروها",
+    "hint_zoom": "بزرگ‌نمایی"
+  },
   "graphics_check": {
     "fps_about": "حدود {fps} FPS",
     "fps_more": "بیش از {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "صداهای جهان",
     "audio_world_sounds_desc": "صداهای ساخت‌وساز و فضای ملایم شهرها، بندرها، کارخانه‌ها و قطارها هنگام بزرگ‌نمایی.",
     "audio_world_volume": "بلندی صداهای جهان",
-    "audio_world_volume_desc": "صداهای ساخت‌وساز و فضا چقدر بلند باشند."
+    "audio_world_volume_desc": "صداهای ساخت‌وساز و فضا چقدر بلند باشند.",
+    "controller_title": "دسته بازی",
+    "controller_enabled": "پشتیبانی از دسته بازی",
+    "controller_enabled_desc": "با دسته بازی کنید: استیک راست نشانگر را و استیک چپ نقشه را حرکت می‌دهد.",
+    "controller_cursor_speed": "سرعت نشانگر",
+    "controller_cursor_speed_desc": "استیک راست نشانگر روی صفحه را با چه سرعتی حرکت می‌دهد.",
+    "controller_dead_zone": "ناحیه مرده استیک",
+    "controller_dead_zone_desc": "حرکت‌های کوچک استیک را نادیده می‌گیرد. اگر نشانگر خودبه‌خود حرکت می‌کند آن را افزایش دهید.",
+    "controller_vibration": "لرزش",
+    "controller_vibration_desc": "لرزش کوتاه هنگام تأیید یک اقدام."
   },
   "username": {
     "account_invalid_chars": "نام کاربری فقط می‌تواند شامل حروف، اعداد، خط زیر (_)، خط تیره (-) و یک فاصله بین کلمات باشد.",

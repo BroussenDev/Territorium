@@ -1615,6 +1615,20 @@
     "troops_max": "As túas tropas están no máximo: ataca ou constrúe para non desperdicialas.",
     "under_attack": "Estás a ser atacado. Mantén tropas na fronteira atacada."
   },
+  "gamepad": {
+    "hint_back": "Atrás",
+    "hint_build": "Construír",
+    "hint_cancel": "Cancelar",
+    "hint_click": "Seleccionar / Atacar",
+    "hint_confirm": "Confirmar",
+    "hint_menu": "Menú",
+    "hint_navigate": "Navegar",
+    "hint_radial": "Accións",
+    "hint_scroll": "Desprazar",
+    "hint_tabs": "Lapelas",
+    "hint_troops": "Tropas",
+    "hint_zoom": "Zoom"
+  },
   "graphics_check": {
     "fps_about": "Uns {fps} FPS",
     "fps_more": "Máis de {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Sons do mundo",
     "audio_world_sounds_desc": "Sons de construción e un ambiente suave de cidades, portos, fábricas e trens ao achegar o zoom.",
     "audio_world_volume": "Volume dos sons do mundo",
-    "audio_world_volume_desc": "Canto de fortes son os sons de construción e o ambiente."
+    "audio_world_volume_desc": "Canto de fortes son os sons de construción e o ambiente.",
+    "controller_title": "Mando",
+    "controller_enabled": "Compatibilidade con mando",
+    "controller_enabled_desc": "Xoga cun mando: a panca dereita move o cursor e a esquerda move o mapa.",
+    "controller_cursor_speed": "Velocidade do cursor",
+    "controller_cursor_speed_desc": "Que rápido move a panca dereita o cursor na pantalla.",
+    "controller_dead_zone": "Zona morta da panca",
+    "controller_dead_zone_desc": "Ignora os movementos pequenos da panca. Sube o valor se o cursor se move só.",
+    "controller_vibration": "Vibración",
+    "controller_vibration_desc": "Unha vibración curta ao confirmar unha acción."
   },
   "username": {
     "account_invalid_chars": "O nome de usuario só pode conter letras, números, guións baixos, guións e espazos individuais entre palabras.",

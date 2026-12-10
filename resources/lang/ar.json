@@ -1615,6 +1615,20 @@
     "troops_max": "قواتك بلغت الحد الأقصى: هاجم أو ابنِ حتى لا تهدر الفائض.",
     "under_attack": "أنت تتعرض لهجوم. أبقِ قوات على الحدود التي تتعرض للضربات."
   },
+  "gamepad": {
+    "hint_back": "رجوع",
+    "hint_build": "بناء",
+    "hint_cancel": "إلغاء",
+    "hint_click": "اختيار / هجوم",
+    "hint_confirm": "تأكيد",
+    "hint_menu": "القائمة",
+    "hint_navigate": "تنقل",
+    "hint_radial": "إجراءات",
+    "hint_scroll": "تمرير",
+    "hint_tabs": "علامات التبويب",
+    "hint_troops": "القوات",
+    "hint_zoom": "تكبير"
+  },
   "graphics_check": {
     "fps_about": "نحو {fps} إطارًا/ث",
     "fps_more": "أكثر من {fps} إطارًا/ث",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "أصوات العالم",
     "audio_world_sounds_desc": "أصوات البناء وأجواء هادئة للمدن والموانئ والمصانع والقطارات عند التكبير.",
     "audio_world_volume": "مستوى أصوات العالم",
-    "audio_world_volume_desc": "مدى علو أصوات البناء والأجواء."
+    "audio_world_volume_desc": "مدى علو أصوات البناء والأجواء.",
+    "controller_title": "وحدة التحكم",
+    "controller_enabled": "دعم وحدة التحكم",
+    "controller_enabled_desc": "العب بذراع التحكم: العصا اليمنى تحرك المؤشر والعصا اليسرى تحرك الخريطة.",
+    "controller_cursor_speed": "سرعة المؤشر",
+    "controller_cursor_speed_desc": "مدى سرعة تحريك العصا اليمنى للمؤشر على الشاشة.",
+    "controller_dead_zone": "المنطقة الميتة للعصا",
+    "controller_dead_zone_desc": "تتجاهل الحركات الصغيرة للعصا. ارفعها إذا كان المؤشر ينجرف.",
+    "controller_vibration": "الاهتزاز",
+    "controller_vibration_desc": "اهتزاز قصير عند تأكيد إجراء."
   },
   "username": {
     "account_invalid_chars": "يمكن أن يحتوي اسم المستخدم فقط على أحرف وأرقام وشرطات سفلية وواصلات ومسافات مفردة بين الكلمات.",

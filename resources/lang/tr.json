@@ -1615,6 +1615,20 @@
     "troops_max": "Birlikleriniz maksimumda: boşa harcamamak için saldırın veya inşa edin.",
     "under_attack": "Saldırı altındasınız. Vurulan sınırda birlikler bulundurun."
   },
+  "gamepad": {
+    "hint_back": "Geri",
+    "hint_build": "İnşa et",
+    "hint_cancel": "İptal",
+    "hint_click": "Seç / Saldır",
+    "hint_confirm": "Onayla",
+    "hint_menu": "Menü",
+    "hint_navigate": "Gezin",
+    "hint_radial": "Eylemler",
+    "hint_scroll": "Kaydır",
+    "hint_tabs": "Sekmeler",
+    "hint_troops": "Birlikler",
+    "hint_zoom": "Yakınlaştır"
+  },
   "graphics_check": {
     "fps_about": "Yaklaşık {fps} FPS",
     "fps_more": "{fps} FPS üzeri",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Dünya sesleri",
     "audio_world_sounds_desc": "İnşa sesleri ve yakınlaştırdığınızda şehirlerin, limanların, fabrikaların ve trenlerin yumuşak atmosferi.",
     "audio_world_volume": "Dünya seslerinin ses düzeyi",
-    "audio_world_volume_desc": "İnşa seslerinin ve atmosferin ne kadar yüksek olacağı."
+    "audio_world_volume_desc": "İnşa seslerinin ve atmosferin ne kadar yüksek olacağı.",
+    "controller_title": "Kontrolcü",
+    "controller_enabled": "Kontrolcü desteği",
+    "controller_enabled_desc": "Oyun kumandasıyla oyna: sağ çubuk imleci, sol çubuk haritayı hareket ettirir.",
+    "controller_cursor_speed": "İmleç hızı",
+    "controller_cursor_speed_desc": "Sağ çubuğun ekrandaki imleci ne kadar hızlı hareket ettirdiği.",
+    "controller_dead_zone": "Çubuk ölü bölgesi",
+    "controller_dead_zone_desc": "Küçük çubuk hareketlerini yok sayar. İmleç kayıyorsa artır.",
+    "controller_vibration": "Titreşim",
+    "controller_vibration_desc": "Bir eylemi onayladığında kısa bir titreşim."
   },
   "username": {
     "account_invalid_chars": "Kullanıcı adı yalnızca harf, rakam, alt çizgi, kısa çizgi ve kelimeler arasında tek boşluk içerebilir.",

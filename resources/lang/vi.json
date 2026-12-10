@@ -1615,6 +1615,20 @@
     "troops_max": "Quân của bạn đã đạt tối đa: hãy tấn công hoặc xây dựng để không lãng phí.",
     "under_attack": "Bạn đang bị tấn công. Giữ quân ở biên giới đang bị đánh."
   },
+  "gamepad": {
+    "hint_back": "Quay lại",
+    "hint_build": "Xây dựng",
+    "hint_cancel": "Hủy",
+    "hint_click": "Chọn / Tấn công",
+    "hint_confirm": "Xác nhận",
+    "hint_menu": "Menu",
+    "hint_navigate": "Điều hướng",
+    "hint_radial": "Hành động",
+    "hint_scroll": "Cuộn",
+    "hint_tabs": "Thẻ",
+    "hint_troops": "Quân",
+    "hint_zoom": "Thu phóng"
+  },
   "graphics_check": {
     "fps_about": "Khoảng {fps} FPS",
     "fps_more": "Trên {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Âm thanh thế giới",
     "audio_world_sounds_desc": "Âm thanh xây dựng và không khí nhẹ nhàng của thành phố, cảng, nhà máy và tàu hỏa khi phóng to.",
     "audio_world_volume": "Âm lượng âm thanh thế giới",
-    "audio_world_volume_desc": "Âm thanh xây dựng và không khí to đến mức nào."
+    "audio_world_volume_desc": "Âm thanh xây dựng và không khí to đến mức nào.",
+    "controller_title": "Tay cầm",
+    "controller_enabled": "Hỗ trợ tay cầm",
+    "controller_enabled_desc": "Chơi bằng tay cầm: cần phải di chuyển con trỏ, cần trái di chuyển bản đồ.",
+    "controller_cursor_speed": "Tốc độ con trỏ",
+    "controller_cursor_speed_desc": "Cần phải di chuyển con trỏ trên màn hình nhanh đến mức nào.",
+    "controller_dead_zone": "Vùng chết của cần",
+    "controller_dead_zone_desc": "Bỏ qua các cử động nhỏ của cần. Hãy tăng nếu con trỏ tự trôi.",
+    "controller_vibration": "Rung",
+    "controller_vibration_desc": "Rung nhẹ khi bạn xác nhận một hành động."
   },
   "username": {
     "account_invalid_chars": "Tên chỉ được chứa chữ cái, số, dấu gạch dưới, dấu gạch ngang và một dấu cách giữa các từ.",

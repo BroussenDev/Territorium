@@ -1615,6 +1615,20 @@
     "troops_max": "Le tue truppe sono al massimo: attacca o costruisci per non sprecarle.",
     "under_attack": "Sei sotto attacco. Mantieni truppe sul confine colpito."
   },
+  "gamepad": {
+    "hint_back": "Indietro",
+    "hint_build": "Costruisci",
+    "hint_cancel": "Annulla",
+    "hint_click": "Seleziona / Attacca",
+    "hint_confirm": "Conferma",
+    "hint_menu": "Menu",
+    "hint_navigate": "Naviga",
+    "hint_radial": "Azioni",
+    "hint_scroll": "Scorri",
+    "hint_tabs": "Schede",
+    "hint_troops": "Truppe",
+    "hint_zoom": "Zoom"
+  },
   "graphics_check": {
     "fps_about": "Circa {fps} FPS",
     "fps_more": "Oltre {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Suoni del mondo",
     "audio_world_sounds_desc": "Suoni di costruzione e una dolce atmosfera di città, porti, fabbriche e treni quando ingrandisci.",
     "audio_world_volume": "Volume dei suoni del mondo",
-    "audio_world_volume_desc": "Quanto sono forti i suoni di costruzione e l'atmosfera."
+    "audio_world_volume_desc": "Quanto sono forti i suoni di costruzione e l'atmosfera.",
+    "controller_title": "Controller",
+    "controller_enabled": "Supporto controller",
+    "controller_enabled_desc": "Gioca con un gamepad: lo stick destro muove il cursore, quello sinistro muove la mappa.",
+    "controller_cursor_speed": "Velocità del cursore",
+    "controller_cursor_speed_desc": "Quanto velocemente lo stick destro muove il cursore sullo schermo.",
+    "controller_dead_zone": "Zona morta degli stick",
+    "controller_dead_zone_desc": "Ignora i piccoli movimenti degli stick. Aumentala se il cursore si sposta da solo.",
+    "controller_vibration": "Vibrazione",
+    "controller_vibration_desc": "Una breve vibrazione quando confermi un'azione."
   },
   "username": {
     "account_invalid_chars": "Il nome utente può contenere solo lettere, numeri, trattini bassi, trattini e spazi singoli tra le parole.",

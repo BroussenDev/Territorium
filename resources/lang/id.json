@@ -1615,6 +1615,20 @@
     "troops_max": "Pasukanmu sudah maksimum: serang atau bangun agar tidak terbuang.",
     "under_attack": "Kamu sedang diserang. Pertahankan pasukan di perbatasan yang diserang."
   },
+  "gamepad": {
+    "hint_back": "Kembali",
+    "hint_build": "Bangun",
+    "hint_cancel": "Batal",
+    "hint_click": "Pilih / Serang",
+    "hint_confirm": "Konfirmasi",
+    "hint_menu": "Menu",
+    "hint_navigate": "Navigasi",
+    "hint_radial": "Aksi",
+    "hint_scroll": "Gulir",
+    "hint_tabs": "Tab",
+    "hint_troops": "Pasukan",
+    "hint_zoom": "Zoom"
+  },
   "graphics_check": {
     "fps_about": "Sekitar {fps} FPS",
     "fps_more": "Lebih dari {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Suara dunia",
     "audio_world_sounds_desc": "Suara pembangunan dan suasana lembut kota, pelabuhan, pabrik, dan kereta saat memperbesar.",
     "audio_world_volume": "Volume suara dunia",
-    "audio_world_volume_desc": "Seberapa keras suara pembangunan dan suasananya."
+    "audio_world_volume_desc": "Seberapa keras suara pembangunan dan suasananya.",
+    "controller_title": "Kontroler",
+    "controller_enabled": "Dukungan kontroler",
+    "controller_enabled_desc": "Main dengan gamepad: stik kanan menggerakkan kursor, stik kiri menggerakkan peta.",
+    "controller_cursor_speed": "Kecepatan kursor",
+    "controller_cursor_speed_desc": "Seberapa cepat stik kanan menggerakkan kursor di layar.",
+    "controller_dead_zone": "Zona mati stik",
+    "controller_dead_zone_desc": "Mengabaikan gerakan kecil stik. Naikkan jika kursor bergeser sendiri.",
+    "controller_vibration": "Getaran",
+    "controller_vibration_desc": "Getaran singkat saat kamu mengonfirmasi aksi."
   },
   "username": {
     "account_invalid_chars": "Nama pengguna hanya boleh berisi huruf, angka, garis bawah, tanda hubung, dan spasi tunggal antar kata.",

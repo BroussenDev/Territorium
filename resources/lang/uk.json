@@ -1615,6 +1615,20 @@
     "troops_max": "Ваші війська на максимумі: атакуйте або будуйте, щоб не марнувати їх.",
     "under_attack": "На вас напали. Тримайте війська на атакованому кордоні."
   },
+  "gamepad": {
+    "hint_back": "Назад",
+    "hint_build": "Будувати",
+    "hint_cancel": "Скасувати",
+    "hint_click": "Вибрати / Атакувати",
+    "hint_confirm": "Підтвердити",
+    "hint_menu": "Меню",
+    "hint_navigate": "Навігація",
+    "hint_radial": "Дії",
+    "hint_scroll": "Прокручування",
+    "hint_tabs": "Вкладки",
+    "hint_troops": "Війська",
+    "hint_zoom": "Масштаб"
+  },
   "graphics_check": {
     "fps_about": "Близько {fps} FPS",
     "fps_more": "Понад {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Звуки світу",
     "audio_world_sounds_desc": "Звуки будівництва та м'яка атмосфера міст, портів, заводів і потягів при наближенні.",
     "audio_world_volume": "Гучність звуків світу",
-    "audio_world_volume_desc": "Наскільки гучними будуть звуки будівництва й атмосфера."
+    "audio_world_volume_desc": "Наскільки гучними будуть звуки будівництва й атмосфера.",
+    "controller_title": "Геймпад",
+    "controller_enabled": "Підтримка геймпада",
+    "controller_enabled_desc": "Грайте з геймпадом: правий стік рухає курсор, лівий стік рухає мапу.",
+    "controller_cursor_speed": "Швидкість курсора",
+    "controller_cursor_speed_desc": "Як швидко правий стік рухає курсор на екрані.",
+    "controller_dead_zone": "Мертва зона стіка",
+    "controller_dead_zone_desc": "Ігнорує невеликі відхилення стіка. Збільште, якщо курсор дрейфує.",
+    "controller_vibration": "Вібрація",
+    "controller_vibration_desc": "Коротка вібрація під час підтвердження дії."
   },
   "username": {
     "account_invalid_chars": "Імʼя гравця може містити лише латинські літери, цифри, знаки підкреслення, дефіси та одинарні пробіли між словами.",

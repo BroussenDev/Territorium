@@ -2052,6 +2052,64 @@ export class UserSettingModal extends BaseModal {
         @change=${this.changeAttackRatioIncrement}
       ></setting-select>
 
+      <!-- 🎮 Controller -->
+      <div
+        class="px-1 pt-2 text-xs font-bold uppercase tracking-wider text-white/50"
+      >
+        ${translateText("user_setting.controller_title")}
+      </div>
+      <setting-toggle
+        label="${translateText("user_setting.controller_enabled")}"
+        description="${translateText("user_setting.controller_enabled_desc")}"
+        id="controller-enabled-toggle"
+        .checked=${this.userSettings.gamepadEnabled()}
+        @change=${() => {
+          this.userSettings.setGamepadEnabled(
+            !this.userSettings.gamepadEnabled(),
+          );
+          this.requestUpdate();
+        }}
+      ></setting-toggle>
+      <setting-slider
+        label="${translateText("user_setting.controller_cursor_speed")}"
+        description="${translateText(
+          "user_setting.controller_cursor_speed_desc",
+        )}"
+        id="controller-cursor-speed-slider"
+        min="40"
+        max="250"
+        step="5"
+        .value=${Math.round(this.userSettings.gamepadCursorSpeed() * 100)}
+        @change=${(e: CustomEvent<{ value: number }>) => {
+          const value = e.detail?.value;
+          if (typeof value !== "number") return;
+          this.userSettings.setGamepadCursorSpeed(value / 100);
+        }}
+      ></setting-slider>
+      <setting-slider
+        label="${translateText("user_setting.controller_dead_zone")}"
+        description="${translateText("user_setting.controller_dead_zone_desc")}"
+        id="controller-dead-zone-slider"
+        min="5"
+        max="40"
+        .value=${Math.round(this.userSettings.gamepadDeadZone() * 100)}
+        @change=${(e: CustomEvent<{ value: number }>) => {
+          const value = e.detail?.value;
+          if (typeof value !== "number") return;
+          this.userSettings.setGamepadDeadZone(value / 100);
+        }}
+      ></setting-slider>
+      <setting-toggle
+        label="${translateText("user_setting.controller_vibration")}"
+        description="${translateText("user_setting.controller_vibration_desc")}"
+        id="controller-vibration-toggle"
+        .checked=${this.userSettings.gamepadVibration()}
+        @change=${() =>
+          this.userSettings.setGamepadVibration(
+            !this.userSettings.gamepadVibration(),
+          )}
+      ></setting-toggle>
+
       <setting-slider
         label="${translateText("user_setting.nuke_alliance_safety_label")}"
         description="${translateText("user_setting.nuke_alliance_safety_desc")}"

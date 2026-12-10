@@ -1615,6 +1615,20 @@
     "troops_max": "Войските ви са на максимум: атакувайте или строете, за да не ги пропилявате.",
     "under_attack": "Атакувани сте. Дръжте войски на границата, която е под удар."
   },
+  "gamepad": {
+    "hint_back": "Назад",
+    "hint_build": "Строеж",
+    "hint_cancel": "Отказ",
+    "hint_click": "Избор / Атака",
+    "hint_confirm": "Потвърждение",
+    "hint_menu": "Меню",
+    "hint_navigate": "Навигация",
+    "hint_radial": "Действия",
+    "hint_scroll": "Превъртане",
+    "hint_tabs": "Раздели",
+    "hint_troops": "Войски",
+    "hint_zoom": "Мащаб"
+  },
   "graphics_check": {
     "fps_about": "Около {fps} FPS",
     "fps_more": "Над {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Звуци на света",
     "audio_world_sounds_desc": "Звуци при строеж и тиха атмосфера от градове, пристанища, фабрики и влакове при приближаване.",
     "audio_world_volume": "Сила на звуците на света",
-    "audio_world_volume_desc": "Колко силни са звуците при строеж и атмосферата."
+    "audio_world_volume_desc": "Колко силни са звуците при строеж и атмосферата.",
+    "controller_title": "Контролер",
+    "controller_enabled": "Поддръжка на контролер",
+    "controller_enabled_desc": "Играйте с гейпад: десният стик движи курсора, левият стик движи картата.",
+    "controller_cursor_speed": "Скорост на курсора",
+    "controller_cursor_speed_desc": "Колко бързо десният стик движи курсора на екрана.",
+    "controller_dead_zone": "Мъртва зона на стика",
+    "controller_dead_zone_desc": "Игнорира малките движения на стика. Увеличете, ако курсорът се измества сам.",
+    "controller_vibration": "Вибрация",
+    "controller_vibration_desc": "Кратка вибрация при потвърждаване на действие."
   },
   "username": {
     "account_invalid_chars": "Името може да съдържа само букви, цифри, долни черти, тирета и единични резстояния между думите.",

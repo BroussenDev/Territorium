@@ -1615,6 +1615,20 @@
     "troops_max": "החיילים שלך הגיעו למקסימום: תקוף או בנה כדי לא לבזבז אותם.",
     "under_attack": "אתה מותקף. השאר חיילים על הגבול שמותקף."
   },
+  "gamepad": {
+    "hint_back": "חזרה",
+    "hint_build": "בנייה",
+    "hint_cancel": "ביטול",
+    "hint_click": "בחירה / תקיפה",
+    "hint_confirm": "אישור",
+    "hint_menu": "תפריט",
+    "hint_navigate": "ניווט",
+    "hint_radial": "פעולות",
+    "hint_scroll": "גלילה",
+    "hint_tabs": "לשוניות",
+    "hint_troops": "כוחות",
+    "hint_zoom": "זום"
+  },
   "graphics_check": {
     "fps_about": "כ־{fps} FPS",
     "fps_more": "מעל {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "צלילי העולם",
     "audio_world_sounds_desc": "צלילי בנייה ואווירה רכה של ערים, נמלים, מפעלים ורכבות כשמתקרבים.",
     "audio_world_volume": "עוצמת צלילי העולם",
-    "audio_world_volume_desc": "עד כמה חזקים צלילי הבנייה והאווירה."
+    "audio_world_volume_desc": "עד כמה חזקים צלילי הבנייה והאווירה.",
+    "controller_title": "בקר משחק",
+    "controller_enabled": "תמיכה בבקר משחק",
+    "controller_enabled_desc": "שחקו עם בקר: הסטיק הימני מזיז את הסמן והשמאלי מזיז את המפה.",
+    "controller_cursor_speed": "מהירות הסמן",
+    "controller_cursor_speed_desc": "באיזו מהירות הסטיק הימני מזיז את הסמן על המסך.",
+    "controller_dead_zone": "אזור מת של הסטיק",
+    "controller_dead_zone_desc": "מתעלם מתנועות קטנות של הסטיק. הגדילו אם הסמן נסחף.",
+    "controller_vibration": "רטט",
+    "controller_vibration_desc": "רטט קצר כשמאשרים פעולה."
   },
   "username": {
     "account_invalid_chars": "שם משתמש יכול להכיל רק אותיות, מספרים, קווים תחתונים, מקפים ורווחים בודדים בין מילים.",

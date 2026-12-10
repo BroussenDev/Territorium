@@ -144,6 +144,20 @@
     "troops_max": "kulupu sina li suli ale. o utala anu o pali.",
     "under_attack": "ma sina li utala. o awen e kulupu tawa ma ni."
   },
+  "gamepad": {
+    "hint_back": "tawa monsi",
+    "hint_build": "pali",
+    "hint_cancel": "ala",
+    "hint_click": "wile / utala",
+    "hint_confirm": "ijo ni li pona",
+    "hint_menu": "lipu",
+    "hint_navigate": "tawa",
+    "hint_radial": "pali",
+    "hint_scroll": "tawa",
+    "hint_tabs": "lipu",
+    "hint_troops": "jan utala",
+    "hint_zoom": "suli"
+  },
   "heads_up_message": {
     "versus_spawn": "o pana e lon open lon ma pi kulupu sina"
   },
@@ -473,7 +487,16 @@
     "audio_world_sounds": "kalama pi ma ale",
     "audio_world_sounds_desc": "kalama pi pali tomo. kalama pi ma tomo, ma telo, ilo pali, tomo tawa lon tenpo sina lukin lon poka.",
     "audio_world_volume": "wawa kalama pi ma ale",
-    "audio_world_volume_desc": "kalama pi pali tomo en kalama pi ma li wawa tan seme."
+    "audio_world_volume_desc": "kalama pi pali tomo en kalama pi ma li wawa tan seme.",
+    "controller_title": "ilo pana",
+    "controller_enabled": "ilo pana li pona",
+    "controller_enabled_desc": "o musi kepeken ilo pana: luka pi poka pona li tawa e sitelen lili. luka pi poka ni li tawa e lipu ma.",
+    "controller_cursor_speed": "wawa tawa pi sitelen lili",
+    "controller_cursor_speed_desc": "luka pi poka pona li tawa e sitelen lili kepeken wawa seme.",
+    "controller_dead_zone": "ma pi luka ala",
+    "controller_dead_zone_desc": "ilo li pilin ala e tawa lili pi luka. sitelen lili li tawa taso la o suli e ni.",
+    "controller_vibration": "pilin tawa",
+    "controller_vibration_desc": "ilo li tawa lili lon tenpo pi pali pona."
   },
   "username": {
     "enter_username": "o wile e nimi",

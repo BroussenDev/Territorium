@@ -170,6 +170,7 @@ import "./components/PioneerReward";
 import "./components/PurchaseNudgeModal";
 import "./components/ServerStatusBanner";
 import "./components/WarningModal";
+import { getGamepadController } from "./gamepad/GamepadController";
 import { initAudioMixer } from "./sound/AudioMixer";
 import { startMenuClicks } from "./sound/MenuClicks";
 import { startMenuMusic } from "./sound/MenuMusic";
@@ -1992,6 +1993,9 @@ const bootstrap = () => {
   initLayout();
   new Client().initialize();
   initNavigation();
+
+  // Game controller support: polls only while a pad is connected.
+  getGamepadController();
 
   // Hide elements immediately
   hideCrazyGamesElements();

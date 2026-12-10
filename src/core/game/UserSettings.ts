@@ -1189,6 +1189,48 @@ export class UserSettings {
     this.setAudioVolume("music", volume);
   }
 
+  // ---- Controller (gamepad) ----
+
+  /** Whether game controllers are read at all. */
+  gamepadEnabled(): boolean {
+    return this.getBool("settings.gamepad.enabled", true);
+  }
+
+  setGamepadEnabled(value: boolean): void {
+    this.setBool("settings.gamepad.enabled", value);
+  }
+
+  /** Virtual cursor speed multiplier, 0.4 to 2.5 (1 = default). */
+  gamepadCursorSpeed(): number {
+    const v = this.getFloat("settings.gamepad.cursorSpeed", 1);
+    if (!Number.isFinite(v)) return 1;
+    return Math.min(2.5, Math.max(0.4, v));
+  }
+
+  setGamepadCursorSpeed(value: number): void {
+    this.setFloat("settings.gamepad.cursorSpeed", value);
+  }
+
+  /** Stick dead zone as a fraction of the stick travel, 0.05 to 0.4. */
+  gamepadDeadZone(): number {
+    const v = this.getFloat("settings.gamepad.deadZone", 0.15);
+    if (!Number.isFinite(v)) return 0.15;
+    return Math.min(0.4, Math.max(0.05, v));
+  }
+
+  setGamepadDeadZone(value: number): void {
+    this.setFloat("settings.gamepad.deadZone", value);
+  }
+
+  /** Short rumble pulses on confirm presses (pads that support it). */
+  gamepadVibration(): boolean {
+    return this.getBool("settings.gamepad.vibration", true);
+  }
+
+  setGamepadVibration(value: boolean): void {
+    this.setBool("settings.gamepad.vibration", value);
+  }
+
   // What % attack ratio increments per click/scroll
   attackRatioIncrement(): number {
     const increment = Math.round(

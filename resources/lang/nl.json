@@ -1615,6 +1615,20 @@
     "troops_max": "Je troepen zitten op het maximum: val aan of bouw, zodat je ze niet verspilt.",
     "under_attack": "Je wordt aangevallen. Houd troepen aan de grens die wordt geraakt."
   },
+  "gamepad": {
+    "hint_back": "Terug",
+    "hint_build": "Bouwen",
+    "hint_cancel": "Annuleren",
+    "hint_click": "Selecteren / Aanvallen",
+    "hint_confirm": "Bevestigen",
+    "hint_menu": "Menu",
+    "hint_navigate": "Navigeren",
+    "hint_radial": "Acties",
+    "hint_scroll": "Scrollen",
+    "hint_tabs": "Tabbladen",
+    "hint_troops": "Troepen",
+    "hint_zoom": "Zoom"
+  },
   "graphics_check": {
     "fps_about": "Ongeveer {fps} FPS",
     "fps_more": "Meer dan {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Wereldgeluiden",
     "audio_world_sounds_desc": "Bouwgeluiden en een zachte sfeer van steden, havens, fabrieken en treinen wanneer je inzoomt.",
     "audio_world_volume": "Volume van wereldgeluiden",
-    "audio_world_volume_desc": "Hoe luid de bouwgeluiden en de sfeer zijn."
+    "audio_world_volume_desc": "Hoe luid de bouwgeluiden en de sfeer zijn.",
+    "controller_title": "Controller",
+    "controller_enabled": "Controllerondersteuning",
+    "controller_enabled_desc": "Speel met een gamepad: de rechterstick beweegt de cursor, de linkerstick beweegt de kaart.",
+    "controller_cursor_speed": "Cursorsnelheid",
+    "controller_cursor_speed_desc": "Hoe snel de rechterstick de cursor op het scherm beweegt.",
+    "controller_dead_zone": "Dode zone van de stick",
+    "controller_dead_zone_desc": "Negeert kleine stickbewegingen. Verhoog dit als de cursor afdrijft.",
+    "controller_vibration": "Trillen",
+    "controller_vibration_desc": "Een korte trilling wanneer je een actie bevestigt."
   },
   "username": {
     "account_invalid_chars": "Gebruikersnaam mag alleen letters, cijfers, onderstrepingstekens, koppeltekens en enkele spaties tussen woorden bevatten.",

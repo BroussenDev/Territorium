@@ -1615,6 +1615,20 @@
     "troops_max": "병력이 최대치입니다. 낭비하지 않도록 공격하거나 건설하세요.",
     "under_attack": "공격을 받고 있습니다. 공격당하는 국경에 병력을 유지하세요."
   },
+  "gamepad": {
+    "hint_back": "뒤로",
+    "hint_build": "건설",
+    "hint_cancel": "취소",
+    "hint_click": "선택 / 공격",
+    "hint_confirm": "확인",
+    "hint_menu": "메뉴",
+    "hint_navigate": "탐색",
+    "hint_radial": "행동",
+    "hint_scroll": "스크롤",
+    "hint_tabs": "탭",
+    "hint_troops": "병력",
+    "hint_zoom": "확대/축소"
+  },
   "graphics_check": {
     "fps_about": "약 {fps} FPS",
     "fps_more": "{fps} FPS 이상",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "월드 사운드",
     "audio_world_sounds_desc": "건설 소리와 확대했을 때 도시, 항구, 공장, 기차의 부드러운 분위기 소리.",
     "audio_world_volume": "월드 사운드 볼륨",
-    "audio_world_volume_desc": "건설 소리와 분위기 소리의 크기."
+    "audio_world_volume_desc": "건설 소리와 분위기 소리의 크기.",
+    "controller_title": "컨트롤러",
+    "controller_enabled": "컨트롤러 지원",
+    "controller_enabled_desc": "게임패드로 플레이하세요. 오른쪽 스틱은 커서를, 왼쪽 스틱은 지도를 움직입니다.",
+    "controller_cursor_speed": "커서 속도",
+    "controller_cursor_speed_desc": "오른쪽 스틱으로 화면의 커서를 움직이는 속도입니다.",
+    "controller_dead_zone": "스틱 데드존",
+    "controller_dead_zone_desc": "스틱의 작은 움직임을 무시합니다. 커서가 저절로 움직이면 값을 올리세요.",
+    "controller_vibration": "진동",
+    "controller_vibration_desc": "행동을 확인할 때 짧게 진동합니다."
   },
   "username": {
     "account_invalid_chars": "사용자명에는 문자, 숫자, 밑줄, 하이픈 및 단어 사이의 단일 공백만 사용할 수 있습니다.",

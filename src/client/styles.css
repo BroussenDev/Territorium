@@ -1073,3 +1073,20 @@ unit-display .tutorial-highlight::after {
     animation: gameMenuPanelOut 0.17s ease-in both;
   }
 }
+
+/* Game controller: the pad draws its own cursor, and the focused control in
+   menus gets an emerald ring (see src/client/gamepad/). */
+body[data-input-mode="gamepad"],
+body[data-input-mode="gamepad"] * {
+  cursor: none !important;
+}
+
+[data-gamepad-focus] {
+  outline: 3px solid #34d399 !important;
+  outline-offset: 3px !important;
+  border-radius: 8px;
+  box-shadow: 0 0 0 7px rgba(52, 211, 153, 0.22) !important;
+  transition:
+    outline-color 0.1s,
+    box-shadow 0.1s;
+}

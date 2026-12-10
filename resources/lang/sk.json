@@ -1615,6 +1615,20 @@
     "troops_max": "Vaše jednotky sú na maxime: útočte alebo stavajte, aby sa nepremrhali.",
     "under_attack": "Ste napadnutí. Udržiavajte jednotky na hranici, na ktorú sa útočí."
   },
+  "gamepad": {
+    "hint_back": "Späť",
+    "hint_build": "Stavať",
+    "hint_cancel": "Zrušiť",
+    "hint_click": "Vybrať / Zaútočiť",
+    "hint_confirm": "Potvrdiť",
+    "hint_menu": "Ponuka",
+    "hint_navigate": "Prechádzať",
+    "hint_radial": "Akcie",
+    "hint_scroll": "Posúvať",
+    "hint_tabs": "Karty",
+    "hint_troops": "Jednotky",
+    "hint_zoom": "Priblíženie"
+  },
   "graphics_check": {
     "fps_about": "Asi {fps} FPS",
     "fps_more": "Viac ako {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Zvuky sveta",
     "audio_world_sounds_desc": "Zvuky stavania a jemná atmosféra miest, prístavov, tovární a vlakov pri priblížení.",
     "audio_world_volume": "Hlasitosť zvukov sveta",
-    "audio_world_volume_desc": "Aké hlasné sú zvuky stavania a atmosféra."
+    "audio_world_volume_desc": "Aké hlasné sú zvuky stavania a atmosféra.",
+    "controller_title": "Ovládač",
+    "controller_enabled": "Podpora ovládača",
+    "controller_enabled_desc": "Hrajte s gamepadom: pravá páčka pohybuje kurzorom, ľavá páčka mapou.",
+    "controller_cursor_speed": "Rýchlosť kurzora",
+    "controller_cursor_speed_desc": "Ako rýchlo pravá páčka pohybuje kurzorom na obrazovke.",
+    "controller_dead_zone": "Mŕtva zóna páčky",
+    "controller_dead_zone_desc": "Ignoruje malé pohyby páčky. Zvýšte, ak kurzor driftuje.",
+    "controller_vibration": "Vibrácie",
+    "controller_vibration_desc": "Krátka vibrácia pri potvrdení akcie."
   },
   "username": {
     "account_invalid_chars": "Používateľské meno môže obsahovať iba písmená, čísla, podčiarkovníky, spojovníky a jednotlivé medzery medzi slovami.",

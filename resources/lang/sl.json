@@ -1615,6 +1615,20 @@
     "troops_max": "Vaše vojske so na največji meri: napadite ali gradite, da jih ne zapravite.",
     "under_attack": "Napadeni ste. Ohranite vojsko na meji, ki je napadena."
   },
+  "gamepad": {
+    "hint_back": "Nazaj",
+    "hint_build": "Gradi",
+    "hint_cancel": "Prekliči",
+    "hint_click": "Izberi / Napadi",
+    "hint_confirm": "Potrdi",
+    "hint_menu": "Meni",
+    "hint_navigate": "Krmari",
+    "hint_radial": "Dejanja",
+    "hint_scroll": "Pomikaj",
+    "hint_tabs": "Zavihki",
+    "hint_troops": "Enote",
+    "hint_zoom": "Povečava"
+  },
   "graphics_check": {
     "fps_about": "Približno {fps} FPS",
     "fps_more": "Več kot {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Zvoki sveta",
     "audio_world_sounds_desc": "Zvoki gradnje in nežno vzdušje mest, pristanišč, tovarn in vlakov ob približanju.",
     "audio_world_volume": "Glasnost zvokov sveta",
-    "audio_world_volume_desc": "Kako glasni so zvoki gradnje in vzdušje."
+    "audio_world_volume_desc": "Kako glasni so zvoki gradnje in vzdušje.",
+    "controller_title": "Krmilnik",
+    "controller_enabled": "Podpora za krmilnik",
+    "controller_enabled_desc": "Igraj s igralnim ploščkom: desna palica premika kazalec, leva palica premika zemljevid.",
+    "controller_cursor_speed": "Hitrost kazalca",
+    "controller_cursor_speed_desc": "Kako hitro desna palica premika kazalec na zaslonu.",
+    "controller_dead_zone": "Mrtvo območje palice",
+    "controller_dead_zone_desc": "Prezre majhne premike palice. Povečaj, če kazalec uhaja.",
+    "controller_vibration": "Vibriranje",
+    "controller_vibration_desc": "Kratko vibriranje, ko potrdiš dejanje."
   },
   "username": {
     "account_invalid_chars": "Uporabniško ime lahko vsebuje samo črke, številke, podčrtaje, vezaje in posamezne presledke med besedami.",

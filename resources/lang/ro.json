@@ -1615,6 +1615,20 @@
     "troops_max": "Trupele dumneavoastră sunt la maxim: atacați sau construiți ca să nu le risipiți.",
     "under_attack": "Sunteți atacat. Păstrați trupe la granița atacată."
   },
+  "gamepad": {
+    "hint_back": "Înapoi",
+    "hint_build": "Construiește",
+    "hint_cancel": "Anulează",
+    "hint_click": "Selectează / Atacă",
+    "hint_confirm": "Confirmă",
+    "hint_menu": "Meniu",
+    "hint_navigate": "Navighează",
+    "hint_radial": "Acțiuni",
+    "hint_scroll": "Derulează",
+    "hint_tabs": "File",
+    "hint_troops": "Trupe",
+    "hint_zoom": "Zoom"
+  },
   "graphics_check": {
     "fps_about": "Circa {fps} FPS",
     "fps_more": "Peste {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Sunetele lumii",
     "audio_world_sounds_desc": "Sunete de construcție și o atmosferă lină de orașe, porturi, fabrici și trenuri când măriți.",
     "audio_world_volume": "Volumul sunetelor lumii",
-    "audio_world_volume_desc": "Cât de tare sunt sunetele de construcție și atmosfera."
+    "audio_world_volume_desc": "Cât de tare sunt sunetele de construcție și atmosfera.",
+    "controller_title": "Controler",
+    "controller_enabled": "Suport pentru controler",
+    "controller_enabled_desc": "Joacă cu un gamepad: joystick-ul drept mută cursorul, cel stâng mută harta.",
+    "controller_cursor_speed": "Viteza cursorului",
+    "controller_cursor_speed_desc": "Cât de repede mută joystick-ul drept cursorul de pe ecran.",
+    "controller_dead_zone": "Zonă moartă joystick",
+    "controller_dead_zone_desc": "Ignoră mișcările mici ale joystick-ului. Mărește valoarea dacă cursorul se deplasează singur.",
+    "controller_vibration": "Vibrații",
+    "controller_vibration_desc": "O vibrație scurtă când confirmi o acțiune."
   },
   "username": {
     "account_invalid_chars": "Numele de utilizator poate conține doar litere, numere, linii de subliniere, cratime și spații individuale între cuvinte.",

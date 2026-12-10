@@ -1615,6 +1615,20 @@
     "troops_max": "Teie väed on maksimumis: rünnake või ehitage, et neid raisata ei läheks.",
     "under_attack": "Teid rünnatakse. Hoidke vägesid piiril, mida rünnatakse."
   },
+  "gamepad": {
+    "hint_back": "Tagasi",
+    "hint_build": "Ehita",
+    "hint_cancel": "Tühista",
+    "hint_click": "Vali / Ründa",
+    "hint_confirm": "Kinnita",
+    "hint_menu": "Menüü",
+    "hint_navigate": "Liigu",
+    "hint_radial": "Tegevused",
+    "hint_scroll": "Keri",
+    "hint_tabs": "Vahekaardid",
+    "hint_troops": "Väed",
+    "hint_zoom": "Suumi"
+  },
   "graphics_check": {
     "fps_about": "Umbes {fps} FPS",
     "fps_more": "Üle {fps} FPS",
@@ -3736,7 +3750,16 @@
     "audio_world_sounds": "Maailma helid",
     "audio_world_sounds_desc": "Ehitushelid ja pehme õhkkond linnadest, sadamatest, tehastest ja rongidest sisse suumides.",
     "audio_world_volume": "Maailma helide helitugevus",
-    "audio_world_volume_desc": "Kui valjud on ehitushelid ja õhkkond."
+    "audio_world_volume_desc": "Kui valjud on ehitushelid ja õhkkond.",
+    "controller_title": "Kontroller",
+    "controller_enabled": "Kontrolleri tugi",
+    "controller_enabled_desc": "Mängi mängupuldiga: parem kang liigutab kursorit, vasak kang kaarti.",
+    "controller_cursor_speed": "Kursori kiirus",
+    "controller_cursor_speed_desc": "Kui kiiresti parem kang kursorit ekraanil liigutab.",
+    "controller_dead_zone": "Kangi surnud tsoon",
+    "controller_dead_zone_desc": "Ignoreerib kangi väikesi liigutusi. Suurenda, kui kursor hakkab ise liikuma.",
+    "controller_vibration": "Värin",
+    "controller_vibration_desc": "Lühike värin tegevuse kinnitamisel."
   },
   "username": {
     "account_invalid_chars": "Kasutajanimi võib sisaldada ainult tähti, numbreid, allkriipse, sidekriipse ja üksikuid tühikuid sõnade vahel.",
