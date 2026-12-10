@@ -1,5 +1,12 @@
 # Territorium — Changelog
 
+## v0.1.186
+
+- End-of-game video: a live ranking of the top 5 players with their colour, name and share of the land, and your own line highlighted.
+- Replies from the team to your support requests now appear in the game menu.
+- Changing subscription tier carries your remaining days over (converted by price), and prices now read "/ 30 days".
+- Staff panel: tickets linked to a game account show the player's history; bug category labelled.
+
 ## v0.1.185
 
 - Redesigned in-game menu; Escape opens it (after closing whatever is open), rebindable in the keybinds.
