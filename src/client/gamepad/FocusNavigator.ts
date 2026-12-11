@@ -1,4 +1,13 @@
 import {
+  activateRow,
+  adjustRow,
+  isInsideSettingRow,
+  isKeybindCapture,
+  isSettingRow,
+  nudgeRange,
+  numberRowInput,
+} from "./SettingRows";
+import {
   pickInitial,
   pickNext,
   type NavDir,
@@ -105,18 +114,27 @@ export function findTopModal(doc: Document = document): Element | null {
 export class FocusNavigator {
   private current: Element | null = null;
 
+  /**
+   * A text field was focused with A (element) or left (null): the controller
+   * shows or hides Steam's on-screen keyboard from here.
+   */
+  onTextField: ((field: HTMLElement | null) => void) | null = null;
+  /** A short message for the player: the translation key to show. */
+  onNotice: ((key: string) => void) | null = null;
+
   constructor(private readonly doc: Document = document) {}
 
   /** Moves focus in a direction. Returns true when focus changed or was set. */
   move(dir: NavDir): boolean {
     const focused = this.currentElement();
-    // A focused slider takes left and right itself.
-    if (
-      focused !== null &&
-      (dir === "left" || dir === "right") &&
-      this.adjustRange(focused, dir === "right" ? 1 : -1)
-    ) {
-      return true;
+    // A focused setting row or slider takes left and right itself.
+    if (focused !== null && (dir === "left" || dir === "right")) {
+      const d = dir === "right" ? 1 : -1;
+      if (
+        isSettingRow(focused) ? adjustRow(focused, d) : nudgeRange(focused, d)
+      ) {
+        return true;
+      }
     }
     const items = this.collect();
     if (items.length === 0) return false;
@@ -156,8 +174,20 @@ export class FocusNavigator {
       el = this.currentElement();
       if (el === null) return;
     }
+    if (isSettingRow(el)) {
+      if (activateRow(el) === "done") return;
+      const input = numberRowInput(el);
+      if (input === null) return;
+      el = input;
+    }
+    if (isKeybindCapture(el)) {
+      // Keys are rebound with the keyboard: the pad cannot press them.
+      this.onNotice?.("gamepad.keybind_hint");
+      return;
+    }
     if (isTextField(el)) {
       (el as HTMLElement).focus();
+      this.onTextField?.(el as HTMLElement);
       return;
     }
     if (el.tagName === "SELECT") {
@@ -181,6 +211,7 @@ export class FocusNavigator {
     const active = this.doc.activeElement;
     if (isTextField(active) || isTextField(this.deepActive())) {
       ((this.deepActive() ?? active) as HTMLElement).blur();
+      this.onTextField?.(null);
       return;
     }
     const init = {
@@ -265,7 +296,14 @@ export class FocusNavigator {
   private collect(): Element[] {
     const out: Element[] = [];
     const visit = (el: Element) => {
-      if (el.matches(FOCUSABLE) && isUsable(el)) out.push(el);
+      // A setting row is one stop; its inner controls are not.
+      if (isSettingRow(el)) {
+        if (isUsable(el)) out.push(el);
+        return;
+      }
+      if (el.matches(FOCUSABLE) && !isInsideSettingRow(el) && isUsable(el)) {
+        out.push(el);
+      }
     };
     const top = findTopModal(this.doc);
     if (top !== null) walkFrom(top, visit);
@@ -293,22 +331,6 @@ export class FocusNavigator {
     let a: Element | null = this.doc.activeElement;
     while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement;
     return a;
-  }
-
-  private adjustRange(el: Element, dir: 1 | -1): boolean {
-    if (!(el instanceof HTMLInputElement) || el.type !== "range") return false;
-    const step = Number(el.step) > 0 ? Number(el.step) : 1;
-    const min = el.min === "" ? 0 : Number(el.min);
-    const max = el.max === "" ? 100 : Number(el.max);
-    const span = max - min;
-    // Big sliders take bigger steps so a sweep does not need 100 presses.
-    const inc = Math.max(step, Math.round(span / 20 / step) * step);
-    const next = Math.min(max, Math.max(min, Number(el.value) + dir * inc));
-    if (next === Number(el.value)) return true;
-    el.value = String(next);
-    el.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
-    el.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
-    return true;
   }
 
   private scrollBy(dir: number, fraction: number): void {

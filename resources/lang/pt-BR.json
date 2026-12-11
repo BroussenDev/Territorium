@@ -1627,7 +1627,8 @@
     "hint_scroll": "Rolar",
     "hint_tabs": "Abas",
     "hint_troops": "Tropas",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "As teclas são reatribuídas com o teclado."
   },
   "graphics_check": {
     "fps_about": "Cerca de {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Zona morta do analógico",
     "controller_dead_zone_desc": "Ignora pequenos movimentos do analógico. Aumente se o cursor se mexer sozinho.",
     "controller_vibration": "Vibração",
-    "controller_vibration_desc": "Uma vibração curta ao confirmar uma ação."
+    "controller_vibration_desc": "Uma vibração curta ao confirmar uma ação.",
+    "controller_button_icons": "Ícones dos botões",
+    "controller_button_icons_desc": "Quais símbolos de botões as dicas na tela mostram. Automático segue o seu controle.",
+    "controller_icons_auto": "Automático",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "O Usuário só pode conter letras, números, espaços, sublinhados e colchetes quadrados.",

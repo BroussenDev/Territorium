@@ -1627,7 +1627,8 @@
     "hint_scroll": "스크롤",
     "hint_tabs": "탭",
     "hint_troops": "병력",
-    "hint_zoom": "확대/축소"
+    "hint_zoom": "확대/축소",
+    "keybind_hint": "키는 키보드로 다시 지정합니다."
   },
   "graphics_check": {
     "fps_about": "약 {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "스틱 데드존",
     "controller_dead_zone_desc": "스틱의 작은 움직임을 무시합니다. 커서가 저절로 움직이면 값을 올리세요.",
     "controller_vibration": "진동",
-    "controller_vibration_desc": "행동을 확인할 때 짧게 진동합니다."
+    "controller_vibration_desc": "행동을 확인할 때 짧게 진동합니다.",
+    "controller_button_icons": "버튼 아이콘",
+    "controller_button_icons_desc": "화면 안내에 표시할 버튼 기호입니다. 자동은 사용 중인 컨트롤러에 맞춥니다.",
+    "controller_icons_auto": "자동",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "사용자명에는 문자, 숫자, 밑줄, 하이픈 및 단어 사이의 단일 공백만 사용할 수 있습니다.",

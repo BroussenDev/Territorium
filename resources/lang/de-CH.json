@@ -1627,7 +1627,8 @@
     "hint_scroll": "Scrollen",
     "hint_tabs": "Reiter",
     "hint_troops": "Truppen",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "Tasten werden mit der Tastatur neu belegt."
   },
   "graphics_check": {
     "fps_about": "Etwa {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Stick-Totzone",
     "controller_dead_zone_desc": "Ignoriert kleine Stickbewegungen. Erhöhe den Wert, wenn der Cursor driftet.",
     "controller_vibration": "Vibration",
-    "controller_vibration_desc": "Ein kurzes Rumpeln, wenn du eine Aktion bestätigst."
+    "controller_vibration_desc": "Ein kurzes Rumpeln, wenn du eine Aktion bestätigst.",
+    "controller_button_icons": "Tastensymbole",
+    "controller_button_icons_desc": "Welche Tastensymbole die Hinweise auf dem Bildschirm zeigen. Auto richtet sich nach deinem Controller.",
+    "controller_icons_auto": "Auto",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Der Benutzername darf nur Buchstaben, Zahlen, Unterstriche, Bindestriche und einzelne Leerzeichen zwischen Wörtern enthalten.",

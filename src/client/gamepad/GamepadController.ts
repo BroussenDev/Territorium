@@ -2,7 +2,13 @@ import {
   USER_SETTINGS_CHANGED_EVENT,
   UserSettings,
 } from "../../core/game/UserSettings";
-import { FocusNavigator, findTopModal, walkDeep } from "./FocusNavigator";
+import { translateText } from "../Utils";
+import {
+  FocusNavigator,
+  findTopModal,
+  isTextField,
+  walkDeep,
+} from "./FocusNavigator";
 import { GamepadHints, type HintContext } from "./GamepadHints";
 import { GamepadManager, type PadFrame } from "./GamepadManager";
 import {
@@ -13,11 +19,20 @@ import {
   PadButton,
   accelerationCurve,
   applyRadialDeadZone,
+  chooseGlyphStyle,
   repeatFires,
   stepCursor,
   triggerAmount,
+  type BridgePadType,
+  type PadStyle,
+  type PadStyleSetting,
   type Vec2,
 } from "./GamepadMapping";
+import {
+  hideSteamKeyboard,
+  queryBridgePadType,
+  showSteamKeyboard,
+} from "./PadBridge";
 import { VirtualCursor, deepElementFromPoint } from "./VirtualCursor";
 
 /**
@@ -49,6 +64,8 @@ const REPEAT_DELAY_MS = 380;
 const REPEAT_INTERVAL_MS = 110;
 const STICK_NAV_THRESHOLD = 0.6;
 const SETTINGS_REFRESH_MS = 500;
+/** How often the desktop app is asked which kind of pad is connected. */
+const PAD_TYPE_POLL_MS = 4000;
 const MODAL_CHECK_MS = 150;
 /** Zoom delta per millisecond at full trigger. */
 const ZOOM_PER_MS = 1;
@@ -58,6 +75,7 @@ const SETTING_KEYS = [
   "settings.gamepad.cursorSpeed",
   "settings.gamepad.deadZone",
   "settings.gamepad.vibration",
+  "settings.gamepad.buttonIcons",
 ] as const;
 
 /**
@@ -89,6 +107,14 @@ export class GamepadController {
   private cursorSpeed = 1;
   private deadZone = 0.15;
   private vibration = true;
+  private buttonIcons: PadStyleSetting = "auto";
+
+  // The pad kind the desktop app reports (null: no app, or not asked yet).
+  private bridgePadType: BridgePadType | null = null;
+  private lastPadTypePoll = -1e9;
+  private padTypeQuery = false;
+  // Steam's on-screen keyboard is up for a text field.
+  private keyboardOpen = false;
 
   // Scratch values reused every frame.
   private readonly stick: Vec2 = { x: 0, y: 0 };
@@ -106,7 +132,63 @@ export class GamepadController {
     this.cursor = new VirtualCursor();
     this.hints = new GamepadHints();
     this.navigator = new FocusNavigator();
+    this.navigator.onTextField = (field) => {
+      if (field !== null) this.openKeyboard(field);
+      else this.closeKeyboard();
+    };
+    this.navigator.onNotice = (key) => this.hints.notice(translateText(key));
   }
+
+  // ---- glyph style and keyboard ----
+
+  /** The glyph set to draw right now (setting, then app, then pad id). */
+  glyphStyle(): PadStyle {
+    return chooseGlyphStyle(
+      this.buttonIcons,
+      this.bridgePadType,
+      this.manager.frame.id,
+    );
+  }
+
+  /** Asks the desktop app for the pad kind; redraws the hints on a change. */
+  private pollPadType(nowMs: number): void {
+    if (this.padTypeQuery || nowMs - this.lastPadTypePoll < PAD_TYPE_POLL_MS) {
+      return;
+    }
+    this.lastPadTypePoll = nowMs;
+    this.padTypeQuery = true;
+    void queryBridgePadType().then((type) => {
+      this.padTypeQuery = false;
+      if (type === this.bridgePadType) return;
+      const before = this.glyphStyle();
+      this.bridgePadType = type;
+      if (this.padActive && this.glyphStyle() !== before) {
+        this.hints.show(this.hintContext(), this.glyphStyle());
+      }
+    });
+  }
+
+  /** Steam's keyboard for a text field the pad just focused. */
+  private openKeyboard(field: HTMLElement): void {
+    if (showSteamKeyboard(field)) this.keyboardOpen = true;
+  }
+
+  private closeKeyboard(): void {
+    if (!this.keyboardOpen) return;
+    this.keyboardOpen = false;
+    hideSteamKeyboard();
+  }
+
+  /** The field lost focus, or Enter/Done was typed: the keyboard goes away. */
+  private onFocusOut = (e: FocusEvent) => {
+    if (this.keyboardOpen && isTextField(e.target as Element | null)) {
+      this.closeKeyboard();
+    }
+  };
+
+  private onKeyboardDone = (e: KeyboardEvent) => {
+    if (this.keyboardOpen && e.key === "Enter") this.closeKeyboard();
+  };
 
   /** Starts listening. Safe to call more than once. */
   start(): void {
@@ -133,6 +215,8 @@ export class GamepadController {
     window.addEventListener("keydown", this.onOtherDevice, opts);
     window.addEventListener("wheel", this.onOtherDevice, opts);
     window.addEventListener("touchstart", this.onOtherDevice, opts);
+    window.addEventListener("focusout", this.onFocusOut, true);
+    window.addEventListener("keydown", this.onKeyboardDone, true);
   }
 
   stop(): void {
@@ -151,6 +235,8 @@ export class GamepadController {
     window.removeEventListener("keydown", this.onOtherDevice, true);
     window.removeEventListener("wheel", this.onOtherDevice, true);
     window.removeEventListener("touchstart", this.onOtherDevice, true);
+    window.removeEventListener("focusout", this.onFocusOut, true);
+    window.removeEventListener("keydown", this.onKeyboardDone, true);
     this.deactivate();
   }
 
@@ -196,6 +282,9 @@ export class GamepadController {
       this.noteMouseUsed(p.clientX, p.clientY);
       return;
     }
+    // Steam's keyboard types as real key events: they are not the keyboard
+    // taking over from the pad.
+    if (this.keyboardOpen && e.type === "keydown") return;
     this.noteOtherDeviceUsed();
   };
 
@@ -211,7 +300,7 @@ export class GamepadController {
     this.deactivate();
   }
 
-  private activate(f: PadFrame): void {
+  private activate(nowMs: number): void {
     this.padActive = true;
     document.body.setAttribute("data-input-mode", "gamepad");
     const x = this.lastMouseX >= 0 ? this.lastMouseX : window.innerWidth / 2;
@@ -220,12 +309,15 @@ export class GamepadController {
     this.heldMs.fill(0);
     this.sinceFireMs.fill(0);
     this.applyMode(this.computeMenuMode(), true);
-    this.hints.show(this.hintContext(), f.style);
+    this.lastPadTypePoll = -1e9;
+    this.pollPadType(nowMs);
+    this.hints.show(this.hintContext(), this.glyphStyle());
   }
 
   private deactivate(): void {
     if (!this.padActive) return;
     this.padActive = false;
+    this.closeKeyboard();
     document.body.removeAttribute("data-input-mode");
     this.endAlternateView();
     this.clearHover();
@@ -253,7 +345,7 @@ export class GamepadController {
       this.navigator.clear();
       this.cursor.show();
     }
-    this.hints.show(this.hintContext(), this.manager.frame.style);
+    this.hints.show(this.hintContext(), this.glyphStyle());
   }
 
   // ---- settings ----
@@ -269,13 +361,18 @@ export class GamepadController {
     this.cursorSpeed = this.settings.gamepadCursorSpeed();
     this.deadZone = this.settings.gamepadDeadZone();
     this.vibration = this.settings.gamepadVibration();
+    const before = this.glyphStyle();
+    this.buttonIcons = this.settings.gamepadButtonIcons();
+    if (this.padActive && this.glyphStyle() !== before) {
+      this.hints.show(this.hintContext(), this.glyphStyle());
+    }
   }
 
   // ---- frame ----
 
   private onFrame = (f: PadFrame, dtMs: number, nowMs: number): void => {
     if (!this.padActive) {
-      if (f.activity) this.activate(f);
+      if (f.activity) this.activate(nowMs);
       return;
     }
     if (nowMs - this.lastSettingsRead > SETTINGS_REFRESH_MS) {
@@ -286,6 +383,7 @@ export class GamepadController {
       this.lastModalCheck = nowMs;
       this.modalOpen = findTopModal() !== null;
     }
+    this.pollPadType(nowMs);
     this.applyMode(this.computeMenuMode());
     if (this.menuMode) this.menuFrame(f, dtMs);
     else this.gameFrame(f, dtMs);

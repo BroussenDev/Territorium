@@ -1627,7 +1627,8 @@
     "hint_scroll": "גלילה",
     "hint_tabs": "לשוניות",
     "hint_troops": "כוחות",
-    "hint_zoom": "זום"
+    "hint_zoom": "זום",
+    "keybind_hint": "משנים מקשים באמצעות המקלדת."
   },
   "graphics_check": {
     "fps_about": "כ־{fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "אזור מת של הסטיק",
     "controller_dead_zone_desc": "מתעלם מתנועות קטנות של הסטיק. הגדילו אם הסמן נסחף.",
     "controller_vibration": "רטט",
-    "controller_vibration_desc": "רטט קצר כשמאשרים פעולה."
+    "controller_vibration_desc": "רטט קצר כשמאשרים פעולה.",
+    "controller_button_icons": "סמלי כפתורים",
+    "controller_button_icons_desc": "אילו סמלי כפתורים יוצגו ברמזים שעל המסך. אוטומטי עוקב אחר הבקר שלך.",
+    "controller_icons_auto": "אוטומטי",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "שם משתמש יכול להכיל רק אותיות, מספרים, קווים תחתונים, מקפים ורווחים בודדים בין מילים.",

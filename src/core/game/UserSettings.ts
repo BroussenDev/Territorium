@@ -1231,6 +1231,16 @@ export class UserSettings {
     this.setBool("settings.gamepad.vibration", value);
   }
 
+  /** Button icons in the controller hints: "auto" follows the pad. */
+  gamepadButtonIcons(): "auto" | "xbox" | "playstation" {
+    const v = this.getString("settings.gamepad.buttonIcons", "auto");
+    return v === "xbox" || v === "playstation" ? v : "auto";
+  }
+
+  setGamepadButtonIcons(value: "auto" | "xbox" | "playstation"): void {
+    this.setString("settings.gamepad.buttonIcons", value);
+  }
+
   // What % attack ratio increments per click/scroll
   attackRatioIncrement(): number {
     const increment = Math.round(

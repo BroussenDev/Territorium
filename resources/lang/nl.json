@@ -1627,7 +1627,8 @@
     "hint_scroll": "Scrollen",
     "hint_tabs": "Tabbladen",
     "hint_troops": "Troepen",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "Toetsen worden opnieuw ingesteld met het toetsenbord."
   },
   "graphics_check": {
     "fps_about": "Ongeveer {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Dode zone van de stick",
     "controller_dead_zone_desc": "Negeert kleine stickbewegingen. Verhoog dit als de cursor afdrijft.",
     "controller_vibration": "Trillen",
-    "controller_vibration_desc": "Een korte trilling wanneer je een actie bevestigt."
+    "controller_vibration_desc": "Een korte trilling wanneer je een actie bevestigt.",
+    "controller_button_icons": "Knoppictogrammen",
+    "controller_button_icons_desc": "Welke knopsymbolen de hints op het scherm tonen. Auto volgt je controller.",
+    "controller_icons_auto": "Auto",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Gebruikersnaam mag alleen letters, cijfers, onderstrepingstekens, koppeltekens en enkele spaties tussen woorden bevatten.",

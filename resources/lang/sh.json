@@ -1627,7 +1627,8 @@
     "hint_scroll": "Pomicanje",
     "hint_tabs": "Kartice",
     "hint_troops": "Trupe",
-    "hint_zoom": "Zumiranje"
+    "hint_zoom": "Zumiranje",
+    "keybind_hint": "Tipke se mijenjaju tastaturom."
   },
   "graphics_check": {
     "fps_about": "Oko {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Mrtva zona štapa",
     "controller_dead_zone_desc": "Zanemaruje male pokrete štapa. Povećaj ako kursor sam luta.",
     "controller_vibration": "Vibracija",
-    "controller_vibration_desc": "Kratka vibracija kad potvrdiš radnju."
+    "controller_vibration_desc": "Kratka vibracija kad potvrdiš radnju.",
+    "controller_button_icons": "Ikone tipki",
+    "controller_button_icons_desc": "Koje simbole tipki prikazuju savjeti na ekranu. Auto prati tvoj kontroler.",
+    "controller_icons_auto": "Auto",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Korisničko ime može sadržati samo slova, brojeve, donje crte, crtice i pojedinačne razmake između reči.",

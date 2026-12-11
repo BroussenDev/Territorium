@@ -1627,7 +1627,8 @@
     "hint_scroll": "捲動",
     "hint_tabs": "分頁",
     "hint_troops": "部隊",
-    "hint_zoom": "縮放"
+    "hint_zoom": "縮放",
+    "keybind_hint": "按鍵需要用鍵盤重新綁定。"
   },
   "graphics_check": {
     "fps_about": "約 {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "搖桿死區",
     "controller_dead_zone_desc": "忽略搖桿的細微移動。如果游標飄移，請調高。",
     "controller_vibration": "震動",
-    "controller_vibration_desc": "確認操作時短暫震動。"
+    "controller_vibration_desc": "確認操作時短暫震動。",
+    "controller_button_icons": "按鈕圖示",
+    "controller_button_icons_desc": "螢幕提示中顯示哪種按鈕符號。自動會跟隨你的手把。",
+    "controller_icons_auto": "自動",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "使用者名稱只能包含字母、數字、底線、連字號、和單字間的單格空格。",

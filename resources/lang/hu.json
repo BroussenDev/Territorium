@@ -1627,7 +1627,8 @@
     "hint_scroll": "Görgetés",
     "hint_tabs": "Lapok",
     "hint_troops": "Csapatok",
-    "hint_zoom": "Nagyítás"
+    "hint_zoom": "Nagyítás",
+    "keybind_hint": "A billentyűket a billentyűzettel lehet átállítani."
   },
   "graphics_check": {
     "fps_about": "Kb. {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Kar holtzónája",
     "controller_dead_zone_desc": "Figyelmen kívül hagyja a kar apró mozgásait. Növeld, ha a kurzor elsodródik.",
     "controller_vibration": "Rezgés",
-    "controller_vibration_desc": "Rövid rezgés, amikor megerősítesz egy műveletet."
+    "controller_vibration_desc": "Rövid rezgés, amikor megerősítesz egy műveletet.",
+    "controller_button_icons": "Gombikonok",
+    "controller_button_icons_desc": "Milyen gombszimbólumokat mutassanak a képernyőn lévő súgók. Az Auto a vezérlődet követi.",
+    "controller_icons_auto": "Automatikus",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "A felhasználónév csak betűket, számokat, alulvonásokat, kötőjeleket és a szavak között egyetlen szóközt tartalmazhat.",

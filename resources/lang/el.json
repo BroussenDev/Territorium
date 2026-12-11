@@ -1627,7 +1627,8 @@
     "hint_scroll": "Κύλιση",
     "hint_tabs": "Καρτέλες",
     "hint_troops": "Στρατεύματα",
-    "hint_zoom": "Ζουμ"
+    "hint_zoom": "Ζουμ",
+    "keybind_hint": "Τα πλήκτρα αλλάζουν με το πληκτρολόγιο."
   },
   "graphics_check": {
     "fps_about": "Περίπου {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Νεκρή ζώνη μοχλού",
     "controller_dead_zone_desc": "Αγνοεί τις μικρές κινήσεις του μοχλού. Αυξήστε την αν ο δείκτης μετακινείται μόνος του.",
     "controller_vibration": "Δόνηση",
-    "controller_vibration_desc": "Μια σύντομη δόνηση όταν επιβεβαιώνετε μια ενέργεια."
+    "controller_vibration_desc": "Μια σύντομη δόνηση όταν επιβεβαιώνετε μια ενέργεια.",
+    "controller_button_icons": "Εικονίδια κουμπιών",
+    "controller_button_icons_desc": "Ποια σύμβολα κουμπιών εμφανίζουν οι υποδείξεις στην οθόνη. Το Αυτόματο ακολουθεί το χειριστήριό σας.",
+    "controller_icons_auto": "Αυτόματο",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Το όνομα χρήστη μπορεί να περιέχει μόνο γράμματα, αριθμούς, κάτω παύλες, παύλες και μεμονωμένα κενά μεταξύ των λέξεων.",

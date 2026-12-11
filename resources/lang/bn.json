@@ -1627,7 +1627,8 @@
     "hint_scroll": "স্ক্রল",
     "hint_tabs": "ট্যাব",
     "hint_troops": "সৈন্য",
-    "hint_zoom": "জুম"
+    "hint_zoom": "জুম",
+    "keybind_hint": "কিবোর্ড দিয়ে কী পরিবর্তন করা হয়।"
   },
   "graphics_check": {
     "fps_about": "প্রায় {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "স্টিকের ডেড জোন",
     "controller_dead_zone_desc": "স্টিকের ছোট নড়াচড়া উপেক্ষা করে। কার্সর সরে গেলে এটি বাড়ান।",
     "controller_vibration": "কম্পন",
-    "controller_vibration_desc": "কোনো কাজ নিশ্চিত করলে সংক্ষিপ্ত কম্পন।"
+    "controller_vibration_desc": "কোনো কাজ নিশ্চিত করলে সংক্ষিপ্ত কম্পন।",
+    "controller_button_icons": "বোতামের আইকন",
+    "controller_button_icons_desc": "স্ক্রিনের নির্দেশনায় কোন বোতামের চিহ্ন দেখানো হবে। অটো আপনার কন্ট্রোলার অনুসরণ করে।",
+    "controller_icons_auto": "অটো",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "ব্যবহারকারীর নামের মধ্যে শুধুমাত্র অক্ষর, সংখ্যা, আন্ডারস্কোর, হাইফেন এবং শব্দের মধ্যে একক স্পেস থাকতে পারে।",

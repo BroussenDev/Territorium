@@ -1627,7 +1627,8 @@
     "hint_scroll": "Прокрутка",
     "hint_tabs": "Вкладки",
     "hint_troops": "Войска",
-    "hint_zoom": "Масштаб"
+    "hint_zoom": "Масштаб",
+    "keybind_hint": "Клавиши переназначаются с помощью клавиатуры."
   },
   "graphics_check": {
     "fps_about": "Около {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Мёртвая зона стика",
     "controller_dead_zone_desc": "Игнорирует небольшие отклонения стика. Увеличьте, если курсор дрейфует.",
     "controller_vibration": "Вибрация",
-    "controller_vibration_desc": "Короткая вибрация при подтверждении действия."
+    "controller_vibration_desc": "Короткая вибрация при подтверждении действия.",
+    "controller_button_icons": "Значки кнопок",
+    "controller_button_icons_desc": "Какие символы кнопок показывать в подсказках на экране. Авто подстраивается под ваш контроллер.",
+    "controller_icons_auto": "Авто",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Имя игрока может содержать только латинские буквы, цифры, подчёркивания, дефисы и единичные пробелы между словами.",

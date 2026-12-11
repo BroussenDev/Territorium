@@ -2099,6 +2099,35 @@ export class UserSettingModal extends BaseModal {
           this.userSettings.setGamepadDeadZone(value / 100);
         }}
       ></setting-slider>
+      <setting-select
+        label="${translateText("user_setting.controller_button_icons")}"
+        description="${translateText(
+          "user_setting.controller_button_icons_desc",
+        )}"
+        id="controller-button-icons-select"
+        .options=${[
+          {
+            value: "auto",
+            label: translateText("user_setting.controller_icons_auto"),
+          },
+          {
+            value: "xbox",
+            label: translateText("user_setting.controller_icons_xbox"),
+          },
+          {
+            value: "playstation",
+            label: translateText("user_setting.controller_icons_playstation"),
+          },
+        ]}
+        .value=${this.userSettings.gamepadButtonIcons()}
+        @change=${(e: CustomEvent<{ value: string }>) => {
+          const value = e.detail?.value;
+          if (value !== "auto" && value !== "xbox" && value !== "playstation") {
+            return;
+          }
+          this.userSettings.setGamepadButtonIcons(value);
+        }}
+      ></setting-select>
       <setting-toggle
         label="${translateText("user_setting.controller_vibration")}"
         description="${translateText("user_setting.controller_vibration_desc")}"

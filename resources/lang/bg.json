@@ -1627,7 +1627,8 @@
     "hint_scroll": "Превъртане",
     "hint_tabs": "Раздели",
     "hint_troops": "Войски",
-    "hint_zoom": "Мащаб"
+    "hint_zoom": "Мащаб",
+    "keybind_hint": "Клавишите се променят с клавиатурата."
   },
   "graphics_check": {
     "fps_about": "Около {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Мъртва зона на стика",
     "controller_dead_zone_desc": "Игнорира малките движения на стика. Увеличете, ако курсорът се измества сам.",
     "controller_vibration": "Вибрация",
-    "controller_vibration_desc": "Кратка вибрация при потвърждаване на действие."
+    "controller_vibration_desc": "Кратка вибрация при потвърждаване на действие.",
+    "controller_button_icons": "Икони на бутоните",
+    "controller_button_icons_desc": "Кои символи на бутоните да показват подсказките на екрана. Автоматично следва вашия контролер.",
+    "controller_icons_auto": "Автоматично",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Името може да съдържа само букви, цифри, долни черти, тирета и единични резстояния между думите.",

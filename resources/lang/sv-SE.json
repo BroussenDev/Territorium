@@ -1627,7 +1627,8 @@
     "hint_scroll": "Rulla",
     "hint_tabs": "Flikar",
     "hint_troops": "Trupper",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "Tangenter ändras med tangentbordet."
   },
   "graphics_check": {
     "fps_about": "Cirka {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Spakens dödzon",
     "controller_dead_zone_desc": "Ignorerar små spakrörelser. Öka värdet om markören driver.",
     "controller_vibration": "Vibration",
-    "controller_vibration_desc": "En kort vibration när du bekräftar en handling."
+    "controller_vibration_desc": "En kort vibration när du bekräftar en handling.",
+    "controller_button_icons": "Knappikoner",
+    "controller_button_icons_desc": "Vilka knappsymboler tipsen på skärmen visar. Auto följer din handkontroll.",
+    "controller_icons_auto": "Auto",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Användarnamn kan bara innehålla bokstäver, siffror, understreck, bindestreck och enstaka mellanslag mellan ord.",

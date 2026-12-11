@@ -361,6 +361,9 @@ export class GameConfigSettings extends LitElement {
           // label shifts up and the dropdown is reachable.
           "p-4 flex flex-col items-center justify-center gap-2 text-center",
         )}"
+        role="switch"
+        tabindex="0"
+        aria-checked=${toggle.checked}
         @click=${() => this.handleOptionToggle(toggle)}
       >
         <span class="${CARD_LABEL_CLASS} ${stateTextClass(toggle.checked)}">

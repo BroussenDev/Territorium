@@ -1627,7 +1627,8 @@
     "hint_scroll": "Rul",
     "hint_tabs": "Faner",
     "hint_troops": "Tropper",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "Taster omlægges med tastaturet."
   },
   "graphics_check": {
     "fps_about": "Omkring {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Stickens dødzone",
     "controller_dead_zone_desc": "Ignorerer små stickbevægelser. Øg værdien, hvis markøren driver.",
     "controller_vibration": "Vibration",
-    "controller_vibration_desc": "En kort vibration, når du bekræfter en handling."
+    "controller_vibration_desc": "En kort vibration, når du bekræfter en handling.",
+    "controller_button_icons": "Knapikoner",
+    "controller_button_icons_desc": "Hvilke knapsymboler de viste hints bruger. Auto følger din controller.",
+    "controller_icons_auto": "Auto",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Brugernavn kan kun indeholde bogstaver, tal, understregninger, bindestreger og enkelte mellemrum mellem ord.",

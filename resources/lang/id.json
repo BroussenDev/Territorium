@@ -1627,7 +1627,8 @@
     "hint_scroll": "Gulir",
     "hint_tabs": "Tab",
     "hint_troops": "Pasukan",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "Tombol diatur ulang dengan keyboard."
   },
   "graphics_check": {
     "fps_about": "Sekitar {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Zona mati stik",
     "controller_dead_zone_desc": "Mengabaikan gerakan kecil stik. Naikkan jika kursor bergeser sendiri.",
     "controller_vibration": "Getaran",
-    "controller_vibration_desc": "Getaran singkat saat kamu mengonfirmasi aksi."
+    "controller_vibration_desc": "Getaran singkat saat kamu mengonfirmasi aksi.",
+    "controller_button_icons": "Ikon tombol",
+    "controller_button_icons_desc": "Simbol tombol mana yang ditampilkan petunjuk di layar. Otomatis mengikuti kontroler Anda.",
+    "controller_icons_auto": "Otomatis",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Nama pengguna hanya boleh berisi huruf, angka, garis bawah, tanda hubung, dan spasi tunggal antar kata.",

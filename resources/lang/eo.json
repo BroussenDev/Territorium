@@ -1627,7 +1627,8 @@
     "hint_scroll": "Rulumi",
     "hint_tabs": "Langetoj",
     "hint_troops": "Trupoj",
-    "hint_zoom": "Zomo"
+    "hint_zoom": "Zomo",
+    "keybind_hint": "Klavoj estas rebindataj per la klavaro."
   },
   "graphics_check": {
     "fps_about": "Ĉirkaŭ {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Senefika zono de la stango",
     "controller_dead_zone_desc": "Ignoras malgrandajn movojn de la stango. Altigu ĝin se la kursoro drivas.",
     "controller_vibration": "Vibrado",
-    "controller_vibration_desc": "Mallonga vibrado kiam vi konfirmas agon."
+    "controller_vibration_desc": "Mallonga vibrado kiam vi konfirmas agon.",
+    "controller_button_icons": "Butonaj piktogramoj",
+    "controller_button_icons_desc": "Kiujn butonsimbolojn montras la ekranaj sugestoj. Aŭtomate sekvas vian ludregilon.",
+    "controller_icons_auto": "Aŭtomate",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Uzantnomo povas enhavi nur literojn, ciferojn, substrekojn, streketojn kaj unuopajn spacojn inter vortoj.",

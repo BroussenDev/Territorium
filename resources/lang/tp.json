@@ -156,7 +156,8 @@
     "hint_scroll": "tawa",
     "hint_tabs": "lipu",
     "hint_troops": "jan utala",
-    "hint_zoom": "suli"
+    "hint_zoom": "suli",
+    "keybind_hint": "sina ken ante e nena pi ilo luka kepeken ilo nena."
   },
   "heads_up_message": {
     "versus_spawn": "o pana e lon open lon ma pi kulupu sina"
@@ -496,7 +497,12 @@
     "controller_dead_zone": "ma pi luka ala",
     "controller_dead_zone_desc": "ilo li pilin ala e tawa lili pi luka. sitelen lili li tawa taso la o suli e ni.",
     "controller_vibration": "pilin tawa",
-    "controller_vibration_desc": "ilo li tawa lili lon tenpo pi pali pona."
+    "controller_vibration_desc": "ilo li tawa lili lon tenpo pi pali pona.",
+    "controller_button_icons": "sitelen pi nena",
+    "controller_button_icons_desc": "sitelen nena seme li lon lipu pi pana sona. ilo li alasa e ilo pali sina.",
+    "controller_icons_auto": "ilo",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "enter_username": "o wile e nimi",

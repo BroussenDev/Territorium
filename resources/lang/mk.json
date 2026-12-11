@@ -1627,7 +1627,8 @@
     "hint_scroll": "Лизгај",
     "hint_tabs": "Картички",
     "hint_troops": "Војски",
-    "hint_zoom": "Зум"
+    "hint_zoom": "Зум",
+    "keybind_hint": "Копчињата се менуваат со тастатурата."
   },
   "graphics_check": {
     "fps_about": "Околу {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Мртва зона на стикот",
     "controller_dead_zone_desc": "Ги игнорира малите движења на стикот. Зголеми ја ако курсорот се поместува сам.",
     "controller_vibration": "Вибрација",
-    "controller_vibration_desc": "Кратка вибрација кога потврдуваш дејство."
+    "controller_vibration_desc": "Кратка вибрација кога потврдуваш дејство.",
+    "controller_button_icons": "Икони на копчињата",
+    "controller_button_icons_desc": "Кои симболи на копчиња ги прикажуваат подсказките на екранот. Автоматски го следи вашиот контролер.",
+    "controller_icons_auto": "Автоматски",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Корисничкото име може да содржи само букви, бројки, долни цртички, цртички и единечни празни места помеѓу зборовите.",

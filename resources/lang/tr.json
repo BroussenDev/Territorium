@@ -1627,7 +1627,8 @@
     "hint_scroll": "Kaydır",
     "hint_tabs": "Sekmeler",
     "hint_troops": "Birlikler",
-    "hint_zoom": "Yakınlaştır"
+    "hint_zoom": "Yakınlaştır",
+    "keybind_hint": "Tuşlar klavye ile yeniden atanır."
   },
   "graphics_check": {
     "fps_about": "Yaklaşık {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Çubuk ölü bölgesi",
     "controller_dead_zone_desc": "Küçük çubuk hareketlerini yok sayar. İmleç kayıyorsa artır.",
     "controller_vibration": "Titreşim",
-    "controller_vibration_desc": "Bir eylemi onayladığında kısa bir titreşim."
+    "controller_vibration_desc": "Bir eylemi onayladığında kısa bir titreşim.",
+    "controller_button_icons": "Düğme simgeleri",
+    "controller_button_icons_desc": "Ekrandaki ipuçlarının hangi düğme simgelerini göstereceği. Otomatik, kumandanı takip eder.",
+    "controller_icons_auto": "Otomatik",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Kullanıcı adı yalnızca harf, rakam, alt çizgi, kısa çizgi ve kelimeler arasında tek boşluk içerebilir.",

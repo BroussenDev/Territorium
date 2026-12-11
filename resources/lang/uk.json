@@ -1627,7 +1627,8 @@
     "hint_scroll": "Прокручування",
     "hint_tabs": "Вкладки",
     "hint_troops": "Війська",
-    "hint_zoom": "Масштаб"
+    "hint_zoom": "Масштаб",
+    "keybind_hint": "Клавіші перепризначаються за допомогою клавіатури."
   },
   "graphics_check": {
     "fps_about": "Близько {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Мертва зона стіка",
     "controller_dead_zone_desc": "Ігнорує невеликі відхилення стіка. Збільште, якщо курсор дрейфує.",
     "controller_vibration": "Вібрація",
-    "controller_vibration_desc": "Коротка вібрація під час підтвердження дії."
+    "controller_vibration_desc": "Коротка вібрація під час підтвердження дії.",
+    "controller_button_icons": "Значки кнопок",
+    "controller_button_icons_desc": "Які символи кнопок показувати в підказках на екрані. Авто підлаштовується під ваш контролер.",
+    "controller_icons_auto": "Авто",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Імʼя гравця може містити лише латинські літери, цифри, знаки підкреслення, дефіси та одинарні пробіли між словами.",

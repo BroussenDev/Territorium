@@ -188,6 +188,59 @@ export function padStyleFromId(id: string): PadStyle {
   return "xbox";
 }
 
+/** The "Button icons" setting: follow the pad, or force a glyph set. */
+export type PadStyleSetting = "auto" | "xbox" | "playstation";
+
+export const PAD_STYLE_SETTINGS: readonly PadStyleSetting[] = [
+  "auto",
+  "xbox",
+  "playstation",
+];
+
+/** What the desktop app (Steam Input) reports about the connected pad. */
+export type BridgePadType =
+  | "xbox"
+  | "playstation"
+  | "switch"
+  | "deck"
+  | "unknown";
+
+const BRIDGE_PAD_TYPES: readonly BridgePadType[] = [
+  "xbox",
+  "playstation",
+  "switch",
+  "deck",
+  "unknown",
+];
+
+/** Validates what the bridge returned; anything odd reads as "unknown". */
+export function parseBridgePadType(raw: unknown): BridgePadType {
+  return typeof raw === "string" &&
+    (BRIDGE_PAD_TYPES as readonly string[]).includes(raw)
+    ? (raw as BridgePadType)
+    : "unknown";
+}
+
+/** Only PlayStation pads get PlayStation glyphs; the rest read as Xbox. */
+export function padStyleFromBridge(type: BridgePadType): PadStyle {
+  return type === "playstation" ? "playstation" : "xbox";
+}
+
+/**
+ * The glyph set to draw: the player's choice when it is not Auto, else what
+ * the desktop app reports (Steam Input hides the real pad from the page),
+ * else the pad id the browser gives. `bridgeType` is null without a bridge.
+ */
+export function chooseGlyphStyle(
+  setting: PadStyleSetting,
+  bridgeType: BridgePadType | null,
+  padId: string,
+): PadStyle {
+  if (setting === "xbox" || setting === "playstation") return setting;
+  if (bridgeType !== null) return padStyleFromBridge(bridgeType);
+  return padStyleFromId(padId);
+}
+
 /**
  * Whether a held button should fire again: first after `delayMs`, then every
  * `intervalMs`. `heldMs` is how long it has been held, `sinceLastMs` the time

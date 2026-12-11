@@ -1627,7 +1627,8 @@
     "hint_scroll": "スクロール",
     "hint_tabs": "タブ",
     "hint_troops": "部隊",
-    "hint_zoom": "ズーム"
+    "hint_zoom": "ズーム",
+    "keybind_hint": "キーの割り当てはキーボードで変更します。"
   },
   "graphics_check": {
     "fps_about": "約 {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "スティックのデッドゾーン",
     "controller_dead_zone_desc": "スティックの小さな動きを無視します。カーソルが勝手に動く場合は上げてください。",
     "controller_vibration": "振動",
-    "controller_vibration_desc": "操作を決定したときに短く振動します。"
+    "controller_vibration_desc": "操作を決定したときに短く振動します。",
+    "controller_button_icons": "ボタンアイコン",
+    "controller_button_icons_desc": "画面上のヒントに表示するボタンの記号です。自動ではお使いのコントローラーに合わせます。",
+    "controller_icons_auto": "自動",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "ユーザー名は英字、数字、アンダースコア、ハイフンのみ使用できます。",

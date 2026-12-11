@@ -1627,7 +1627,8 @@
     "hint_scroll": "تمرير",
     "hint_tabs": "علامات التبويب",
     "hint_troops": "القوات",
-    "hint_zoom": "تكبير"
+    "hint_zoom": "تكبير",
+    "keybind_hint": "يتم تغيير المفاتيح باستخدام لوحة المفاتيح."
   },
   "graphics_check": {
     "fps_about": "نحو {fps} إطارًا/ث",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "المنطقة الميتة للعصا",
     "controller_dead_zone_desc": "تتجاهل الحركات الصغيرة للعصا. ارفعها إذا كان المؤشر ينجرف.",
     "controller_vibration": "الاهتزاز",
-    "controller_vibration_desc": "اهتزاز قصير عند تأكيد إجراء."
+    "controller_vibration_desc": "اهتزاز قصير عند تأكيد إجراء.",
+    "controller_button_icons": "أيقونات الأزرار",
+    "controller_button_icons_desc": "رموز الأزرار التي تظهر في التلميحات على الشاشة. الوضع التلقائي يتبع جهاز التحكم الخاص بك.",
+    "controller_icons_auto": "تلقائي",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "يمكن أن يحتوي اسم المستخدم فقط على أحرف وأرقام وشرطات سفلية وواصلات ومسافات مفردة بين الكلمات.",

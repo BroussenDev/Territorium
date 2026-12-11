@@ -1627,7 +1627,8 @@
     "hint_scroll": "Przewijaj",
     "hint_tabs": "Karty",
     "hint_troops": "Wojska",
-    "hint_zoom": "Przybliżenie"
+    "hint_zoom": "Przybliżenie",
+    "keybind_hint": "Klawisze zmienia się za pomocą klawiatury."
   },
   "graphics_check": {
     "fps_about": "Około {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Martwa strefa gałki",
     "controller_dead_zone_desc": "Ignoruje małe ruchy gałki. Zwiększ, jeśli kursor sam się przesuwa.",
     "controller_vibration": "Wibracje",
-    "controller_vibration_desc": "Krótka wibracja po potwierdzeniu akcji."
+    "controller_vibration_desc": "Krótka wibracja po potwierdzeniu akcji.",
+    "controller_button_icons": "Ikony przycisków",
+    "controller_button_icons_desc": "Jakie symbole przycisków pokazują podpowiedzi na ekranie. Automatycznie dopasowuje się do twojego kontrolera.",
+    "controller_icons_auto": "Automatycznie",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Nazwa użytkownika może zawierać tylko litery, cyfry, podkreślenia, łączniki i pojedyncze spacje między słowami.",

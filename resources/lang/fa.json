@@ -1627,7 +1627,8 @@
     "hint_scroll": "اسکرول",
     "hint_tabs": "زبانه‌ها",
     "hint_troops": "نیروها",
-    "hint_zoom": "بزرگ‌نمایی"
+    "hint_zoom": "بزرگ‌نمایی",
+    "keybind_hint": "کلیدها با صفحه‌کلید تغییر می‌کنند."
   },
   "graphics_check": {
     "fps_about": "حدود {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "ناحیه مرده استیک",
     "controller_dead_zone_desc": "حرکت‌های کوچک استیک را نادیده می‌گیرد. اگر نشانگر خودبه‌خود حرکت می‌کند آن را افزایش دهید.",
     "controller_vibration": "لرزش",
-    "controller_vibration_desc": "لرزش کوتاه هنگام تأیید یک اقدام."
+    "controller_vibration_desc": "لرزش کوتاه هنگام تأیید یک اقدام.",
+    "controller_button_icons": "نمادهای دکمه‌ها",
+    "controller_button_icons_desc": "راهنماهای روی صفحه کدام نماد دکمه‌ها را نشان دهند. حالت خودکار از دسته‌ی شما پیروی می‌کند.",
+    "controller_icons_auto": "خودکار",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "نام کاربری فقط می‌تواند شامل حروف، اعداد، خط زیر (_)، خط تیره (-) و یک فاصله بین کلمات باشد.",

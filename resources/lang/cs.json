@@ -1627,7 +1627,8 @@
     "hint_scroll": "Posouvat",
     "hint_tabs": "Karty",
     "hint_troops": "Jednotky",
-    "hint_zoom": "Přiblížení"
+    "hint_zoom": "Přiblížení",
+    "keybind_hint": "Klávesy se přiřazují pomocí klávesnice."
   },
   "graphics_check": {
     "fps_about": "Asi {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Mrtvá zóna páčky",
     "controller_dead_zone_desc": "Ignoruje malé pohyby páčky. Zvyšte, pokud kurzor driftuje.",
     "controller_vibration": "Vibrace",
-    "controller_vibration_desc": "Krátká vibrace při potvrzení akce."
+    "controller_vibration_desc": "Krátká vibrace při potvrzení akce.",
+    "controller_button_icons": "Ikony tlačítek",
+    "controller_button_icons_desc": "Které symboly tlačítek se zobrazí v nápovědě na obrazovce. Automaticky se řídí vaším ovladačem.",
+    "controller_icons_auto": "Automaticky",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Uživatelské jméno smí obsahovat pouze písmena, číslice, podtržítka, spojovníky a mezi slovy vždy jen jednu mezeru.",

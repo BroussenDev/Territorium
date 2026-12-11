@@ -1627,7 +1627,8 @@
     "hint_scroll": "Desplazar",
     "hint_tabs": "Pestañas",
     "hint_troops": "Tropas",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "Las teclas se reasignan con el teclado."
   },
   "graphics_check": {
     "fps_about": "Unos {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Zona muerta del stick",
     "controller_dead_zone_desc": "Ignora los movimientos pequeños del stick. Súbela si el cursor se desvía solo.",
     "controller_vibration": "Vibración",
-    "controller_vibration_desc": "Una vibración corta al confirmar una acción."
+    "controller_vibration_desc": "Una vibración corta al confirmar una acción.",
+    "controller_button_icons": "Iconos de los botones",
+    "controller_button_icons_desc": "Qué símbolos de botones muestran las ayudas en pantalla. Automático sigue a tu mando.",
+    "controller_icons_auto": "Automático",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "El nombre de usuario solo puede contener letras, números, guiones bajos, guiones y espacios simples entre palabras.",

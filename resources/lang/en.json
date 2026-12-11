@@ -1627,7 +1627,8 @@
     "hint_scroll": "Scroll",
     "hint_tabs": "Tabs",
     "hint_troops": "Troops",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "Keys are rebound with the keyboard."
   },
   "graphics_check": {
     "fps_about": "About {fps} FPS",
@@ -3610,12 +3611,17 @@
     "camera_movement": "Camera Movement",
     "center_camera": "Center Camera",
     "center_camera_desc": "Center camera on player",
+    "controller_button_icons": "Button icons",
+    "controller_button_icons_desc": "Which button symbols the on-screen hints show. Auto follows your controller.",
     "controller_cursor_speed": "Cursor speed",
     "controller_cursor_speed_desc": "How fast the right stick moves the on-screen cursor.",
     "controller_dead_zone": "Stick dead zone",
     "controller_dead_zone_desc": "Ignore small stick movements. Raise it if the cursor drifts.",
     "controller_enabled": "Controller support",
     "controller_enabled_desc": "Play with a gamepad: the right stick moves the cursor, the left stick moves the map.",
+    "controller_icons_auto": "Auto",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox",
     "controller_title": "Controller",
     "controller_vibration": "Vibration",
     "controller_vibration_desc": "A short rumble when you confirm an action.",

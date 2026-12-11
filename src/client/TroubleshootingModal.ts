@@ -40,6 +40,8 @@ export class TroubleshootingModal extends BaseModal {
         >
           <a
             class="hover:text-emerald-200 text-emerald-400 cursor-pointer"
+            role="button"
+            tabindex="0"
             @click=${this.close}
             >${translateText("main.help")}</a
           >

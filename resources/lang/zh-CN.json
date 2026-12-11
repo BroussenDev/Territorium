@@ -1627,7 +1627,8 @@
     "hint_scroll": "滚动",
     "hint_tabs": "标签页",
     "hint_troops": "部队",
-    "hint_zoom": "缩放"
+    "hint_zoom": "缩放",
+    "keybind_hint": "按键需要用键盘重新绑定。"
   },
   "graphics_check": {
     "fps_about": "约 {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "摇杆死区",
     "controller_dead_zone_desc": "忽略摇杆的细微移动。如果光标漂移，请调高。",
     "controller_vibration": "震动",
-    "controller_vibration_desc": "确认操作时短暂震动。"
+    "controller_vibration_desc": "确认操作时短暂震动。",
+    "controller_button_icons": "按钮图标",
+    "controller_button_icons_desc": "屏幕提示中显示哪种按钮符号。自动会跟随你的手柄。",
+    "controller_icons_auto": "自动",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "用户名只能包含字母、数字、下划线、连字符和单词之间的单个空格。",

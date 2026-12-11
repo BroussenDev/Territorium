@@ -1081,6 +1081,16 @@ body[data-input-mode="gamepad"] * {
   cursor: none !important;
 }
 
+/* Settings rows are one focus stop each: the host must be a box for the ring. */
+setting-toggle,
+setting-select,
+setting-slider,
+setting-number,
+setting-color,
+setting-keybind {
+  display: block;
+}
+
 [data-gamepad-focus] {
   outline: 3px solid #34d399 !important;
   outline-offset: 3px !important;

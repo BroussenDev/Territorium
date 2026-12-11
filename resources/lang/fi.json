@@ -1627,7 +1627,8 @@
     "hint_scroll": "Vieritä",
     "hint_tabs": "Välilehdet",
     "hint_troops": "Joukot",
-    "hint_zoom": "Zoomaus"
+    "hint_zoom": "Zoomaus",
+    "keybind_hint": "Näppäimet määritetään uudelleen näppäimistöllä."
   },
   "graphics_check": {
     "fps_about": "Noin {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Tikun kuollut alue",
     "controller_dead_zone_desc": "Ohittaa pienet tikun liikkeet. Suurenna, jos kohdistin lipuu itsekseen.",
     "controller_vibration": "Värinä",
-    "controller_vibration_desc": "Lyhyt värinä, kun vahvistat toiminnon."
+    "controller_vibration_desc": "Lyhyt värinä, kun vahvistat toiminnon.",
+    "controller_button_icons": "Painikekuvakkeet",
+    "controller_button_icons_desc": "Mitä painikesymboleja näytön vihjeet näyttävät. Automaattinen seuraa ohjaintasi.",
+    "controller_icons_auto": "Automaattinen",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Käyttäjätunnus voi sisältää vain kirjaimia, numeroita, alaviivoja, yhdysmerkkejä ja yksittäisiä välilyöntejä sanojen välissä.",

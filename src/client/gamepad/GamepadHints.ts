@@ -30,6 +30,9 @@ export type HintContext = "game" | "menu";
 /** How long the in-match hint strip stays on screen. */
 export const GAME_HINTS_MS = 7000;
 
+/** How long a notice stays on screen. */
+export const NOTICE_MS = 3500;
+
 /** The hints shown for each mode, in reading order. */
 export const HINTS: Record<HintContext, readonly Hint[]> = {
   game: [
@@ -152,6 +155,8 @@ export class GamepadHints {
   private style: PadStyle | null = null;
   private visible = false;
   private fadeTimer: ReturnType<typeof setTimeout> | null = null;
+  private noticeEl: HTMLElement | null = null;
+  private noticeTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(private readonly doc: Document = document) {}
 
@@ -182,7 +187,34 @@ export class GamepadHints {
     }
   }
 
+  /** A short message above the strip (for example "rebind with the keyboard"). */
+  notice(text: string): void {
+    if (this.noticeEl === null || !this.noticeEl.isConnected) {
+      const el = this.doc.createElement("div");
+      el.setAttribute("data-gamepad-notice", "");
+      el.setAttribute("role", "status");
+      el.style.cssText =
+        "position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:2147482000;" +
+        "max-width:90vw;padding:8px 16px;border-radius:12px;background:rgba(6,16,12,0.92);" +
+        "border:1px solid rgba(52,211,153,0.5);pointer-events:none;text-align:center;" +
+        "font:600 14px system-ui,sans-serif;color:#e7fff5;";
+      this.doc.body.appendChild(el);
+      this.noticeEl = el;
+    }
+    this.noticeEl.textContent = text;
+    this.noticeEl.style.display = "block";
+    if (this.noticeTimer !== null) clearTimeout(this.noticeTimer);
+    this.noticeTimer = setTimeout(() => this.clearNotice(), NOTICE_MS);
+  }
+
+  private clearNotice(): void {
+    if (this.noticeTimer !== null) clearTimeout(this.noticeTimer);
+    this.noticeTimer = null;
+    if (this.noticeEl !== null) this.noticeEl.style.display = "none";
+  }
+
   hide(): void {
+    this.clearNotice();
     if (this.fadeTimer !== null) clearTimeout(this.fadeTimer);
     this.fadeTimer = null;
     if (!this.visible) return;
@@ -195,6 +227,9 @@ export class GamepadHints {
   }
 
   destroy(): void {
+    this.clearNotice();
+    this.noticeEl?.remove();
+    this.noticeEl = null;
     this.el?.remove();
     this.el = null;
     this.visible = false;

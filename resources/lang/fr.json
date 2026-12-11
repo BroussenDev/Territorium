@@ -1627,7 +1627,8 @@
     "hint_scroll": "Défiler",
     "hint_tabs": "Onglets",
     "hint_troops": "Troupes",
-    "hint_zoom": "Zoom"
+    "hint_zoom": "Zoom",
+    "keybind_hint": "Les touches se réassignent avec le clavier."
   },
   "graphics_check": {
     "fps_about": "Environ {fps} IPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Zone morte des sticks",
     "controller_dead_zone_desc": "Ignore les petits mouvements des sticks. Augmentez-la si le curseur dérive.",
     "controller_vibration": "Vibration",
-    "controller_vibration_desc": "Une courte vibration quand vous validez une action."
+    "controller_vibration_desc": "Une courte vibration quand vous validez une action.",
+    "controller_button_icons": "Icônes des boutons",
+    "controller_button_icons_desc": "Quels symboles de boutons les indications à l'écran affichent. Auto suit votre manette.",
+    "controller_icons_auto": "Auto",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Les pseudonymes peuvent uniquement contenir des lettres, chiffres, tirets et espaces.",

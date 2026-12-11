@@ -1627,7 +1627,8 @@
     "hint_scroll": "Keri",
     "hint_tabs": "Vahekaardid",
     "hint_troops": "Väed",
-    "hint_zoom": "Suumi"
+    "hint_zoom": "Suumi",
+    "keybind_hint": "Klahve muudetakse klaviatuuriga."
   },
   "graphics_check": {
     "fps_about": "Umbes {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Kangi surnud tsoon",
     "controller_dead_zone_desc": "Ignoreerib kangi väikesi liigutusi. Suurenda, kui kursor hakkab ise liikuma.",
     "controller_vibration": "Värin",
-    "controller_vibration_desc": "Lühike värin tegevuse kinnitamisel."
+    "controller_vibration_desc": "Lühike värin tegevuse kinnitamisel.",
+    "controller_button_icons": "Nuppude ikoonid",
+    "controller_button_icons_desc": "Milliseid nupusümboleid ekraanil olevad vihjed näitavad. Automaatne järgib sinu kontrollerit.",
+    "controller_icons_auto": "Automaatne",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Kasutajanimi võib sisaldada ainult tähti, numbreid, allkriipse, sidekriipse ja üksikuid tühikuid sõnade vahel.",

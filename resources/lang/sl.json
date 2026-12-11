@@ -1627,7 +1627,8 @@
     "hint_scroll": "Pomikaj",
     "hint_tabs": "Zavihki",
     "hint_troops": "Enote",
-    "hint_zoom": "Povečava"
+    "hint_zoom": "Povečava",
+    "keybind_hint": "Tipke se spreminjajo s tipkovnico."
   },
   "graphics_check": {
     "fps_about": "Približno {fps} FPS",
@@ -3759,7 +3760,12 @@
     "controller_dead_zone": "Mrtvo območje palice",
     "controller_dead_zone_desc": "Prezre majhne premike palice. Povečaj, če kazalec uhaja.",
     "controller_vibration": "Vibriranje",
-    "controller_vibration_desc": "Kratko vibriranje, ko potrdiš dejanje."
+    "controller_vibration_desc": "Kratko vibriranje, ko potrdiš dejanje.",
+    "controller_button_icons": "Ikone gumbov",
+    "controller_button_icons_desc": "Katere simbole gumbov prikazujejo namigi na zaslonu. Samodejno sledi vašemu krmilniku.",
+    "controller_icons_auto": "Samodejno",
+    "controller_icons_playstation": "PlayStation",
+    "controller_icons_xbox": "Xbox"
   },
   "username": {
     "account_invalid_chars": "Uporabniško ime lahko vsebuje samo črke, številke, podčrtaje, vezaje in posamezne presledke med besedami.",
