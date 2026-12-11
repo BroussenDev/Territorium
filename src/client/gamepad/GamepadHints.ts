@@ -27,6 +27,9 @@ export interface Hint {
 
 export type HintContext = "game" | "menu";
 
+/** How long the in-match hint strip stays on screen. */
+export const GAME_HINTS_MS = 7000;
+
 /** The hints shown for each mode, in reading order. */
 export const HINTS: Record<HintContext, readonly Hint[]> = {
   game: [
@@ -148,10 +151,13 @@ export class GamepadHints {
   private context: HintContext | null = null;
   private style: PadStyle | null = null;
   private visible = false;
+  private fadeTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(private readonly doc: Document = document) {}
 
   show(context: HintContext, style: PadStyle): void {
+    if (this.fadeTimer !== null) clearTimeout(this.fadeTimer);
+    this.fadeTimer = null;
     if (this.el === null || !this.el.isConnected) {
       const el = this.doc.createElement("div");
       el.setAttribute("data-gamepad-hints", "");
@@ -169,9 +175,16 @@ export class GamepadHints {
       this.visible = true;
       this.el.style.display = "flex";
     }
+    // In a match the strip would sit on the troops and gold panel: it shows
+    // for a few seconds, then gets out of the way. Menus keep it.
+    if (context === "game") {
+      this.fadeTimer = setTimeout(() => this.hide(), GAME_HINTS_MS);
+    }
   }
 
   hide(): void {
+    if (this.fadeTimer !== null) clearTimeout(this.fadeTimer);
+    this.fadeTimer = null;
     if (!this.visible) return;
     this.visible = false;
     if (this.el !== null) this.el.style.display = "none";

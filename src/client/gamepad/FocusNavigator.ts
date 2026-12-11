@@ -194,10 +194,36 @@ export class FocusNavigator {
     window.dispatchEvent(new KeyboardEvent("keyup", init));
   }
 
+  /**
+   * LB/RB on the home page: the previous or next page of the main menu bar
+   * (Play, Modes, Store...). The utility icons and the account menu are not
+   * pages of the bar.
+   */
+  private switchPage(delta: -1 | 1): boolean {
+    const items: HTMLElement[] = [];
+    walkDeep(this.doc.body, (el) => {
+      if (
+        el.matches(".nav-menu-item[data-page]") &&
+        el.closest("nav-utility-icons, nav-account-menu") === null &&
+        isUsable(el)
+      ) {
+        items.push(el as HTMLElement);
+      }
+    });
+    if (items.length < 2) return false;
+    let i = items.findIndex((t) => t.classList.contains("active"));
+    if (i < 0) i = 0;
+    const next = items[(i + delta + items.length) % items.length];
+    next.click();
+    this.setFocus(next);
+    return true;
+  }
+
   /** LB/RB: selects the previous or next tab of the top layer. */
   switchTab(delta: -1 | 1): boolean {
     const tabs: HTMLElement[] = [];
     const top = findTopModal(this.doc);
+    if (top === null && this.switchPage(delta)) return true;
     const visit = (el: Element) => {
       if (el.getAttribute("role") === "tab" && isUsable(el)) {
         tabs.push(el as HTMLElement);

@@ -5,6 +5,10 @@ import {
   type GameBindings,
 } from "../../../src/client/gamepad/GamepadController";
 import {
+  GAME_HINTS_MS,
+  GamepadHints,
+} from "../../../src/client/gamepad/GamepadHints";
+import {
   GamepadManager,
   isUsablePad,
 } from "../../../src/client/gamepad/GamepadManager";
@@ -338,6 +342,23 @@ describe("GamepadController in a match", () => {
     expect(controller.isPadActive()).toBe(true);
   });
 
+  it("a real pointer press right after the pad's own click is its echo, not the mouse", () => {
+    activate();
+    press(pad, PadButton.South);
+    h.step();
+    press(pad, PadButton.South, false);
+    h.step();
+    const at = { ...controller.cursor.pos };
+    (controller as any).onOtherDevice({
+      type: "pointerdown",
+      isTrusted: true,
+      clientX: 3,
+      clientY: 0,
+    });
+    expect(controller.isPadActive()).toBe(true);
+    expect(controller.cursor.pos).toEqual(at);
+  });
+
   it("returns to the mouse position when the pad takes over again", () => {
     activate();
     controller.noteMouseUsed(321, 123);
@@ -422,6 +443,40 @@ describe("FocusNavigator", () => {
     nav.move("down");
     nav.move("right");
     expect(a.hasAttribute("data-gamepad-focus")).toBe(true);
+  });
+
+  it("LB/RB switch the pages of the main menu bar, not the utility icons", () => {
+    document.body.innerHTML = "";
+    const bar = document.createElement("div");
+    const pages = ["page-play", "page-store", "page-leaderboard"].map((id) => {
+      const b = document.createElement("button");
+      b.className = "nav-menu-item";
+      b.dataset.page = id;
+      rect(b, 10 + bar.children.length * 120, 10);
+      bar.appendChild(b);
+      return b;
+    });
+    pages[0].classList.add("active");
+    const utility = document.createElement("nav-utility-icons");
+    const help = document.createElement("button");
+    help.className = "nav-menu-item";
+    help.dataset.page = "page-help";
+    rect(help, 600, 10);
+    utility.appendChild(help);
+    document.body.append(bar, utility);
+    const clicked: string[] = [];
+    for (const b of [...pages, help]) {
+      b.addEventListener("click", () => clicked.push(b.dataset.page!));
+    }
+    const n = new FocusNavigator();
+    expect(n.switchTab(1)).toBe(true);
+    pages[0].classList.remove("active");
+    pages[1].classList.add("active");
+    expect(n.switchTab(1)).toBe(true);
+    pages[1].classList.remove("active");
+    pages[2].classList.add("active");
+    expect(n.switchTab(1)).toBe(true);
+    expect(clicked).toEqual(["page-store", "page-leaderboard", "page-play"]);
   });
 
   it("activate clicks the focused control", () => {
@@ -531,5 +586,30 @@ describe("controller settings", () => {
     s.setGamepadDeadZone(0);
     expect(s.gamepadCursorSpeed()).toBe(2.5);
     expect(s.gamepadDeadZone()).toBe(0.05);
+  });
+});
+
+describe("GamepadHints", () => {
+  beforeEach(() => {
+    document.body.innerHTML = "";
+    vi.useFakeTimers();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const strip = () =>
+    document.querySelector("[data-gamepad-hints]") as HTMLElement;
+
+  it("steps out of the way after a few seconds in a match, but stays in menus", () => {
+    const hints = new GamepadHints();
+    hints.show("game", "xbox");
+    expect(strip().style.display).toBe("flex");
+    vi.advanceTimersByTime(GAME_HINTS_MS + 50);
+    expect(hints.isVisible()).toBe(false);
+    expect(strip().style.display).toBe("none");
+
+    hints.show("menu", "xbox");
+    vi.advanceTimersByTime(GAME_HINTS_MS * 3);
+    expect(hints.isVisible()).toBe(true);
+    hints.destroy();
   });
 });

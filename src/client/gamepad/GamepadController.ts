@@ -43,6 +43,8 @@ export interface GameBindings {
 
 /** A pointer id that no real device uses. */
 const PAD_POINTER_ID = 4242;
+/** A real pointer press this soon after the pad's click is its echo. */
+const PAD_CLICK_ECHO_MS = 600;
 const REPEAT_DELAY_MS = 380;
 const REPEAT_INTERVAL_MS = 110;
 const STICK_NAV_THRESHOLD = 0.6;
@@ -73,6 +75,7 @@ export class GamepadController {
   private padActive = false;
   private menuMode = true;
   private modalOpen = false;
+  private lastPadClickAt = -Infinity;
   private lastModalCheck = -1e9;
   private lastSettingsRead = -1e9;
   private hovered: Element | null = null;
@@ -185,6 +188,10 @@ export class GamepadController {
   private onOtherDevice = (e: Event) => {
     if (!e.isTrusted) return;
     if (e.type === "pointerdown") {
+      // Steam Input can send a real mouse click of its own along with A, at
+      // the OS pointer (often parked at the top of the screen): that is the
+      // pad's click, not the mouse taking over, and it must not move the cursor.
+      if (performance.now() - this.lastPadClickAt < PAD_CLICK_ECHO_MS) return;
       const p = e as PointerEvent;
       this.noteMouseUsed(p.clientX, p.clientY);
       return;
@@ -542,6 +549,7 @@ export class GamepadController {
     if (game === null) return;
     const { x, y } = this.cursor.pos;
     const target = deepElementFromPoint(x, y);
+    this.lastPadClickAt = performance.now();
     this.pointerMoved();
     this.cursor.pulse();
     this.rumble();
