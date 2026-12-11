@@ -84,6 +84,10 @@ export function clanApiMockFactory() {
     // plain-link result so view tests never reach the real Discord network.
     fetchDiscordInvite: vi.fn(async (url: string) => ({ url, valid: true })),
     donateToClan: vi.fn(async () => true),
+    // The weekly challenge tab and the completion toast.
+    fetchClanWeekly: vi.fn(async () => false),
+    ackClanWeekly: vi.fn(async () => undefined),
+    buyClanSealItem: vi.fn(),
   };
 }
 

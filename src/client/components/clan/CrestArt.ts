@@ -4,12 +4,13 @@ import {
   type CrestShape,
   type CrestSymbol,
 } from "../../../core/ClanCrest";
+import { reduceMotionEnabled } from "../../Accessibility";
 
 // A clan crest as plain SVG markup, so it can be drawn by the <clan-crest>
 // badge and baked into images such as the Nation pack's standard and crown.
 
 /** The crest's view box: the 100×110 outline plus room for its border. */
-export const CREST_VIEW_BOX = { x: -4, y: -4, w: 108, h: 118 };
+export const CREST_VIEW_BOX = { x: -8, y: -8, w: 116, h: 126 };
 
 // Outlines in a 100×110 box, with where the symbol sits and how big it is.
 const SHAPES: Record<
@@ -57,6 +58,12 @@ const SYMBOLS: Record<Exclude<CrestSymbol, "letter">, string> = {
   sun: `<circle cx="12" cy="12" r="4.5"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M4.9 4.9 L6.7 6.7 M17.3 17.3 L19.1 19.1 M4.9 19.1 L6.7 17.3 M17.3 6.7 L19.1 4.9"/></g>`,
   tree: `<path d="M12 2 L18 10 H15 L20 16 H13.5 V21 H10.5 V16 H4 L9 10 H6 Z"/>`,
   cross: `<path d="M9.5 2 H14.5 V9.5 H22 V14.5 H14.5 V22 H9.5 V14.5 H2 V9.5 H9.5 Z"/>`,
+  laurel: `<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21 C5 19 3 12 5 4 M12 21 C19 19 21 12 19 4 M5 8 L9 9 M4.5 12 L8.5 12.5 M6 16 L9.5 15 M19 8 L15 9 M19.5 12 L15.5 12.5 M18 16 L14.5 15"/></g>`,
+  gem: `<path fill-rule="evenodd" d="M6 3 H18 L22 9 L12 22 L2 9 Z M6.2 9 H17.8 L12 18 Z"/>`,
+  column: `<path d="M5 3 H19 V6 H17 V8 H7 V6 H5 Z M8 8 H10 V18 H8 Z M11 8 H13 V18 H11 Z M14 8 H16 V18 H14 Z M5 18 H19 V21 H5 Z"/>`,
+  helm: `<path fill-rule="evenodd" d="M12 2 C7 2 4 6.5 4 12 V20 H8 V16 H10 V20 H14 V16 H16 V20 H20 V12 C20 6.5 17 2 12 2 Z M9.5 8.5 H14.5 V13 H9.5 Z"/>`,
+  scroll: `<path fill-rule="evenodd" d="M7 4 H18 A2 2 0 0 1 20 6 V18 A2 2 0 0 1 18 20 H8 A2 2 0 0 1 6 18 V6 A2 2 0 0 0 4 4 Z M9 8 H17 V9.5 H9 Z M9 12 H17 V13.5 H9 Z M9 16 H14 V17.5 H9 Z"/>`,
+  wave: `<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 8 Q5 4 8 8 T14 8 T20 8 M2 14 Q5 10 8 14 T14 14 T20 14 M2 20 Q5 16 8 20 T14 20 T20 20"/></g>`,
 };
 
 // Tags are letters and digits, but the letter lands in markup: keep it inert.
@@ -73,6 +80,42 @@ function symbolMarkup(crest: ClanCrest, tag: string): string {
   return `<g fill="currentColor" transform="translate(${50 - size / 2} ${cy - size / 2}) scale(${size / 24})">${SYMBOLS[crest.symbol]}</g>`;
 }
 
+// Whether a frame may shimmer; false where the settings are unreadable too.
+function motionAllowed(): boolean {
+  try {
+    return !reduceMotionEnabled();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The frame drawn under the crest's border, outlined in dark so it reads in
+ * high contrast, plus its shine clipped to the outline. "gilded" is a gold
+ * rim with a still highlight; "aurora" a teal-to-violet rim whose light band
+ * sweeps across unless motion is reduced.
+ */
+export function frameMarkup(
+  frame: NonNullable<ClanCrest["frame"]>,
+  outline: string,
+  id: string,
+): string {
+  const rim =
+    frame === "gilded"
+      ? `<g fill="none" stroke="#1c1c1c" stroke-width="13" stroke-linejoin="round">${outline}</g><g fill="none" stroke="#f1c40f" stroke-width="10" stroke-linejoin="round">${outline}</g><g fill="none" stroke="#a8741a" stroke-width="1.2" stroke-linejoin="round">${outline}</g>`
+      : `<g fill="none" stroke="#1c1c1c" stroke-width="13" stroke-linejoin="round">${outline}</g><g fill="none" stroke="url(#${id}-rim)" stroke-width="10" stroke-linejoin="round">${outline}</g>`;
+  const defs =
+    frame === "aurora"
+      ? `<linearGradient id="${id}-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1abc9c"/><stop offset="0.5" stop-color="#9b59b6"/><stop offset="1" stop-color="#3498db"/></linearGradient>`
+      : "";
+  const band = `<path d="M-30 -10 L-12 -10 L12 130 L-6 130 Z" fill="#fff" fill-opacity="0.35"/>`;
+  const moving =
+    frame === "aurora" && motionAllowed()
+      ? `<g><animateTransform attributeName="transform" type="translate" values="0 0;130 0;130 0" keyTimes="0;0.6;1" dur="6s" repeatCount="indefinite"/>${band}</g>`
+      : `<g transform="translate(${frame === "aurora" ? 40 : 52} 0)">${band}</g>`;
+  return `<defs>${defs}<clipPath id="${id}-clip">${outline}</clipPath></defs>${rim}<g clip-path="url(#${id}-clip)">${moving}</g>`;
+}
+
 /**
  * The crest's layers in its view box: field, symbol, sheen and border.
  * `sheenId` names the sheen gradient, which must be unique in its document.
@@ -85,5 +128,5 @@ export function crestMarkup(
   const field = CREST_COLORS[crest.field];
   const charge = CREST_COLORS[crest.charge];
   const outline = SHAPES[crest.shape].outline;
-  return `<defs><linearGradient id="${sheenId}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.25"/></linearGradient></defs><g color="${charge}"><g fill="${field}">${outline}</g>${symbolMarkup(crest, tag)}<g fill="url(#${sheenId})">${outline}</g><g fill="none" stroke="${charge}" stroke-width="5" stroke-linejoin="round">${outline}</g></g>`;
+  return `<defs><linearGradient id="${sheenId}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.25"/></linearGradient></defs><g color="${charge}"><g fill="${field}">${outline}</g>${symbolMarkup(crest, tag)}<g fill="url(#${sheenId})">${outline}</g>${crest.frame ? frameMarkup(crest.frame, outline, `${sheenId}-f`) : ""}<g fill="none" stroke="${charge}" stroke-width="5" stroke-linejoin="round">${outline}</g></g>`;
 }

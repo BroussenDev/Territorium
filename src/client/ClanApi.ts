@@ -23,6 +23,8 @@ import {
   ClanWarSchema,
   type ClanWarsResponse,
   ClanWarsResponseSchema,
+  type ClanWeekly,
+  ClanWeeklySchema,
   DiscordInviteResponseSchema,
   JoinClanResponseSchema,
 } from "../core/ClanApiSchemas";
@@ -53,6 +55,8 @@ export type {
   ClanTerritoryContender,
   ClanWar,
   ClanWarsResponse,
+  ClanWeekly,
+  ClanWeeklyStatus,
 } from "../core/ClanApiSchemas";
 
 async function clanFetch(
@@ -890,6 +894,69 @@ export async function answerClanWar(
     const parsed = ClanWarSchema.safeParse(await res.json());
     if (!parsed.success) return { error: "clan_modal.error_failed" };
     return parsed.data;
+  } catch {
+    return { error: "clan_modal.error_network" };
+  }
+}
+
+/** The clan's weekly challenge, for a member of the clan. */
+export async function fetchClanWeekly(
+  tag: string,
+): Promise<ClanWeekly | false> {
+  try {
+    const res = await clanFetch(
+      `/clans/${encodeURIComponent(tag)}/weekly-challenge`,
+    );
+    if (!res.ok) return false;
+    const parsed = ClanWeeklySchema.safeParse(await res.json());
+    if (!parsed.success) {
+      console.warn("fetchClanWeekly: Zod validation failed", parsed.error);
+      return false;
+    }
+    return parsed.data;
+  } catch {
+    return false;
+  }
+}
+
+/** Tells the API this member saw the completion notice of a week. */
+export async function ackClanWeekly(tag: string, week: string): Promise<void> {
+  try {
+    await clanFetch(`/clans/${encodeURIComponent(tag)}/weekly-challenge/seen`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ week }),
+    });
+  } catch {
+    // The notice may show again at the next visit; that is harmless.
+  }
+}
+
+/**
+ * Spends clan seals on a crest item (leader and officers). Resolves to the
+ * fresh weekly view, whose balance and shelf include the purchase.
+ */
+export async function buyClanSealItem(
+  tag: string,
+  item: string,
+): Promise<ClanWeekly | { error: string }> {
+  try {
+    const res = await clanFetch(
+      `/clans/${encodeURIComponent(tag)}/weekly-challenge/shelf/${encodeURIComponent(item)}`,
+      { method: "POST" },
+    );
+    if (res.ok) {
+      const parsed = ClanWeeklySchema.safeParse(
+        await res.json().catch(() => null),
+      );
+      return parsed.success
+        ? parsed.data
+        : { error: "clan_modal.error_failed" };
+    }
+    if (res.status === 403) return { error: "clan_weekly.shelf_officers" };
+    if (res.status === 409) return { error: "clan_weekly.shelf_owned" };
+    if (res.status === 400) return { error: "clan_weekly.shelf_missing_any" };
+    return { error: "clan_modal.error_failed" };
   } catch {
     return { error: "clan_modal.error_network" };
   }

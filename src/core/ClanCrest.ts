@@ -25,6 +25,10 @@ export const CREST_COLORS = {
   black: "#1c1c1c",
   white: "#f5f5f5",
   silver: "#95a5a6",
+  // Unlocked with clan seals (the weekly challenge's shelf).
+  bronze: "#a8692f",
+  crimson: "#8b1a2b",
+  indigo: "#4b3fb5",
 } as const;
 export type CrestColor = keyof typeof CREST_COLORS;
 export const CREST_COLOR_NAMES = Object.keys(CREST_COLORS) as CrestColor[];
@@ -43,14 +47,51 @@ export const CREST_SYMBOLS = [
   "sun",
   "tree",
   "cross",
+  // Unlocked with clan seals.
+  "laurel",
+  "gem",
+  "wave",
+  // Unlocked with the clan treasury's "ancient world" pack.
+  "column",
+  "helm",
+  "scroll",
 ] as const;
+
+/** Optional frames around the crest, each bought by the clan. */
+export const CREST_FRAMES = ["gilded", "aurora"] as const;
+export type CrestFrame = (typeof CREST_FRAMES)[number];
 export type CrestSymbol = (typeof CREST_SYMBOLS)[number];
+
+/**
+ * The shelf items that unlock crest parts ("color:x", "symbol:x", "frame:x"):
+ * item id -> the parts it opens. Must match the API's shelf.
+ */
+export const CREST_SHELF_PARTS: Record<string, readonly string[]> = {
+  "color:bronze": ["color:bronze"],
+  "color:crimson": ["color:crimson"],
+  "color:indigo": ["color:indigo"],
+  "symbol:laurel": ["symbol:laurel"],
+  "symbol:gem": ["symbol:gem"],
+  "symbol:wave": ["symbol:wave"],
+  "frame:gilded": ["frame:gilded"],
+  "pack:ancient": ["symbol:column", "symbol:helm", "symbol:scroll"],
+  "frame:aurora": ["frame:aurora"],
+};
+
+/** The shelf item that unlocks a crest part, or null for a free part. */
+export function crestPartItem(part: string): string | null {
+  for (const [item, parts] of Object.entries(CREST_SHELF_PARTS)) {
+    if (parts.includes(part)) return item;
+  }
+  return null;
+}
 
 export interface ClanCrest {
   shape: CrestShape;
   field: CrestColor;
   charge: CrestColor;
   symbol: CrestSymbol;
+  frame?: CrestFrame;
 }
 
 const isOneOf = <T extends string>(list: readonly T[], v: string): v is T =>
@@ -58,8 +99,9 @@ const isOneOf = <T extends string>(list: readonly T[], v: string): v is T =>
 
 export function parseCrest(raw: string | null | undefined): ClanCrest | null {
   const parts = (raw ?? "").split(":");
-  if (parts.length !== 4) return null;
-  const [shape, field, charge, symbol] = parts;
+  if (parts.length !== 4 && parts.length !== 5) return null;
+  const [shape, field, charge, symbol, frame] = parts;
+  if (frame !== undefined && !isOneOf(CREST_FRAMES, frame)) return null;
   if (
     !isOneOf(CREST_SHAPES, shape) ||
     !isOneOf(CREST_COLOR_NAMES, field) ||
@@ -69,11 +111,14 @@ export function parseCrest(raw: string | null | undefined): ClanCrest | null {
   ) {
     return null;
   }
-  return { shape, field, charge, symbol };
+  return frame === undefined
+    ? { shape, field, charge, symbol }
+    : { shape, field, charge, symbol, frame };
 }
 
 export function formatCrest(crest: ClanCrest): string {
-  return `${crest.shape}:${crest.field}:${crest.charge}:${crest.symbol}`;
+  const base = `${crest.shape}:${crest.field}:${crest.charge}:${crest.symbol}`;
+  return crest.frame ? `${base}:${crest.frame}` : base;
 }
 
 // Fields for the default crest, each with a charge that reads on it.

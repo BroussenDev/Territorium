@@ -421,6 +421,7 @@ export class ClanManageView extends LitElement {
                 <clan-crest-editor
                   .tag=${clan.tag}
                   .value=${this.manageCrest}
+                  .unlocked=${clan.crestUnlocks ?? []}
                   @crest-change=${(e: CustomEvent<{ crest: string }>) =>
                     (this.manageCrest = e.detail.crest)}
                 ></clan-crest-editor>

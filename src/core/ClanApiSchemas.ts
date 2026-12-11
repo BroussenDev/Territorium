@@ -102,6 +102,15 @@ export const ClanInfoSchema = z.object({
   // which the UI hides rather than rendering as zero.
   softBalance: z.string().optional(),
   hardBalance: z.string().optional(),
+  // Clan seals (earned by the weekly challenge) as a decimal string, the crest
+  // parts the clan unlocked with them ("color:bronze", "symbol:gem") and the
+  // weekly badge worn for the week it was earned and the one after.
+  sealBalance: z.string().optional(),
+  crestUnlocks: z.string().array().optional(),
+  weeklyBadge: z
+    .object({ week: z.string(), streak: z.number().int().nonnegative() })
+    .nullable()
+    .optional(),
   // Clan packs the clan bought with its treasury; every member wears them.
   packs: z
     .object({
@@ -380,3 +389,66 @@ export const ClanWarsResponseSchema = z.object({
   wars: ClanWarSchema.array(),
 });
 export type ClanWarsResponse = z.infer<typeof ClanWarsResponseSchema>;
+
+// The weekly clan challenge, as the clan's members see it.
+export const ClanWeeklyStatusSchema = z.enum([
+  "inProgress",
+  "completed",
+  "tooFew",
+  "paused",
+]);
+export type ClanWeeklyStatus = z.infer<typeof ClanWeeklyStatusSchema>;
+
+const ClanWeeklyNoticeSchema = z.object({
+  week: z.string(),
+  streak: z.number().int(),
+  seals: z.number().int(),
+});
+
+export const ClanWeeklySchema = z.object({
+  status: ClanWeeklyStatusSchema,
+  week: z.string(),
+  startsAt: z.iso.datetime(),
+  endsAt: z.iso.datetime(),
+  challenge: z.object({ id: z.string() }),
+  target: z.number().int(),
+  progress: z.number().int(),
+  myContribution: z.number().int(),
+  myLimit: z.number().int(),
+  memberCount: z.number().int(),
+  minMembers: z.number().int(),
+  topContributors: z
+    .object({
+      publicId: z.string().nullable(),
+      username: z.string().nullable(),
+      amount: z.number().int(),
+      isMe: z.boolean(),
+    })
+    .array(),
+  streak: z.number().int(),
+  history: z
+    .object({
+      week: z.string(),
+      challengeId: z.string(),
+      target: z.number().int(),
+      progress: z.number().int(),
+      completed: z.boolean(),
+      streak: z.number().int(),
+    })
+    .array(),
+  seals: z.number().int(),
+  treasury: z.number().int(),
+  reward: z.object({ seals: z.number().int() }),
+  award: ClanWeeklyNoticeSchema.nullable(),
+  notify: ClanWeeklyNoticeSchema.nullable(),
+  canSpend: z.boolean(),
+  shelf: z
+    .object({
+      item: z.string(),
+      price: z.number().int(),
+      currency: z.enum(["seals", "hard"]),
+      owned: z.boolean(),
+    })
+    .array(),
+});
+export type ClanWeekly = z.infer<typeof ClanWeeklySchema>;

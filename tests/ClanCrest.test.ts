@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   crestOf,
+  crestPartItem,
   defaultCrest,
   formatCrest,
   parseCrest,
@@ -38,5 +39,16 @@ describe("ClanCrest", () => {
     expect(crest.field).not.toBe(crest.charge);
     expect(crestOf(null, "FRX")).toEqual(crest);
     expect(crestOf("round:red:white:star", "FRX").shape).toBe("round");
+  });
+
+  it("keeps the optional frame and the shelf parts", () => {
+    const crest = parseCrest("shield:navy:gold:column:aurora")!;
+    expect(crest.frame).toBe("aurora");
+    expect(formatCrest(crest)).toBe("shield:navy:gold:column:aurora");
+    expect(parseCrest("shield:navy:gold:crown:nope")).toBeNull();
+    expect(parseCrest("shield:navy:gold:crown")!.frame).toBeUndefined();
+    expect(crestPartItem("symbol:helm")).toBe("pack:ancient");
+    expect(crestPartItem("frame:gilded")).toBe("frame:gilded");
+    expect(crestPartItem("symbol:crown")).toBeNull();
   });
 });

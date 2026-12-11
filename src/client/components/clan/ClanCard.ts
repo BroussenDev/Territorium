@@ -1,10 +1,11 @@
-import { html, LitElement } from "lit";
+import { html, LitElement, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { ClanInfo } from "../../ClanApi";
 import { translateText } from "../../Utils";
 import "../CurrencyDisplay";
 import "./ClanCrestBadge";
 import { translateClanRole } from "./ClanShared";
+import "./ClanWeeklyBadge";
 
 @customElement("clan-card")
 export class ClanCard extends LitElement {
@@ -73,6 +74,12 @@ export class ClanCard extends LitElement {
             .tag=${clan.tag}
             .size=${44}
           ></clan-crest>
+          ${clan.weeklyBadge
+            ? html`<clan-weekly-badge
+                .streak=${clan.weeklyBadge.streak}
+                .size=${24}
+              ></clan-weekly-badge>`
+            : nothing}
           <div class="flex-1 min-w-0">
             <span class="text-white font-bold truncate block"
               >${clan.name}

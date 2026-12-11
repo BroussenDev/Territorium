@@ -4,10 +4,12 @@ import {
   type ClanCrest,
   CREST_COLOR_NAMES,
   CREST_COLORS,
+  CREST_FRAMES,
   CREST_SHAPES,
   CREST_SYMBOLS,
   type CrestColor,
   crestOf,
+  crestPartItem,
   formatCrest,
 } from "../../../core/ClanCrest";
 import { translateText } from "../../Utils";
@@ -26,6 +28,20 @@ export class ClanCrestEditor extends LitElement {
 
   @property() tag = "";
   @property() value: string | null = null;
+  // Sealed parts ("color:bronze") the clan bought with seals; the others of
+  // them stay locked until the clan buys them on the Weekly challenge shelf.
+  @property({ attribute: false }) unlocked: string[] = [];
+
+  private isLocked(kind: "color" | "symbol" | "frame", name: string): boolean {
+    const item = crestPartItem(`${kind}:${name}`);
+    return item !== null && !this.unlocked.includes(item);
+  }
+
+  private partName(kind: "color" | "symbol" | "frame", name: string): string {
+    return crestPartItem(`${kind}:${name}`) !== null
+      ? translateText(`clan_weekly.item_${kind}_${name}`)
+      : translateText(`clan_modal.crest_${kind}_${name}`);
+  }
 
   private get crest(): ClanCrest {
     return crestOf(this.value, this.tag);
@@ -59,14 +75,19 @@ export class ClanCrestEditor extends LitElement {
     title: string,
     content: TemplateResult,
     onPick: () => void,
+    locked = false,
   ): TemplateResult {
+    const label = locked
+      ? `${title} - ${translateText("clan_weekly.locked_hint")}`
+      : title;
     return html`<button
       type="button"
-      title=${title}
-      aria-label=${title}
+      title=${label}
+      aria-label=${label}
       aria-pressed=${selected}
+      ?disabled=${locked}
       @click=${onPick}
-      class="flex items-center justify-center w-11 h-11 rounded-lg border transition-colors ${selected
+      class="flex items-center justify-center w-11 h-11 rounded-lg border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${selected
         ? "border-amber-300 bg-white/15"
         : "border-white/10 bg-black/20 hover:bg-white/10"}"
     >
@@ -79,15 +100,19 @@ export class ClanCrestEditor extends LitElement {
     return html`<div class="flex flex-wrap gap-1.5">
       ${CREST_COLOR_NAMES.map((color: CrestColor) => {
         const selected = crest[which] === color;
-        const name = translateText(`clan_modal.crest_color_${color}`);
+        const locked = this.isLocked("color", color);
+        const name = locked
+          ? `${this.partName("color", color)} - ${translateText("clan_weekly.locked_hint")}`
+          : this.partName("color", color);
         return html`<button
           type="button"
           title=${name}
           aria-label=${name}
           aria-pressed=${selected}
+          ?disabled=${locked}
           data-crest-color=${`${which}:${color}`}
           @click=${() => this.pick({ [which]: color })}
-          class="w-7 h-7 rounded-full border-2 transition-transform ${selected
+          class="w-7 h-7 rounded-full border-2 transition-transform disabled:opacity-40 disabled:cursor-not-allowed ${selected
             ? "border-amber-300 scale-110"
             : "border-white/20 hover:scale-105"}"
           style="background:${CREST_COLORS[color]}"
@@ -142,18 +167,43 @@ export class ClanCrestEditor extends LitElement {
               ${this.swatches("charge")}
             </div>
             <div>
+              ${this.label("clan_weekly.part_frame")}
+              <div class="flex flex-wrap gap-1.5">
+                ${this.option(
+                  crest.frame === undefined,
+                  translateText("clan_weekly.part_frame_none"),
+                  html`<span aria-hidden="true">-</span>`,
+                  () => this.pick({ frame: undefined }),
+                )}
+                ${CREST_FRAMES.map((frame) =>
+                  this.option(
+                    crest.frame === frame,
+                    this.partName("frame", frame),
+                    html`<clan-crest
+                      .parts=${{ ...crest, frame }}
+                      .tag=${this.tag}
+                      .size=${28}
+                    ></clan-crest>`,
+                    () => this.pick({ frame }),
+                    this.isLocked("frame", frame),
+                  ),
+                )}
+              </div>
+            </div>
+            <div>
               ${this.label("clan_modal.crest_symbol")}
               <div class="flex flex-wrap gap-1.5">
                 ${CREST_SYMBOLS.map((symbol) =>
                   this.option(
                     crest.symbol === symbol,
-                    translateText(`clan_modal.crest_symbol_${symbol}`),
+                    this.partName("symbol", symbol),
                     html`<clan-crest
                       .parts=${{ ...crest, symbol }}
                       .tag=${this.tag}
                       .size=${28}
                     ></clan-crest>`,
                     () => this.pick({ symbol }),
+                    this.isLocked("symbol", symbol),
                   ),
                 )}
               </div>

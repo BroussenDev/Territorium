@@ -1,4 +1,4 @@
-import { html } from "lit";
+import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { getUserMe, invalidateUserMe } from "./Api";
 import { type ClanInfo, type ClanMember } from "./ClanApi";
@@ -21,6 +21,9 @@ import type { ClanRole } from "./components/clan/ClanShared";
 import "./components/clan/ClanShopView";
 import "./components/clan/ClanTransferView";
 import "./components/clan/ClanWarsView";
+import "./components/clan/ClanWeeklyBadge";
+import "./components/clan/ClanWeeklyView";
+import { announceWeeklyCompletion } from "./components/clan/ClanWeeklyView";
 import "./components/ConfirmDialog";
 import "./components/CopyButton";
 import "./components/CurrencyDisplay";
@@ -154,6 +157,15 @@ export class ClanModal extends BaseModal {
                 label: translateText("clan_modal.tab_donations"),
               },
               { key: "wars", label: translateText("clan_modal.tab_wars") },
+              // The weekly challenge is for the clan's own members.
+              ...(this.myRole !== null
+                ? [
+                    {
+                      key: "weekly",
+                      label: translateText("clan_weekly.tab"),
+                    },
+                  ]
+                : []),
               // Clan packs are bought by the clan's own officers.
               ...(this.myRole !== null
                 ? [
@@ -288,6 +300,12 @@ export class ClanModal extends BaseModal {
               .tag=${clan.tag}
               .size=${36}
             ></clan-crest>
+            ${clan.weeklyBadge
+              ? html`<clan-weekly-badge
+                  .streak=${clan.weeklyBadge.streak}
+                  .size=${26}
+                ></clan-weekly-badge>`
+              : nothing}
             <span class="${DEFAULT_TITLE_CLASS} min-w-0">${clan.name}</span>
           </span>`
         : undefined,
@@ -378,6 +396,8 @@ export class ClanModal extends BaseModal {
       }
       this.myClanRoles = roles;
       this.myClans = clans;
+      // A completed weekly challenge is announced once to each member.
+      for (const c of clans) void announceWeeklyCompletion(c.tag);
     } finally {
       this.loading = false;
     }
@@ -483,6 +503,19 @@ export class ClanModal extends BaseModal {
           @clan-select=${(e: CustomEvent<{ tag: string }>) =>
             this.openDetail(e.detail.tag)}
         ></clan-wars-view>`;
+      }
+      if (this.activeTab === "weekly" && this.myRole !== null) {
+        return html`<clan-weekly-view
+          .clan=${this.selectedClan}
+          .myRole=${this.myRole}
+          @clan-seals-changed=${(
+            e: CustomEvent<{ sealBalance: string; crestUnlocks: string[] }>,
+          ) => {
+            if (this.selectedClan) {
+              this.selectedClan = { ...this.selectedClan, ...e.detail };
+            }
+          }}
+        ></clan-weekly-view>`;
       }
       if (this.activeTab === "shop" && this.myRole !== null) {
         if (!this.selectedClan) return this.renderLoadingSpinner();
