@@ -860,6 +860,9 @@ export class StoreModal extends BaseModal {
     const affiliate =
       typeof args?.affiliateCode === "string" ? args.affiliateCode : null;
     this.affiliateCode = affiliate;
+    // Deep link from the inventory: `sub` picks the Skins / Flags / Crowns view.
+    const sub = COSMETICS_SUB_TABS.find((tab) => tab === args?.sub);
+    if (sub !== undefined) this.cosmeticsSubTab = sub;
     this.cosmetics ??= await fetchCosmetics();
     this.selectVisible(this.groupsForTab(this.activeTab));
     await this.refresh();

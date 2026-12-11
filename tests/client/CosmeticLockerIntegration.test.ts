@@ -7,7 +7,6 @@ import type { InventoryModal } from "../../src/client/InventoryModal";
 import { modalRouter } from "../../src/client/ModalRouter";
 import "../../src/client/Store";
 import type { StoreModal } from "../../src/client/Store";
-import type { CosmeticCard } from "../../src/client/components/CosmeticCard";
 import type { UserMeResponse } from "../../src/core/ApiSchemas";
 import type { Cosmetics } from "../../src/core/CosmeticSchemas";
 import {
@@ -96,11 +95,19 @@ const redKey = "pattern:stripes:red";
 const blueKey = "pattern:stripes:blue";
 const greenKey = "pattern:stripes:green";
 
+/** The cards of both surfaces: the store's cosmetic-card and the inventory's rarity-card. */
+type AnyCard = HTMLElement & {
+  resolved: { key: string };
+  variants: Array<{ key: string }>;
+  activeVariantKey: string | null;
+  equipped?: boolean;
+};
+
 function cardFor(
   root: InventoryModal | StoreModal,
   key: string,
-): CosmeticCard | undefined {
-  return [...root.querySelectorAll<CosmeticCard>("cosmetic-card")].find(
+): AnyCard | undefined {
+  return [...root.querySelectorAll<AnyCard>("cosmetic-card, rarity-card")].find(
     (candidate) =>
       candidate.resolved.key === key ||
       candidate.variants.some((variant) => variant.key === key),
@@ -216,7 +223,7 @@ describe("Cosmetic locker integration", () => {
     expect(
       new UserSettings().getSelectedPatternName(catalog)?.colorPalette?.name,
     ).toBe("blue");
-    expect(cardFor(inventory, blueKey)?.state).toBe("equipped");
+    expect(cardFor(inventory, blueKey)?.equipped).toBe(true);
 
     store.open({ tab: "cosmetics" });
     await vi.waitFor(() =>
@@ -242,12 +249,12 @@ describe("Cosmetic locker integration", () => {
     new UserSettings().setSelectedPatternName(blueKey);
     inventory.open({ tab: "skins" });
     await inventory.updateComplete;
-    expect(cardFor(inventory, blueKey)?.state).toBe("equipped");
+    expect(cardFor(inventory, blueKey)?.equipped).toBe(true);
 
     new UserSettings().setSelectedPatternName(greenKey);
     window.dispatchEvent(new CustomEvent(settingsEvent));
     await inventory.updateComplete;
-    expect(cardFor(inventory, greenKey)?.state).toBe("equipped");
+    expect(cardFor(inventory, greenKey)?.equipped).toBe(true);
   });
 
   it("keeps accessible controls and phone layout markers across both surfaces", async () => {
@@ -263,7 +270,7 @@ describe("Cosmetic locker integration", () => {
     const storeCard = cardFor(store, redKey)!;
     for (const cosmeticCard of [inventoryCard, storeCard]) {
       const main = cosmeticCard.querySelector<HTMLButtonElement>(
-        "button[data-cosmetic-main]",
+        "button[data-cosmetic-main], button[data-rarity-main]",
       );
       expect(main?.tagName).toBe("BUTTON");
       expect(main?.type).toBe("button");
@@ -280,9 +287,7 @@ describe("Cosmetic locker integration", () => {
     }
 
     expect(
-      inventory
-        .querySelector("inventory-loadout-bar")
-        ?.querySelector(".overflow-x-auto"),
+      inventory.querySelector('[role="tablist"].overflow-x-auto'),
     ).toBeTruthy();
     expect(
       inventory.querySelector("[data-inventory-grid]")?.classList,

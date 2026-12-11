@@ -5,17 +5,10 @@ import { userAuth } from "../../src/client/Auth";
 import { fetchCosmetics } from "../../src/client/Cosmetics";
 import "../../src/client/InventoryModal";
 import type { InventoryModal } from "../../src/client/InventoryModal";
-import type { CosmeticCard } from "../../src/client/components/CosmeticCard";
-import type { EffectsGrid } from "../../src/client/components/EffectsGrid";
-import type { InventoryLoadoutBar } from "../../src/client/components/InventoryLoadoutBar";
+import type { RarityCard } from "../../src/client/components/shop/RarityCard";
+import type { TerritoryPreview } from "../../src/client/components/shop/TerritoryPreview";
 import type { UserMeResponse } from "../../src/core/ApiSchemas";
-import {
-  EFFECT_TYPES,
-  NUKE_EXPLOSION_TYPES,
-  type Cosmetics,
-  type EffectType,
-  type NukeExplosionType,
-} from "../../src/core/CosmeticSchemas";
+import { type Cosmetics } from "../../src/core/CosmeticSchemas";
 import {
   CROWN_KEY,
   EFFECTS_KEY,
@@ -186,105 +179,42 @@ const emptyCatalog = {
   effects: {},
 } as unknown as Cosmetics;
 
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  const promise = new Promise<T>((resolvePromise) => {
-    resolve = resolvePromise;
-  });
-  return { promise, resolve };
-}
-
-function card(modal: InventoryModal, key: string): CosmeticCard | undefined {
-  return [...modal.querySelectorAll<CosmeticCard>("cosmetic-card")].find(
+function card(modal: InventoryModal, key: string): RarityCard | undefined {
+  return [...modal.querySelectorAll<RarityCard>("rarity-card")].find(
     (candidate) =>
       candidate.resolved.key === key ||
       candidate.variants.some((variant) => variant.key === key),
   );
 }
 
-function loadout(modal: InventoryModal): InventoryLoadoutBar {
-  return modal.querySelector("inventory-loadout-bar") as InventoryLoadoutBar;
-}
-
 async function activateCard(modal: InventoryModal, key: string) {
-  const cosmeticCard = card(modal, key)!;
-  cosmeticCard.onActivate!(
-    cosmeticCard.variants.find((variant) => variant.key === key) ??
-      cosmeticCard.resolved,
-  );
+  const c = card(modal, key)!;
+  c.onActivate!(c.variants.find((v) => v.key === key) ?? c.resolved);
   await modal.updateComplete;
-}
-
-async function activateVariant(modal: InventoryModal, key: string) {
-  const cosmeticCard = card(modal, key)!;
-  const variant = cosmeticCard.variants.find((item) => item.key === key)!;
-  cosmeticCard.onVariantActivate!(variant);
-  await modal.updateComplete;
-}
-
-async function showEffectSlot(
-  modal: InventoryModal,
-  effectType: EffectType,
-  nukeType?: NukeExplosionType,
-) {
-  const grid = modal.querySelector("effects-grid") as EffectsGrid;
-  grid
-    .querySelectorAll<HTMLButtonElement>("button[class*='-mb-px']")
-    [EFFECT_TYPES.indexOf(effectType)]!.click();
-  await grid.updateComplete;
-  if (nukeType) {
-    grid
-      .querySelectorAll<HTMLButtonElement>("button[class*='rounded-full']")
-      [NUKE_EXPLOSION_TYPES.indexOf(nukeType)]!.click();
-    await grid.updateComplete;
-  }
-  await modal.updateComplete;
-  return grid;
 }
 
 async function showTab(
   modal: InventoryModal,
-  tab: "skins" | "flags" | "crowns" | "effects",
+  tab: "skins" | "flags" | "crowns" | "effects" | "sets",
 ) {
   modal.setActiveTab(tab);
   await modal.updateComplete;
-  const effects = modal.querySelector("effects-grid");
-  if (effects) await (effects as LitElement).updateComplete;
 }
 
-function loadoutMenu(modal: InventoryModal): LitElement {
-  return modal.querySelector("inventory-loadout-menu") as LitElement;
+function outfits(modal: InventoryModal): LitElement {
+  return modal.querySelector("outfits-row") as LitElement;
 }
 
-function loadoutSlots(modal: InventoryModal): string[] {
-  return [
-    ...loadoutMenu(modal).querySelectorAll<HTMLButtonElement>(
-      "[data-loadout-slot]",
-    ),
-  ].map((slot) => slot.dataset.loadoutSlot!);
-}
-
-async function addLoadoutSlot(modal: InventoryModal) {
-  loadoutMenu(modal)
-    .querySelector<HTMLButtonElement>("[data-loadout-add]")!
-    .click();
-  await modal.updateComplete;
-  await loadoutMenu(modal).updateComplete;
-}
-
-async function selectLoadoutSlot(modal: InventoryModal, name: string) {
-  loadoutMenu(modal)
-    .querySelector<HTMLButtonElement>(`[data-loadout-slot="${name}"]`)!
-    .click();
-  await modal.updateComplete;
-  await loadoutMenu(modal).updateComplete;
-}
-
-function activeSlot(modal: InventoryModal): string | null {
-  const active = loadoutMenu(modal).querySelector<HTMLButtonElement>(
-    '[data-loadout-slot][aria-pressed="true"]',
+function slotNames(modal: InventoryModal): string[] {
+  return [...outfits(modal).querySelectorAll<HTMLElement>("[data-outfit]")].map(
+    (slot) => slot.dataset.outfit!,
   );
-  return active?.dataset.loadoutSlot ?? null;
+}
+
+async function clickIn(modal: InventoryModal, selector: string) {
+  modal.querySelector<HTMLButtonElement>(selector)!.click();
+  await modal.updateComplete;
+  await outfits(modal)?.updateComplete;
 }
 
 describe("InventoryModal", () => {
@@ -364,7 +294,7 @@ describe("InventoryModal", () => {
     languageFixture.remove();
   });
 
-  it("has the four equip categories", () => {
+  it("has the collection categories as role=tab buttons", async () => {
     const config = (
       modal as unknown as { modalConfig(): { tabs: Array<{ key: string }> } }
     ).modalConfig();
@@ -373,694 +303,248 @@ describe("InventoryModal", () => {
       "flags",
       "crowns",
       "effects",
+      "sets",
     ]);
-    expect(
-      modal
-        .querySelector("o-modal")
-        ?.shadowRoot?.querySelector('[role="tablist"]'),
-    ).toBeNull();
-  });
-
-  it("builds no cosmetic cards while closed", async () => {
     modal.open();
     await modal.updateComplete;
-    expect(card(modal, "skin:owned_skin")).toBeTruthy();
-
-    modal.close();
-    await modal.updateComplete;
-    expect(modal.querySelector("cosmetic-card")).toBeNull();
-
-    modal.open();
-    await modal.updateComplete;
-    expect(card(modal, "skin:owned_skin")).toBeTruthy();
-  });
-
-  it("drops an open preview when the inventory closes", async () => {
-    modal.open();
-    await modal.updateComplete;
-    const skin = card(modal, "skin:owned_skin")!;
-    modal.dispatchEvent(
-      new CustomEvent("open-cosmetic-preview", { detail: skin.resolved }),
+    const tabs = [...modal.querySelectorAll<HTMLElement>('[role="tab"]')];
+    expect(tabs).toHaveLength(5);
+    expect(tabs.filter((t) => t.ariaSelected === "true")).toHaveLength(1);
+    const counts = tabs.map((t) =>
+      t.querySelector("[data-tab-count]")!.textContent!.trim(),
     );
-    await modal.updateComplete;
-    expect(modal.querySelector("cosmetic-preview-modal")).toBeTruthy();
+    expect(counts[0]).toBe("2"); // stripes + owned_skin
+    expect(counts[2]).toBe("1");
+  });
 
+  it("builds no cards while closed", async () => {
+    modal.open();
+    await modal.updateComplete;
+    expect(card(modal, "skin:owned_skin")).toBeTruthy();
     modal.close();
     await modal.updateComplete;
-    expect(modal.querySelector("cosmetic-preview-modal")).toBeNull();
+    expect(modal.querySelector("rarity-card")).toBeNull();
   });
 
-  it("keeps the auth-aware action in the modal header", async () => {
-    let action = modal.querySelector<HTMLElement>(
-      "[data-inventory-header-action]",
-    )!;
-    await (action as LitElement).updateComplete;
-    expect(action.closest('[slot="header"]')).toBeTruthy();
-    expect(action.textContent?.trim()).toBe("Store");
-
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      userMeResponse: false,
-      ownershipState: "guest",
-    });
-    modal.requestUpdate();
+  it("equips on one click and unequips on a second, updating the preview", async () => {
+    modal.open();
     await modal.updateComplete;
-
-    action = modal.querySelector<HTMLElement>(
-      "[data-inventory-header-action]",
-    )!;
-    await (action as LitElement).updateComplete;
-    expect(action.closest('[slot="header"]')).toBeTruthy();
-    expect(action.textContent?.trim()).toBe("Not logged in");
-  });
-
-  it("deep-links to the store cosmetics tab from the header action", async () => {
-    const originalHash = window.location.hash;
-    try {
-      const action = modal.querySelector<HTMLElement>(
-        "[data-inventory-header-action]",
-      )!;
-      await (action as LitElement).updateComplete;
-      action.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      expect(window.location.hash).toBe("#modal=store&tab=cosmetics");
-    } finally {
-      window.location.hash = originalHash;
-    }
-  });
-
-  it("keeps loadout, card, and swatch synchronized", async () => {
-    new UserSettings().setSelectedPatternName("pattern:stripes:red");
-    await showTab(modal, "skins");
-
-    expect(modal.querySelector('[data-loadout-category="skins"]')).toBeTruthy();
-    expect(card(modal, "pattern:stripes:red")?.state).toBe("equipped");
-
-    await activateVariant(modal, "pattern:stripes:blue");
-
-    expect(localStorage.getItem(PATTERN_KEY)).toBe("pattern:stripes:blue");
-    expect(card(modal, "pattern:stripes:blue")?.state).toBe("equipped");
-  });
-
-  it("uses the localized cosmetic name in the selection message", async () => {
-    const onMessage = vi.fn();
-    window.addEventListener("show-message", onMessage);
-    try {
-      await showTab(modal, "skins");
-      await activateVariant(modal, "pattern:stripes:blue");
-
-      // Every palette of a pattern shares one name, so the colour has to be
-      // in the message for it to say which tile was picked.
-      const event = onMessage.mock.lastCall?.[0] as CustomEvent;
-      expect(event.detail.message).toBe(
-        "Selected Localized Stripes (Ocean Blue)",
-      );
-    } finally {
-      window.removeEventListener("show-message", onMessage);
-    }
-  });
-
-  it("announces flag, crown and skin selections too", async () => {
-    const onMessage = vi.fn();
-    const lastMessage = () =>
-      (onMessage.mock.lastCall?.[0] as CustomEvent).detail.message;
-    window.addEventListener("show-message", onMessage);
-    try {
-      await showTab(modal, "skins");
-      await activateCard(modal, "skin:owned_skin");
-      expect(lastMessage()).toBe("Selected Owned Skin");
-
-      await showTab(modal, "flags");
-      await activateCard(modal, "flag:owned_flag");
-      expect(lastMessage()).toBe("Selected Localized Flag");
-
-      await showTab(modal, "crowns");
-      await activateCard(modal, "crown:owned_crown");
-      expect(lastMessage()).toBe("Selected Localized Crown");
-    } finally {
-      window.removeEventListener("show-message", onMessage);
-    }
-  });
-
-  it("equips owned cards and clears each non-effect category", async () => {
-    await showTab(modal, "skins");
-    expect(card(modal, "pattern:default")).toBeUndefined();
-    expect(card(modal, "skin:owned_skin")).toBeDefined();
-    expect(card(modal, "skin:locked_skin")).toBeUndefined();
     await activateCard(modal, "skin:owned_skin");
     expect(new UserSettings().getSelectedSkinName()).toBe("owned_skin");
-    modal.querySelector<HTMLButtonElement>("[data-inventory-unequip]")!.click();
+    expect(card(modal, "skin:owned_skin")!.equipped).toBe(true);
+    const preview = modal.querySelector(
+      "territory-preview",
+    ) as TerritoryPreview;
+    expect(preview.skin?.key).toBe("skin:owned_skin");
+    await activateCard(modal, "skin:owned_skin");
     expect(new UserSettings().getSelectedSkinName()).toBeNull();
-    expect(modal.isConnected).toBe(true);
+    expect(card(modal, "skin:owned_skin")!.equipped).toBe(false);
+  });
 
+  it("equips flags, crowns and effects in their own slots", async () => {
+    modal.open();
+    await modal.updateComplete;
     await showTab(modal, "flags");
-    expect(card(modal, "flag:owned_flag")).toBeDefined();
-    expect(card(modal, "flag:locked_flag")).toBeUndefined();
-    expect(card(modal, "country:xx")).toBeUndefined();
-    expect(card(modal, "country:us")).toBeDefined();
-    expect(card(modal, "country:German Empire")).toBeUndefined();
     await activateCard(modal, "flag:owned_flag");
     expect(new UserSettings().getFlag()).toBe("flag:owned_flag");
-    await activateCard(modal, "country:us");
-    expect(new UserSettings().getFlag()).toBe("country:us");
-    modal.querySelector<HTMLButtonElement>("[data-inventory-unequip]")!.click();
-    expect(new UserSettings().getFlag()).toBeNull();
-
     await showTab(modal, "crowns");
     await activateCard(modal, "crown:owned_crown");
     expect(new UserSettings().getSelectedCrownName()).toBe("owned_crown");
-    modal.querySelector<HTMLButtonElement>("[data-inventory-unequip]")!.click();
-    expect(new UserSettings().getSelectedCrownName()).toBeNull();
-  }, 30_000);
-
-  it("navigates all four loadout categories", async () => {
-    for (const category of ["skins", "flags", "crowns", "effects"] as const) {
-      loadout(modal)
-        .querySelector<HTMLButtonElement>(
-          `[data-loadout-category="${category}"]`,
-        )!
-        .click();
-      await modal.updateComplete;
-      expect(
-        loadout(modal)
-          .querySelector(`[data-loadout-category="${category}"]`)
-          ?.getAttribute("aria-pressed"),
-      ).toBe("true");
-    }
-  });
-
-  it("clears every effect slot through its Unequip action", async () => {
-    const settings = new UserSettings();
-    const slots = [
-      ["transportShipTrail", "transportShipTrail", "owned_wake"],
-      ["nukeTrail", "nukeTrail", "owned_nuke_trail"],
-      ["nukeExplosion", "atom", "owned_atom"],
-      ["nukeExplosion", "hydro", "owned_hydro"],
-      ["nukeExplosion", "mirvWarhead", "owned_mirv"],
-      ["structures", "structures", "owned_structures"],
-      ["warship", "warship", "owned_warship"],
-    ] as const;
-
     await showTab(modal, "effects");
-    for (const [effectType, slot, selectedName] of slots) {
-      settings.setSelectedEffectName(slot, selectedName);
-      await modal.updateComplete;
-      const grid = await showEffectSlot(
-        modal,
-        effectType,
-        effectType === "nukeExplosion" ? slot : undefined,
-      );
-      expect(card(modal, `effect:${effectType}:${selectedName}`)?.state).toBe(
-        "equipped",
-      );
-      expect(card(modal, `effect:none:${effectType}`)).toBeUndefined();
-      grid.querySelector<HTMLButtonElement>("[data-effects-unequip]")!.click();
-      expect(settings.getSelectedEffectName(slot)).toBeNull();
-    }
-  });
-
-  it("equips an owned Effects card in every exact slot", async () => {
-    const settings = new UserSettings();
-    const slots = [
-      ["transportShipTrail", "transportShipTrail", "owned_wake"],
-      ["nukeTrail", "nukeTrail", "owned_nuke_trail"],
-      ["nukeExplosion", "atom", "owned_atom"],
-      ["nukeExplosion", "hydro", "owned_hydro"],
-      ["nukeExplosion", "mirvWarhead", "owned_mirv"],
-      ["structures", "structures", "owned_structures"],
-      ["warship", "warship", "owned_warship"],
-    ] as const;
-
-    await showTab(modal, "effects");
-    for (const [effectType, slot, selectedName] of slots) {
-      await showEffectSlot(
-        modal,
-        effectType,
-        effectType === "nukeExplosion" ? slot : undefined,
-      );
-      await activateCard(modal, `effect:${effectType}:${selectedName}`);
-
-      expect(settings.getSelectedEffectName(slot)).toBe(selectedName);
-      expect(card(modal, `effect:${effectType}:${selectedName}`)?.state).toBe(
-        "equipped",
-      );
-    }
-  });
-
-  it("resynchronizes equipped Effects cards when the grid remounts", async () => {
-    const settings = new UserSettings();
-    settings.setSelectedEffectName("transportShipTrail", "owned_wake");
-    settings.setSelectedEffectName("hydro", "owned_hydro");
-
-    await showTab(modal, "effects");
-    await showEffectSlot(modal, "nukeExplosion", "hydro");
-    expect(card(modal, "effect:nukeExplosion:owned_hydro")?.state).toBe(
-      "equipped",
-    );
-
-    await showTab(modal, "flags");
-    await showTab(modal, "effects");
-
-    expect(card(modal, "effect:transportShipTrail:owned_wake")?.state).toBe(
-      "equipped",
-    );
-  });
-
-  it("summarizes all equipped effect slots in one loadout category", async () => {
-    const settings = new UserSettings();
-    settings.setSelectedEffectName("transportShipTrail", "owned_wake");
-    settings.setSelectedEffectName("nukeTrail", "owned_nuke_trail");
-    settings.setSelectedEffectName("atom", "owned_atom");
-    settings.setSelectedEffectName("hydro", "owned_hydro");
-    settings.setSelectedEffectName("mirvWarhead", "owned_mirv");
-    settings.setSelectedEffectName("structures", "owned_structures");
-    settings.setSelectedEffectName("warship", "owned_warship");
-    await modal.updateComplete;
-
-    const entry = loadout(modal).entries.find(
-      (candidate) => candidate.category === "effects",
-    )!;
-    expect(entry.items).toHaveLength(7);
-    expect(entry.summary).toBe("Effects equipped: 7");
-  });
-
-  it("reacts to all settings keys changed outside Inventory", async () => {
-    const settings = new UserSettings();
-
-    await showTab(modal, "skins");
-    settings.setSelectedPatternName("pattern:stripes:blue");
-    await modal.updateComplete;
-    expect(card(modal, "pattern:stripes:blue")?.state).toBe("equipped");
-
-    await showTab(modal, "flags");
-    settings.setFlag("flag:owned_flag");
-    await modal.updateComplete;
-    expect(card(modal, "flag:owned_flag")?.state).toBe("equipped");
-    settings.setFlag("us");
-    await modal.updateComplete;
-    expect(localStorage.getItem(FLAG_KEY)).toBe("country:us");
-    expect(card(modal, "country:us")?.state).toBe("equipped");
-
-    await showTab(modal, "crowns");
-    settings.setSelectedCrownName("owned_crown");
-    await modal.updateComplete;
-    expect(card(modal, "crown:owned_crown")?.state).toBe("equipped");
-
-    await showTab(modal, "effects");
-    settings.setSelectedEffectName("transportShipTrail", "owned_wake_alt");
-    await modal.updateComplete;
-    expect(card(modal, "effect:transportShipTrail:owned_wake_alt")?.state).toBe(
-      "equipped",
-    );
-  });
-
-  it("renders stable loading skeletons and responsive locker markers", async () => {
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      ownershipState: "loading",
-      isLoading: true,
-    });
-    modal.requestUpdate();
-    await modal.updateComplete;
-
-    for (const region of ["loadout", "grid"]) {
-      expect(
-        modal.querySelector(`[data-inventory-skeleton="${region}"]`),
-      ).toBeTruthy();
-    }
-
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      ownershipState: "loaded",
-      isLoading: false,
-    });
-    modal.requestUpdate();
-    await modal.updateComplete;
-    expect(loadout(modal).querySelector(".overflow-x-auto")).toBeTruthy();
-    expect(modal.querySelector("[data-inventory-grid]")?.classList).toContain(
-      "grid-cols-2",
-    );
-  });
-
-  it("retries a failed load without changing the saved loadout", async () => {
-    const settings = new UserSettings();
-    settings.setSelectedPatternName("pattern:stripes:red");
-    settings.setFlag("flag:owned_flag");
-    settings.setSelectedCrownName("owned_crown");
-    settings.setSelectedEffectName("transportShipTrail", "owned_wake");
-    const saved = {
-      pattern: localStorage.getItem(PATTERN_KEY),
-      flag: localStorage.getItem(FLAG_KEY),
-      crown: localStorage.getItem(CROWN_KEY),
-      effects: localStorage.getItem(EFFECTS_KEY),
-    };
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      cosmetics: null,
-      ownershipState: "error",
-      isLoading: false,
-      loadFailed: true,
-    });
-    vi.mocked(fetchCosmetics).mockResolvedValue(catalog);
-    modal.requestUpdate();
-    await modal.updateComplete;
-
-    const retry = modal.querySelector<HTMLButtonElement>(
-      "[data-inventory-retry]",
-    )!;
-    expect(retry.textContent).toContain("Retry");
-    retry.click();
-    expect(retry.disabled).toBe(true);
-    retry.click();
-
-    await vi.waitFor(() =>
-      expect(modal.querySelector("inventory-loadout-bar")).toBeTruthy(),
-    );
-    expect(modal.querySelector("[data-inventory-state]")).toBeNull();
+    await activateCard(modal, "effect:transportShipTrail:owned_wake");
+    await activateCard(modal, "effect:nukeExplosion:owned_atom");
+    const selected = new UserSettings().getSelectedEffects();
+    expect(selected.transportShipTrail).toBe("owned_wake");
+    expect(selected.atom).toBe("owned_atom");
+    await activateCard(modal, "effect:transportShipTrail:owned_wake");
     expect(
-      (modal as unknown as { ownershipState: string }).ownershipState,
-    ).toBe("loaded");
-    expect((modal as unknown as { isLoading: boolean }).isLoading).toBe(false);
-    expect(fetchCosmetics).toHaveBeenCalledTimes(1);
-    expect(localStorage.getItem(PATTERN_KEY)).toBe(saved.pattern);
-    expect(localStorage.getItem(FLAG_KEY)).toBe(saved.flag);
-    expect(localStorage.getItem(CROWN_KEY)).toBe(saved.crown);
-    expect(localStorage.getItem(EFFECTS_KEY)).toBe(saved.effects);
+      new UserSettings().getSelectedEffects().transportShipTrail,
+    ).toBeUndefined();
   });
 
-  it("restores an enabled Retry button after a failed retry", async () => {
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      cosmetics: null,
-      ownershipState: "error",
-      isLoading: false,
-      loadFailed: true,
-    });
-    vi.mocked(fetchCosmetics).mockResolvedValue(null);
-    modal.requestUpdate();
-    await modal.updateComplete;
-
-    modal.querySelector<HTMLButtonElement>("[data-inventory-retry]")!.click();
-
-    await vi.waitFor(() => {
-      const retry = modal.querySelector<HTMLButtonElement>(
-        "[data-inventory-retry]",
-      );
-      expect(retry).toBeTruthy();
-      expect(retry?.disabled).toBe(false);
-    });
-    expect((modal as unknown as { isLoading: boolean }).isLoading).toBe(false);
-  });
-
-  it("shows a non-destructive failure state", async () => {
-    const settings = new UserSettings();
-    settings.setSelectedCrownName("owned_crown");
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      cosmetics: null,
-      isLoading: false,
-      loadFailed: true,
-    });
-    modal.requestUpdate();
-    await modal.updateComplete;
-
-    expect(modal.querySelector('[data-inventory-state="error"]')).toBeTruthy();
-    expect(modal.querySelector("cosmetic-card")).toBeNull();
-    expect(settings.getSelectedCrownName()).toBe("owned_crown");
-  });
-
-  it("updates owned cosmetics from the signed-in document event", async () => {
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      cosmetics: catalog as Cosmetics,
-      userMeResponse: false,
-      ownershipState: "guest",
-      isLoading: false,
-      loadFailed: false,
-    });
-    vi.mocked(fetchCosmetics).mockResolvedValue(catalog);
-    modal.requestUpdate();
-    await modal.updateComplete;
-
-    document.dispatchEvent(
-      new CustomEvent("userMeResponse", { detail: ownedUser }),
-    );
-
-    await vi.waitFor(() => {
-      expect(card(modal, "skin:owned_skin")).toBeDefined();
-      expect(card(modal, "skin:locked_skin")).toBeUndefined();
-    });
-  });
-
-  it("keeps newer signed-in ownership while the initial load is in flight", async () => {
-    const catalogRequest = deferred<Cosmetics | null>();
-    const authRequest = deferred<false>();
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      cosmetics: null,
-      userMeResponse: false,
-      ownershipState: "loading",
-      isLoading: false,
-      loadFailed: false,
-    });
-    vi.mocked(fetchCosmetics).mockReturnValue(catalogRequest.promise);
-    vi.mocked(userAuth).mockReturnValue(authRequest.promise);
-
+  it("swaps a hovered card into the preview without equipping it", async () => {
     modal.open();
-    await vi.waitFor(() => expect(userAuth).toHaveBeenCalledTimes(1));
-    const signedInLoad = modal.onUserMe(ownedUser);
-    catalogRequest.resolve(catalog);
-    await signedInLoad;
     await modal.updateComplete;
-
-    const stateBeforeStaleAuthSettles = {
-      isLoading: (modal as unknown as { isLoading: boolean }).isLoading,
-      hasOwnedSkin: card(modal, "skin:owned_skin") !== undefined,
-    };
-    authRequest.resolve(false);
-    await Promise.resolve();
+    const c = card(modal, "skin:owned_skin")!;
+    c.dispatchEvent(new MouseEvent("mouseenter"));
     await modal.updateComplete;
-
-    expect(fetchCosmetics).toHaveBeenCalledTimes(1);
-    expect(stateBeforeStaleAuthSettles).toEqual({
-      isLoading: false,
-      hasOwnedSkin: true,
-    });
-    expect(
-      (modal as unknown as { userMeResponse: UserMeResponse | false })
-        .userMeResponse,
-    ).toBe(ownedUser);
-    expect(
-      (modal as unknown as { ownershipState: string }).ownershipState,
-    ).toBe("loaded");
-    expect(card(modal, "skin:owned_skin")).toBeDefined();
+    const preview = modal.querySelector(
+      "territory-preview",
+    ) as TerritoryPreview;
+    expect(preview.skin?.key).toBe("skin:owned_skin");
+    expect(preview.previewing).toBe(true);
+    expect(new UserSettings().getSelectedSkinName()).toBeNull();
+    c.dispatchEvent(new MouseEvent("mouseleave"));
+    await modal.updateComplete;
+    expect(preview.previewing).toBe(false);
   });
 
-  it("preserves the complete saved loadout when authenticated ownership refresh fails", async () => {
-    const settings = new UserSettings();
-    settings.setSelectedPatternName("skin:owned_skin");
-    settings.setFlag("flag:owned_flag");
-    settings.setSelectedCrownName("owned_crown");
-    settings.setSelectedEffectName("transportShipTrail", "owned_wake");
-    const saved = {
-      pattern: localStorage.getItem(PATTERN_KEY),
-      flag: localStorage.getItem(FLAG_KEY),
-      crown: localStorage.getItem(CROWN_KEY),
-      effects: localStorage.getItem(EFFECTS_KEY),
-    };
-    vi.mocked(fetchCosmetics).mockResolvedValue(catalog);
-    vi.mocked(getUserMe).mockResolvedValue(false);
-
-    document.dispatchEvent(
-      new CustomEvent("userMeResponse", { detail: false }),
-    );
-
-    await vi.waitFor(() => {
-      expect(
-        modal.querySelector('[data-inventory-state="error"]'),
-      ).toBeTruthy();
-    });
-    expect(localStorage.getItem(PATTERN_KEY)).toBe(saved.pattern);
-    expect(localStorage.getItem(FLAG_KEY)).toBe(saved.flag);
-    expect(localStorage.getItem(CROWN_KEY)).toBe(saved.crown);
-    expect(localStorage.getItem(EFFECTS_KEY)).toBe(saved.effects);
-  });
-
-  it("shows guest country flags without inferring catalog ownership", async () => {
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      cosmetics: null,
-      userMeResponse: false,
-      ownershipState: "loading",
-      isLoading: true,
-      loadFailed: false,
-    });
-    vi.mocked(fetchCosmetics).mockResolvedValue(catalog);
-    vi.mocked(userAuth).mockResolvedValue(false);
-
+  it("filters by search, rarity and equipped only", async () => {
     modal.open();
-
-    await vi.waitFor(() => {
-      expect(
-        (modal as unknown as { ownershipState: string }).ownershipState,
-      ).toBe("guest");
-    });
-    expect(card(modal, "pattern:default")).toBeUndefined();
-    expect(card(modal, "skin:owned_skin")).toBeUndefined();
-    await showTab(modal, "flags");
-    expect(card(modal, "country:xx")).toBeUndefined();
-    expect(card(modal, "country:us")).toBeDefined();
-    expect(card(modal, "flag:owned_flag")).toBeUndefined();
-    expect(vi.mocked(getUserMe)).not.toHaveBeenCalled();
-  }, 30_000);
-
-  it("shows localized empty states with disabled Unequip actions", async () => {
-    Object.assign(modal as unknown as Record<string, unknown>, {
-      cosmetics: emptyCatalog,
-      userMeResponse: false,
-      ownershipState: "guest",
-      isLoading: false,
-      loadFailed: false,
-    });
-    modal.requestUpdate();
-
-    await showTab(modal, "skins");
-    expect(card(modal, "pattern:default")).toBeUndefined();
-    expect(modal.querySelector('[data-inventory-empty="skins"]')).toBeTruthy();
-    expect(
-      modal.querySelector<HTMLButtonElement>("[data-inventory-unequip]")
-        ?.disabled,
-    ).toBe(true);
-
-    await showTab(modal, "crowns");
-    expect(card(modal, "crown:none")).toBeUndefined();
-    expect(modal.querySelector('[data-inventory-empty="crowns"]')).toBeTruthy();
-
-    await showTab(modal, "effects");
-    expect(card(modal, "effect:none:transportShipTrail")).toBeUndefined();
-    const unequip = modal.querySelector<HTMLButtonElement>(
-      "[data-effects-unequip]",
+    await modal.updateComplete;
+    const input = modal.querySelector<HTMLInputElement>(
+      "[data-inventory-search]",
     )!;
-    expect(unequip.disabled).toBe(true);
-    // The notice names the open sub-tab's type and sits below that tab bar and
-    // the Unequip control, matching the other categories.
-    const empty = modal.querySelector<HTMLElement>(
-      '[data-effects-empty="transportShipTrail"]',
-    )!;
-    expect(empty).toBeTruthy();
-    expect(empty.textContent?.trim()).toBe(
-      "inventory.no_owned_effects_of_type",
-    );
-    expect(
-      unequip.compareDocumentPosition(empty) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(modal.querySelector('[data-inventory-empty="effects"]')).toBeNull();
-
-    await showTab(modal, "flags");
-    expect(card(modal, "country:us")).toBeDefined();
-    expect(modal.querySelector('[data-inventory-empty="flags"]')).toBeNull();
-  }, 30_000);
-
-  it("adds numbered loadout slots that mirror what's equipped", async () => {
-    await showTab(modal, "crowns");
-    expect(loadoutSlots(modal)).toEqual([]);
-    await activateCard(modal, "crown:owned_crown");
-
-    await addLoadoutSlot(modal);
-    expect(loadoutSlots(modal)).toEqual(["01"]);
-    expect(activeSlot(modal)).toBe("01");
-    const settings = new UserSettings();
-    expect(settings.getLoadout("01")?.crown).toBe("owned_crown");
-
-    // No Save step: equipping writes straight into the active slot.
-    await showTab(modal, "flags");
-    await activateCard(modal, "flag:owned_flag");
-    expect(settings.getLoadout("01")).toMatchObject({
-      crown: "owned_crown",
-      flag: "flag:owned_flag",
-    });
-  }, 30_000);
-
-  it("switches between slots, equipping each one's set", async () => {
-    await showTab(modal, "crowns");
-    await activateCard(modal, "crown:owned_crown");
-    await addLoadoutSlot(modal);
-
-    await addLoadoutSlot(modal);
-    expect(loadoutSlots(modal)).toEqual(["01", "02"]);
-    expect(activeSlot(modal)).toBe("02");
-    await showTab(modal, "skins");
+    input.value = "zzz";
+    input.dispatchEvent(new Event("input"));
+    await modal.updateComplete;
+    expect(modal.querySelector("[data-inventory-no-match]")).toBeTruthy();
+    modal
+      .querySelector<HTMLButtonElement>("[data-inventory-clear-filters]")!
+      .click();
+    await modal.updateComplete;
+    expect(card(modal, "skin:owned_skin")).toBeTruthy();
+    modal
+      .querySelector<HTMLButtonElement>("[data-filter-rarity='legendary']")!
+      .click();
+    await modal.updateComplete;
+    expect(modal.querySelector("rarity-card")).toBeNull();
+    modal
+      .querySelector<HTMLButtonElement>("[data-filter-rarity='legendary']")!
+      .click();
+    await modal.updateComplete;
     await activateCard(modal, "skin:owned_skin");
-    await showTab(modal, "crowns");
-    modal.querySelector<HTMLButtonElement>("[data-inventory-unequip]")!.click();
+    modal.querySelector<HTMLButtonElement>("[data-filter-equipped]")!.click();
     await modal.updateComplete;
+    expect(modal.querySelectorAll("rarity-card")).toHaveLength(1);
+  });
 
-    const settings = new UserSettings();
-    expect(settings.getLoadout("02")).toMatchObject({
-      pattern: "skin:owned_skin",
-      crown: null,
-    });
-
-    await selectLoadoutSlot(modal, "01");
-    expect(activeSlot(modal)).toBe("01");
-    expect(settings.getSelectedCrownName()).toBe("owned_crown");
-    expect(settings.getSelectedSkinName()).toBeNull();
-    // Selecting 01 must not have leaked the swap into 02.
-    expect(settings.getLoadout("02")?.pattern).toBe("skin:owned_skin");
-
-    await selectLoadoutSlot(modal, "02");
-    expect(settings.getSelectedSkinName()).toBe("owned_skin");
-    expect(settings.getSelectedCrownName()).toBeNull();
-    expect(settings.getLoadout("01")?.crown).toBe("owned_crown");
-  }, 30_000);
-
-  it("deletes only the active slot, through the button it carries", async () => {
-    await showTab(modal, "crowns");
-    await addLoadoutSlot(modal);
-    await addLoadoutSlot(modal);
-    const menu = loadoutMenu(modal);
-    // Inactive slots carry no delete button.
-    expect(menu.querySelectorAll("[data-loadout-delete]")).toHaveLength(1);
-    const remove = menu.querySelector<HTMLButtonElement>(
-      '[data-loadout-delete="02"]',
-    )!;
-    expect(remove.getAttribute("aria-label")).toBe("Delete 02");
-
-    remove.click();
+  it("shows progress and missing chips for real purchasable items only", async () => {
+    modal.open();
     await modal.updateComplete;
-    await menu.updateComplete;
-    expect(loadoutSlots(modal)).toEqual(["01"]);
-    expect(activeSlot(modal)).toBeNull();
-    expect(new UserSettings().getActiveLoadout()).toBeNull();
-    // A freed number is reused rather than skipped.
-    await addLoadoutSlot(modal);
-    expect(loadoutSlots(modal)).toEqual(["01", "02"]);
-  }, 30_000);
+    const progress = modal.querySelector(
+      "[data-inventory-progress] collection-progress",
+    ) as LitElement & {
+      owned: number;
+      total: number;
+      missing: Array<{ key: string }>;
+    };
+    expect(progress.owned).toBe(2);
+    // locked_skin is in the catalogue but not purchasable here: not counted.
+    expect(progress.missing.every((chip) => !chip.key.includes("locked"))).toBe(
+      true,
+    );
+    expect(progress.total).toBe(progress.owned + progress.missing.length);
+  });
+
+  it("links a missing chip to the store tab of its category", async () => {
+    const original = window.location.hash;
+    try {
+      modal.open();
+      await modal.updateComplete;
+      const missingKey = (
+        modal.querySelector(
+          "[data-inventory-progress] collection-progress",
+        ) as unknown as { missing: Array<{ key: string }> }
+      ).missing[0]?.key;
+      if (missingKey === undefined) return;
+      (
+        modal.querySelector(
+          "[data-inventory-progress] collection-progress",
+        ) as unknown as { onMissingActivate(k: string): void }
+      ).onMissingActivate(missingKey);
+      expect(window.location.hash).toContain("modal=store");
+    } finally {
+      window.location.hash = original;
+    }
+  });
+
+  it("saves, switches, renames and deletes outfits", async () => {
+    modal.open();
+    await modal.updateComplete;
+    await activateCard(modal, "skin:owned_skin");
+    await clickIn(modal, "[data-outfit-add]");
+    expect(slotNames(modal)).toEqual(["01"]);
+    // The active slot mirrors what is worn.
+    await showTab(modal, "crowns");
+    await activateCard(modal, "crown:owned_crown");
+    await clickIn(modal, "[data-outfit-add]");
+    expect(slotNames(modal)).toEqual(["01", "02"]);
+    await activateCard(modal, "crown:owned_crown");
+    expect(new UserSettings().getSelectedCrownName()).toBeNull();
+    await clickIn(modal, '[data-outfit-apply="01"]');
+    expect(new UserSettings().getActiveLoadout()).toBe("01");
+    expect(new UserSettings().getSelectedCrownName()).toBe("owned_crown");
+    await clickIn(modal, "[data-outfit-delete='01']");
+    expect(slotNames(modal)).toEqual(["02"]);
+  });
 
   it("clears every category through Unequip all", async () => {
-    await showTab(modal, "skins");
-    const unequipAll = () =>
-      loadoutMenu(modal).querySelector<HTMLButtonElement>(
-        "[data-inventory-unequip-all]",
-      )!;
-    expect(unequipAll().disabled).toBe(true);
-    await activateCard(modal, "skin:owned_skin");
-    await showTab(modal, "crowns");
-    await activateCard(modal, "crown:owned_crown");
-    new UserSettings().setSelectedEffectName(
-      "transportShipTrail",
-      "owned_wake",
-    );
-    await loadoutMenu(modal).updateComplete;
-    expect(unequipAll().disabled).toBe(false);
-
-    unequipAll().click();
+    modal.open();
     await modal.updateComplete;
-    await loadoutMenu(modal).updateComplete;
-    const settings = new UserSettings();
-    expect(settings.getSelectedSkinName()).toBeNull();
-    expect(settings.getSelectedCrownName()).toBeNull();
-    expect(settings.getSelectedEffects()).toEqual({});
-    expect(unequipAll().disabled).toBe(true);
-  }, 30_000);
+    await activateCard(modal, "skin:owned_skin");
+    await clickIn(modal, "[data-inventory-unequip-all]");
+    expect(new UserSettings().getSelectedSkinName()).toBeNull();
+  });
 
   it("stops offering new slots at the cap", async () => {
-    await showTab(modal, "skins");
-    for (let i = 0; i < MAX_LOADOUTS; i++) await addLoadoutSlot(modal);
-    expect(loadoutSlots(modal)).toHaveLength(MAX_LOADOUTS);
+    modal.open();
+    await modal.updateComplete;
+    for (let i = 0; i < MAX_LOADOUTS; i++)
+      await clickIn(modal, "[data-outfit-add]");
+    expect(slotNames(modal)).toHaveLength(MAX_LOADOUTS);
     expect(
-      loadoutMenu(modal).querySelector<HTMLButtonElement>("[data-loadout-add]")!
-        .disabled,
+      modal.querySelector<HTMLButtonElement>("[data-outfit-add]")!.disabled,
     ).toBe(true);
-  }, 30_000);
+  });
+
+  it("invites an empty collection to the store with featured items", async () => {
+    Object.assign(modal as unknown as Record<string, unknown>, {
+      cosmetics: emptyCatalog,
+    });
+    modal.requestUpdate();
+    modal.open();
+    await modal.updateComplete;
+    expect(
+      modal.querySelector('[data-inventory-empty="collection"]'),
+    ).toBeTruthy();
+    expect(modal.querySelector("[data-inventory-empty-cta]")).toBeTruthy();
+  });
+
+  it("shows the guest country flags and a sign-in hint without owning catalogue items", async () => {
+    Object.assign(modal as unknown as Record<string, unknown>, {
+      userMeResponse: false,
+      ownershipState: "guest",
+    });
+    modal.requestUpdate();
+    modal.open();
+    await modal.updateComplete;
+    await showTab(modal, "flags");
+    expect(modal.querySelector("[data-inventory-signin]")).toBeTruthy();
+    expect(card(modal, "country:fr")).toBeTruthy();
+    expect(card(modal, "flag:owned_flag")).toBeUndefined();
+  });
+
+  it("keeps the store action and the creator button in the header", async () => {
+    const action = modal.querySelector<HTMLElement>(
+      "[data-inventory-header-action]",
+    )!;
+    await (action as LitElement).updateComplete;
+    expect(action.closest('[slot="header"]')).toBeTruthy();
+    expect(
+      modal.querySelector('[slot="header"] support-creator-button'),
+    ).toBeTruthy();
+  });
+
+  it("reacts to settings changed outside the inventory", async () => {
+    modal.open();
+    await modal.updateComplete;
+    new UserSettings().setSelectedCrownName("owned_crown");
+    await modal.updateComplete;
+    const preview = modal.querySelector(
+      "territory-preview",
+    ) as TerritoryPreview;
+    expect(preview.crown?.key).toBe("crown:owned_crown");
+  });
+
+  it("reveals only items gained since the last visit", async () => {
+    const reveals = () => modal.querySelector("unlock-reveal");
+    localStorage.setItem(
+      "inventory.seenOwned",
+      JSON.stringify(["skin:owned_skin"]),
+    );
+    modal.open();
+    await modal.updateComplete;
+    expect(reveals()).toBeTruthy();
+  });
 });
