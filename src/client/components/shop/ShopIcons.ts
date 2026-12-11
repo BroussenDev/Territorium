@@ -66,6 +66,8 @@ const PATHS = {
   heart: svg`<path d="M12 20.5s-7.5-4.4-9-9.3C2 7.8 4.1 4.8 7.2 4.8c2 0 3.6 1 4.8 2.8 1.2-1.8 2.8-2.8 4.8-2.8 3.1 0 5.2 3 4.2 6.4-1.5 4.9-9 9.3-9 9.3z" />`,
   eye: svg`<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
     <circle cx="12" cy="12" r="2.8" class="text-capital" />`,
+  arrow: svg`<path d="M5 12h12" />
+    <path d="m12.5 6.5 5.5 5.5-5.5 5.5" class="text-capital" />`,
 } satisfies Record<string, SVGTemplateResult>;
 
 export type ShopIconId = keyof typeof PATHS;

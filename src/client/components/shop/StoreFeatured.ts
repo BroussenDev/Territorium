@@ -156,7 +156,7 @@ export function cardTools(
 export function shelfCard(
   group: readonly ResolvedCosmetic[],
   view: StoreView,
-  extraClass = "w-44 shrink-0 snap-start sm:w-48",
+  extraClass = "min-w-0",
 ): TemplateResult {
   const head = group[0];
   const active = group.find((i) => i.key === view.picked[head.key]) ?? head;
@@ -185,7 +185,12 @@ export function shelfCard(
   </div>`;
 }
 
-/** A titled horizontal scroller. */
+/** Cards per shelf: a couple of full rows on a wide screen. */
+const SHELF_MAX = 10;
+const SHELF_GRID =
+  "grid grid-cols-2 gap-3 pb-2 pt-1 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5";
+
+/** A titled shelf: a wrapping grid (no sideways scrolling), capped to two rows. */
 export function shelf(
   id: string,
   title: string,
@@ -197,12 +202,7 @@ export function shelf(
       <h3 class="font-display text-xl font-bold text-white">${title}</h3>
       ${note ?? nothing}
     </div>
-    <div
-      data-shelf-scroller
-      class="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-3 pt-1"
-    >
-      ${cards}
-    </div>
+    <div data-shelf-grid class=${SHELF_GRID}>${cards.slice(0, SHELF_MAX)}</div>
   </section>`;
 }
 
@@ -384,7 +384,7 @@ export function completionPanel(
         .total=${entry.total}
       ></collection-progress>
     </div>
-    <div class="flex snap-x gap-3 overflow-x-auto pb-2">
+    <div class=${SHELF_GRID}>
       ${entry.missing.map((piece) => shelfCard([piece], view))}
     </div>
   </section>`;
@@ -433,11 +433,10 @@ export function featuredTab(
         ${translateText("storefront.wishlist_title")}
       </h3>
       ${extras.wishlistGroups.length > 0
-        ? html`<div
-            data-shelf-scroller
-            class="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-3 pt-1"
-          >
-            ${extras.wishlistGroups.map((group) => shelfCard(group, view))}
+        ? html`<div data-shelf-grid class=${SHELF_GRID}>
+            ${extras.wishlistGroups
+              .slice(0, SHELF_MAX)
+              .map((group) => shelfCard(group, view))}
           </div>`
         : html`<p data-wishlist-empty class="px-1 text-sm text-white/60">
             ${translateText("storefront.wishlist_empty")}

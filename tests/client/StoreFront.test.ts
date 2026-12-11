@@ -227,6 +227,21 @@ describe("StoreModal storefront", () => {
       expect(hero.querySelector('[data-price-hard="400"]')).toBeTruthy();
     });
 
+    it("opens the bundle contents from the hero, on the Featured tab", async () => {
+      await openStore();
+      const hero = store!.querySelector<HTMLElement>("[data-store-hero]")!;
+      hero.querySelector<HTMLButtonElement>("[data-hero-inside]")!.click();
+      await (store as unknown as { updateComplete: Promise<unknown> })
+        .updateComplete;
+      expect(document.querySelector("pack-contents-dialog")).toBeTruthy();
+    });
+
+    it("keeps the shelves free of sideways scrolling", async () => {
+      await openStore();
+      expect(store!.querySelector("[data-shelf-scroller]")).toBeNull();
+      expect(store!.querySelector("[data-shelf-grid]")).toBeTruthy();
+    });
+
     it("never claims a saving the prices do not support", async () => {
       catalog = [aurora, laurel, bundleOf("flat", 450, [aurora, laurel])];
       await openStore();

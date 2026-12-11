@@ -947,16 +947,24 @@ export class StoreModal extends BaseModal {
       {
         emptyTranslationKey: "store.no_bundles",
       },
-    )}${this.openedPack && !this.previewingCosmetic
-      ? // The dialog is portaled above the modal's stacking context, so a
-        // preview opened from one of its items would render underneath it.
-        // Yield to the preview; the dialog comes back when it closes.
-        html`<pack-contents-dialog
-          .pack=${this.openedPack}
-          .actionContent=${this.renderCardAction(this.openedPack, false)}
-          @close=${() => this.closePack()}
-        ></pack-contents-dialog>`
-      : ""}`;
+    )}`;
+  }
+
+  /**
+   * A bundle's contents. Rendered with the header overlays, not inside the
+   * Bundles grid, so "See contents" works from every tab (the Featured hero
+   * included).
+   */
+  private renderPackContents(): TemplateResult | typeof nothing {
+    if (!this.openedPack || this.previewingCosmetic) return nothing;
+    // The dialog is portaled above the modal's stacking context, so a preview
+    // opened from one of its items would render underneath it. Yield to the
+    // preview; the dialog comes back when it closes.
+    return html`<pack-contents-dialog
+      .pack=${this.openedPack}
+      .actionContent=${this.renderCardAction(this.openedPack, false)}
+      @close=${() => this.closePack()}
+    ></pack-contents-dialog>`;
   }
 
   private renderSubscriptionGrid(): TemplateResult {
@@ -1309,7 +1317,7 @@ export class StoreModal extends BaseModal {
           }}
         ></cosmetic-preview-modal>`
       : ""}
-    ${this.renderTryOn()} ${this.renderReveal()}`;
+    ${this.renderPackContents()} ${this.renderTryOn()} ${this.renderReveal()}`;
   }
 
   private renderTabContent(key: string): TemplateResult {
@@ -1349,21 +1357,31 @@ export class StoreModal extends BaseModal {
       ${this.renderNav()}
       <div data-store-content class="min-w-0 flex-1">
         ${this.renderTabContent(key)}
-        <p class="px-4 pb-6 pt-2 sm:px-6">
+        <div class="px-4 pb-8 pt-3 sm:px-6">
           <button
             type="button"
             data-earn-medals-footer
-            class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-amber-200/90 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-capital-light"
+            class="group relative flex w-full cursor-pointer items-center gap-4 overflow-hidden rounded-2xl border border-capital/40 bg-gradient-to-r from-capital/15 via-capital/5 to-transparent px-5 py-4 text-start transition-all hover:border-capital/70 hover:from-capital/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-capital-light"
             @click=${() => {
               this.close();
               window.showPage?.("page-challenges");
             }}
           >
-            ${shopIcon("medal", "size-5")}${translateText(
-              "storefront.earn_medals",
-            )}
+            <span
+              class="flex size-12 shrink-0 items-center justify-center rounded-full border border-capital/50 bg-capital/15 text-capital shadow-[0_0_18px_rgba(242,182,50,0.25)] transition-transform group-hover:scale-105"
+              >${shopIcon("medal", "size-7")}</span
+            >
+            <span
+              class="min-w-0 flex-1 font-display text-lg font-bold text-capital-light"
+              >${translateText("storefront.earn_medals")}</span
+            >
+            <span
+              class="shrink-0 text-capital/70 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+              aria-hidden="true"
+              >${shopIcon("arrow", "size-6")}</span
+            >
           </button>
-        </p>
+        </div>
       </div>
     </div>`;
   }
