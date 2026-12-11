@@ -206,6 +206,7 @@ import {
 import "./components/VersusModal";
 import "./components/baseComponents/Button";
 import "./components/baseComponents/Modal";
+import { showSeasonRecapIfAny } from "./seasonRecap/SeasonRecapTrigger";
 import "./styles.css";
 import "./styles/core/typography.css";
 import "./styles/core/variables.css";
@@ -1293,6 +1294,8 @@ class Client {
       // Staff answers to support requests: checked at load, then every few minutes.
       startSupportRepliesWatch();
       showWhatsNewIfNeeded();
+      // The "Your season" recap, once the other popups are gone (menu only).
+      void showSeasonRecapIfAny();
     }
     void refreshTournamentsTab();
     const requeueMode = this.consumeRequeueUrl();

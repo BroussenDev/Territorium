@@ -46,6 +46,7 @@ import { isDesktopShell } from "./DesktopShell";
 import { showInGameAlert } from "./InGameModal";
 import { consumeLinkResult } from "./LinkResult";
 import { consumeLoginResult, LoginResult } from "./LoginResult";
+import "./seasonRecap/SeasonRecapList";
 import { steamSDK } from "./SteamSDK";
 import { playerProfileUrl } from "./utilities/PlayerProfileUrl";
 import { currentPagePath, translateText } from "./Utils";
@@ -361,6 +362,7 @@ export class AccountModal extends BaseModal {
     }
     return html`
       <nations-profile-stats .nations=${this.nations}></nations-profile-stats>
+      <season-recap-list></season-recap-list>
       <player-stats-tree-view
         .statsTree=${this.statsTree}
       ></player-stats-tree-view>

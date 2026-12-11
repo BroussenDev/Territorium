@@ -311,6 +311,38 @@ export class WorldSynth {
     }
   }
 
+  // ------------------------------------------------------------ recap
+
+  /**
+   * The short stings of the end-of-season recap: "reveal" (a soft rising
+   * pair), "tier" (a bright three-note chord) and "final" (an open fifth).
+   * Gentle sine tones only, never louder than a placement cue.
+   */
+  playSting(sting: "reveal" | "tier" | "final", level: number): void {
+    const ctx = this.ctx;
+    if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+    this.cueBus.gain.value = Math.max(0, Math.min(1, level));
+    const out = this.cueBus;
+    const t = ctx.currentTime + 0.01;
+    switch (sting) {
+      case "reveal":
+        this.tone(out, t, "sine", 523, 523, 0.3, 0.2);
+        this.tone(out, t + 0.1, "sine", 784, 784, 0.4, 0.18);
+        break;
+      case "tier":
+        this.tone(out, t, "sine", 523, 523, 0.7, 0.2);
+        this.tone(out, t + 0.12, "sine", 659, 659, 0.7, 0.18);
+        this.tone(out, t + 0.24, "sine", 784, 784, 0.9, 0.2);
+        this.tone(out, t + 0.24, "triangle", 1568, 1568, 0.5, 0.05);
+        break;
+      case "final":
+        this.tone(out, t, "sine", 392, 392, 1.1, 0.2);
+        this.tone(out, t + 0.05, "sine", 587, 587, 1.1, 0.16);
+        this.tone(out, t + 0.1, "sine", 1175, 1175, 0.8, 0.07);
+        break;
+    }
+  }
+
   private tone(
     out: AudioNode,
     at: number,
