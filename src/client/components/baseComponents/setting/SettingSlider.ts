@@ -12,6 +12,11 @@ export class SettingSlider extends LitElement {
   // a whole-number slider cannot express.
   @property({ type: Number }) step = 1;
   @property({ type: Boolean }) easter = false;
+  /** An optional small button under the slider, inside the same card. */
+  @property() actionLabel = "";
+  @property() actionId = "";
+  @property() actionTitle = "";
+  @property({ type: Boolean }) actionDisabled = false;
   @property() unit = "%";
   @property({ attribute: false }) formatValue?: (value: number) => string;
 
@@ -104,6 +109,22 @@ export class SettingSlider extends LitElement {
               @input=${this.handleInput}
             />
           </div>
+          ${this.actionLabel !== ""
+            ? html`<button
+                type="button"
+                id=${this.actionId}
+                class="self-end px-3 py-1 text-sm font-medium rounded-lg border border-white/10 text-white transition-colors ${this
+                  .actionDisabled
+                  ? "opacity-40 cursor-not-allowed"
+                  : "bg-white/5 hover:bg-white/15"}"
+                ?disabled=${this.actionDisabled}
+                title=${this.actionTitle}
+                @click=${() =>
+                  this.dispatchEvent(new CustomEvent("slider-action"))}
+              >
+                ${this.actionLabel}
+              </button>`
+            : ""}
         </div>
       </div>
     `;

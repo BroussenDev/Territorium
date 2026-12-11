@@ -440,54 +440,49 @@ export class UserSettingModal extends BaseModal implements SettingsHost {
     }
   }
 
-  private renderTestButton(controls: AudioControls, category: CueCategory) {
-    // isAudible gates on master before the channel, so on a fresh web install
-    // — master 0, channels at their defaults — every button would otherwise
-    // read "turn this category up", blaming a slider that is already up. The
-    // master row has no Test button, so that hint cannot even be followed.
+  /** What the Test button of a volume row needs: label, state and hint. */
+  private testButtonProps(controls: AudioControls, category: CueCategory) {
+    // isAudible gates on master before the channel, so with master at 0 every
+    // button would otherwise read "turn this category up", blaming a slider
+    // that is already up. The master row has no Test button, so that hint
+    // cannot even be followed.
     const masterMuted = !controls.isAudible("master");
     const muted = masterMuted || !controls.isAudible(category);
     const hint = masterMuted
       ? "user_setting.audio_test_master_muted"
       : "user_setting.audio_test_muted";
     const pending = this.previewing.has(category);
-    return html`
-      <button
-        id="audio-${category}-test"
-        class="self-end px-3 py-1 text-sm font-medium rounded-lg border border-white/10 text-white transition-colors ${muted ||
-        pending
-          ? "opacity-40 cursor-not-allowed"
-          : "bg-white/5 hover:bg-white/15"}"
-        ?disabled=${muted || pending}
-        title=${muted ? translateText(hint) : ""}
-        @click=${() => this.playTestCue(category)}
-      >
-        ${translateText("user_setting.audio_test")}
-      </button>
-    `;
+    return {
+      id: `audio-${category}-test`,
+      disabled: muted || pending,
+      title: muted ? translateText(hint) : "",
+      label: translateText("user_setting.audio_test"),
+    };
   }
 
   renderVolumeSlider(category: AudioCategory) {
     const controls = audioControls();
+    const test =
+      controls !== null && PREVIEWABLE.includes(category as CueCategory)
+        ? this.testButtonProps(controls, category as CueCategory)
+        : null;
     return html`
-      <div class="flex flex-col gap-2">
-        <setting-slider
-          label="${translateText(`user_setting.audio_${category}`)}"
-          description="${translateText(`user_setting.audio_${category}_desc`)}"
-          id="audio-${category}-slider"
-          min="0"
-          max="100"
-          unit=""
-          .value=${Math.round(this.userSettings.audioVolume(category) * 100)}
-          @change=${(e: CustomEvent<{ value: number }>) =>
-            this.sliderAudio(category, e)}
-        ></setting-slider>
-        ${controls !== null && PREVIEWABLE.includes(category as CueCategory)
-          ? html`<div class="flex justify-end">
-              ${this.renderTestButton(controls, category as CueCategory)}
-            </div>`
-          : ""}
-      </div>
+      <setting-slider
+        label="${translateText(`user_setting.audio_${category}`)}"
+        description="${translateText(`user_setting.audio_${category}_desc`)}"
+        id="audio-${category}-slider"
+        min="0"
+        max="100"
+        unit=""
+        .value=${Math.round(this.userSettings.audioVolume(category) * 100)}
+        actionLabel=${test?.label ?? ""}
+        actionId=${test?.id ?? ""}
+        actionTitle=${test?.title ?? ""}
+        ?actionDisabled=${test?.disabled ?? false}
+        @slider-action=${() => this.playTestCue(category as CueCategory)}
+        @change=${(e: CustomEvent<{ value: number }>) =>
+          this.sliderAudio(category, e)}
+      ></setting-slider>
     `;
   }
 
@@ -743,7 +738,7 @@ export class UserSettingModal extends BaseModal implements SettingsHost {
         aria-orientation="vertical"
         aria-label=${translateText("user_setting.tabs_label")}
         data-settings-tabs
-        class="sticky top-0 z-10 flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-white/10 bg-black/80 px-3 py-2 backdrop-blur md:w-52 md:flex-col md:self-start md:overflow-x-visible md:border-b-0 md:border-r md:bg-transparent md:p-3 md:backdrop-blur-none"
+        class="sticky top-0 z-10 flex shrink-0 flex-row gap-1 overflow-x-auto pr-10 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] md:[mask-image:none] md:pr-3 border-b border-white/10 bg-black/80 px-3 py-2 backdrop-blur md:w-60 md:flex-col md:self-start md:overflow-x-visible md:border-b-0 md:border-r md:bg-transparent md:p-3 md:backdrop-blur-none"
       >
         ${this.modalConfig().tabs.map((tab) => {
           const selected = tab.key === active;
@@ -755,7 +750,7 @@ export class UserSettingModal extends BaseModal implements SettingsHost {
             data-key=${tab.key}
             aria-selected=${selected}
             aria-controls="settings-panel"
-            class="flex shrink-0 cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-start font-display text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright/80 ${selected
+            class="flex shrink-0 cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-start md:whitespace-normal font-display text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright/80 ${selected
               ? "bg-white/10 text-white ring-1 ring-white/15"
               : "text-white/55 hover:bg-white/5 hover:text-white/90"} ${dim
               ? "opacity-40"
