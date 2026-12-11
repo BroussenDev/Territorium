@@ -245,7 +245,7 @@ export class SettingsModal extends LitElement implements Controller {
     // UserSettingModal knows nothing about pausing — it only calls onReturn.
     this.closeModal({ keepPause: true });
     gameSettings.open({
-      tab: "gameplay",
+      tab: "game",
       // Reopen directly rather than re-emitting ShowSettingsModalEvent: init()
       // runs pauseGame(true) on every event, which would emit a second
       // PauseGameIntentEvent(true).

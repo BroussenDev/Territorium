@@ -1,19 +1,16 @@
-import { html, nothing } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
+import { keyed } from "lit/directives/keyed.js";
 import { formatKeyForDisplay, translateText } from "../client/Utils";
 import type { MapLayer } from "../core/game/TerrainMapLoader";
 import {
   AudioCategory,
-  FRAME_RATE_CAPS,
   getDefaultKeybinds,
   GRAPHICS_KEY,
-  GRAPHICS_QUALITIES,
   USER_SETTINGS_CHANGED_EVENT,
   UserSettings,
-  type GraphicsQuality,
 } from "../core/game/UserSettings";
-import { ClientEnv } from "./ClientEnv";
-import "./components/baseComponents/setting/SettingKeybind";
+import { reduceMotionEnabled } from "./Accessibility";
 import { SettingKeybind } from "./components/baseComponents/setting/SettingKeybind";
 import "./components/baseComponents/setting/SettingNumber";
 import "./components/baseComponents/setting/SettingSelect";
@@ -21,13 +18,7 @@ import { SettingSelect } from "./components/baseComponents/setting/SettingSelect
 import "./components/baseComponents/setting/SettingSlider";
 import "./components/baseComponents/setting/SettingToggle";
 import { BaseModal } from "./components/BaseModal";
-import "./components/DiscordShareToggle";
-import { openControllerSetup } from "./components/FirstLaunchLanguage";
-import "./components/GraphicsAdvancedSettings";
 import type { GraphicsAdvancedSettings } from "./components/GraphicsAdvancedSettings";
-import "./components/GraphicsCheck";
-import "./components/GraphicsPresetSelector";
-import "./components/GraphicsPresetTools";
 import { modalHeader } from "./components/ui/ModalHeader";
 import {
   desktopDisplay,
@@ -42,20 +33,33 @@ import {
 } from "./DesktopDisplay";
 import {
   composeVersionDisplay,
-  desktopDiscordLink,
   desktopVersion,
   isDesktopShell,
 } from "./DesktopShell";
 import { currentGameVersion } from "./GameVersion";
 import { keybindConflicts, readUserKeybinds } from "./KeybindRules";
 import type { LangSelector } from "./LangSelector";
-import { OPENFRONT_NOTICE } from "./LegalNotice";
 import { pushMapLayerState } from "./MapLayerSettings";
 import { Platform } from "./Platform";
+import {
+  availableRows,
+  groupRowsByTab,
+  resetSection,
+  searchRows,
+  sectionsOfTab,
+} from "./settings/SettingsRegistry";
+import {
+  resolveSettingsTab,
+  SETTINGS_TAB_LABEL_KEYS,
+  SETTINGS_TAB_ORDER,
+  type SettingRowDef,
+  type SettingsHost,
+  type SettingsSectionDef,
+  type SettingsTabKey,
+} from "./settings/SettingsTypes";
 import type { AudioControls } from "./sound/CuePlayer";
 import { audioControls, playCue } from "./sound/CuePlayer";
 import type { CueCategory } from "./sound/Sounds";
-import { canHandOffToSteam } from "./SteamHandoff";
 import type { UIState } from "./UIState";
 
 /**
@@ -70,16 +74,6 @@ import type { UIState } from "./UIState";
 function warnDisplayBridgeFailure(): void {
   console.warn("[display] bridge call failed");
 }
-
-/** Mixer channels in the order the Audio tab shows them. */
-const AUDIO_TAB_ORDER: readonly AudioCategory[] = [
-  "master",
-  "music",
-  "effects",
-  "alerts",
-  "ambience",
-  "interface",
-];
 
 /**
  * Rows that get a Test button. Master is tested by every other button and
@@ -96,7 +90,7 @@ const PREVIEWABLE: readonly CueCategory[] = ["effects", "alerts", "interface"];
 const PREVIEW_CEILING_MS = 10_000;
 
 @customElement("user-setting")
-export class UserSettingModal extends BaseModal {
+export class UserSettingModal extends BaseModal implements SettingsHost {
   private currentUiScale: number | undefined;
   protected routerName: string | undefined = "settings";
 
@@ -130,27 +124,49 @@ export class UserSettingModal extends BaseModal {
     null;
 
   private userSettings: UserSettings = new UserSettings();
-  private readonly defaultKeybinds = getDefaultKeybinds(Platform.isMac);
+  readonly defaultKeybinds = getDefaultKeybinds(Platform.isMac);
 
   // Optional "return to where you came from" callback, supplied by the caller
   // of open() and invoked once on close. The in-game menu uses it to reappear.
   private onReturn?: () => void;
 
   @state() private keySequence: string[] = [];
-  @state() private graphicsAdvancedOpen = false;
-  @state() private graphicsCheckOpen = false;
-  @state() private showEasterEggSettings = false;
+  @state() graphicsAdvancedOpen = false;
+  @state() graphicsCheckOpen = false;
+  @state() showEasterEggSettings = false;
+
+  // ---- Search, tabs and per-tab state ----
+
+  /** What the player typed in the search field; kept across tab switches. */
+  @state() private searchQuery = "";
+
+  /**
+   * Bumped by "Reset this section". The rows are keyed on it, so they are
+   * rebuilt from the stored values: a setting component keeps the value the
+   * player last gave it, which a plain re-render would not overwrite.
+   */
+  @state() private resetEpoch = 0;
+
+  /** The tab showing now, to save its scroll position when it is left. */
+  private shownTab: string | null = null;
+  private readonly tabScroll = new Map<string, number>();
+
+  /**
+   * The last tab any Settings screen was on: the page and the in-game
+   * instance share it, so the screen reopens where the player left it.
+   */
+  private static sessionTab: SettingsTabKey | null = null;
 
   @state() private userKeybinds: Record<
     string,
     { value: string; key: string }
   > = {};
 
-  // ---- Display tab state (desktop shell only) ----
+  // ---- Display state (desktop shell only) ----
   //
-  // Every field here is inert on the web: the tab is not in tabs[] when
-  // desktopDisplay() is null, so onTabEnter("display") is unreachable and no
-  // bridge reference is ever evaluated.
+  // Every field here is inert on the web: displayBridgeAvailable() is false
+  // when desktopDisplay() is null, so the rows never exist and no bridge
+  // reference is ever evaluated.
 
   /** The shell's last readable snapshot; null until the first one arrives. */
   @state() private display: DesktopDisplaySnapshot | null = null;
@@ -219,7 +235,7 @@ export class UserSettingModal extends BaseModal {
     this.userKeybinds = readUserKeybinds(this.userSettings);
   }
 
-  private handleKeybindChange(
+  onKeybindChange(
     e: CustomEvent<{
       action: string;
       value: string;
@@ -289,7 +305,7 @@ export class UserSettingModal extends BaseModal {
     this.userSettings.setKeybinds(this.userKeybinds);
   }
 
-  private getKeyValue(action: string): string | undefined {
+  keyValue(action: string): string | undefined {
     const entry = this.userKeybinds[action];
     if (!entry) return undefined;
     const normalizedValue = entry.value;
@@ -297,7 +313,7 @@ export class UserSettingModal extends BaseModal {
     return normalizedValue || undefined;
   }
 
-  private getKeyChar(action: string): string {
+  keyChar(action: string): string {
     const entry = this.userKeybinds[action];
     if (!entry) return formatKeyForDisplay(this.defaultKeybinds[action] || "");
     return entry.key || formatKeyForDisplay(entry.value || "");
@@ -311,6 +327,8 @@ export class UserSettingModal extends BaseModal {
     if (!this.contains(target)) {
       return;
     }
+    // Typing in the search field is not a secret code.
+    if (target instanceof HTMLInputElement) return;
 
     const key = e.key.toLowerCase();
     const nextSequence = [...this.keySequence, key].slice(-4);
@@ -336,137 +354,21 @@ export class UserSettingModal extends BaseModal {
     }, 5000);
   }
 
-  private toggleEmojis() {
-    this.userSettings.toggleEmojis();
-
-    console.log("🤡 Emojis:", this.userSettings.emojis() ? "ON" : "OFF");
+  get settings(): UserSettings {
+    return this.userSettings;
   }
 
-  private toggleGameChat() {
-    this.userSettings.toggleGameChat();
-  }
-
-  private toggleAlertFrame() {
-    this.userSettings.toggleAlertFrame();
-
-    console.log(
-      "🚨 Alert frame:",
-      this.userSettings.alertFrame() ? "ON" : "OFF",
-    );
-  }
-
-  private toggleCursorCostLabel() {
-    this.userSettings.toggleCursorCostLabel();
-
-    console.log(
-      "💰 Cursor build cost:",
-      this.userSettings.cursorCostLabel() ? "ON" : "OFF",
-    );
-  }
-
-  private toggleAnonymousNames() {
-    this.userSettings.toggleRandomName();
-
-    console.log(
-      "🙈 Anonymous Names:",
-      this.userSettings.anonymousNames() ? "ON" : "OFF",
-    );
-  }
-
-  private toggleLobbyIdVisibility() {
-    this.userSettings.toggleLobbyIdVisibility();
-    console.log(
-      "👁️ Hidden Lobby IDs:",
-      !this.userSettings.lobbyIdVisibility() ? "ON" : "OFF",
-    );
-  }
-
-  private toggleSteamLobbyLinks() {
-    this.userSettings.setSteamLobbyLinks(
-      this.userSettings.steamLobbyLinks() === "steam" ? "browser" : "steam",
-    );
-  }
-
-  private toggleLeftClickOpensMenu() {
-    this.userSettings.toggleLeftClickOpenMenu();
-    console.log(
-      "🖱️ Left Click Opens Menu:",
-      this.userSettings.leftClickOpensMenu() ? "ON" : "OFF",
-    );
-
+  refresh(): void {
     this.requestUpdate();
+  }
+
+  goToTab(tab: SettingsTabKey): void {
+    this.onTabClick(tab);
   }
 
   /** The ratio the player is actually attacking with right now. */
-  private currentAttackRatio(): number {
+  currentAttackRatio(): number {
     return this.uiState?.attackRatio ?? this.userSettings.attackRatio();
-  }
-
-  private sliderAttackRatio(e: CustomEvent<{ value: number }>) {
-    const value = e.detail?.value;
-    if (typeof value === "number") {
-      const ratio = value / 100;
-      // ControlPanel listens for this and updates both its cached ratio and
-      // UIState, so the running game follows the slider.
-      this.userSettings.setAttackRatio(ratio);
-      this.requestUpdate();
-    } else {
-      console.warn("Slider event missing detail.value", e);
-    }
-  }
-
-  private changeAttackRatioIncrement(
-    e: CustomEvent<{ value: number | string }>,
-  ) {
-    const rawValue = e.detail?.value;
-    const value =
-      typeof rawValue === "number" ? rawValue : parseInt(String(rawValue), 10);
-    if (!Number.isFinite(value)) {
-      console.warn("Select event missing detail.value", e);
-      return;
-    }
-    this.userSettings.setAttackRatioIncrement(Math.round(value));
-    this.requestUpdate();
-  }
-
-  private sliderNukeAllianceSafetyDuration(e: CustomEvent<{ value: number }>) {
-    this.userSettings.setNukeAllianceSafetyDuration(e.detail.value);
-    this.requestUpdate();
-  }
-
-  private toggleGoToPlayer() {
-    this.userSettings.toggleGoToPlayer();
-
-    console.log(
-      "🔍 Go to player:",
-      this.userSettings.goToPlayer() ? "ON" : "OFF",
-    );
-  }
-
-  private togglePerformanceOverlay() {
-    this.userSettings.togglePerformanceOverlay();
-  }
-
-  private toggleHelpMessages() {
-    this.userSettings.toggleHelpMessages();
-
-    console.log(
-      "Help messages:",
-      this.userSettings.helpMessages() ? "ON" : "OFF",
-    );
-  }
-
-  private toggleAttackingTroopsOverlay() {
-    this.userSettings.toggleAttackingTroopsOverlay();
-
-    console.log(
-      "Attacking troops overlay:",
-      this.userSettings.attackingTroopsOverlay() ? "ON" : "OFF",
-    );
-  }
-
-  private toggleObjectiveLabels() {
-    this.userSettings.toggleObjectiveLabels();
   }
 
   // A slider handler writes the setting and stops. AudioMixer follows
@@ -484,38 +386,6 @@ export class UserSettingModal extends BaseModal {
     }
     this.userSettings.setAudioVolume(category, value / 100);
     this.playSliderTick();
-    this.requestUpdate();
-  }
-
-  private resetAudio() {
-    // No confirmation: nothing is destroyed that a player cannot put back by
-    // moving a slider, and the result is audible immediately.
-    this.userSettings.resetAudio();
-    this.requestUpdate();
-  }
-
-  private toggleMuteOnBlur(e: Event) {
-    this.userSettings.setMuteOnBlur((e.target as HTMLInputElement).checked);
-    // Re-render so the dependent "keep alerts audible" row follows.
-    this.requestUpdate();
-  }
-
-  private toggleWorldSounds(e: Event) {
-    this.userSettings.setWorldSounds((e.target as HTMLInputElement).checked);
-    this.requestUpdate();
-  }
-
-  private sliderWorldSounds(e: CustomEvent<{ value: number }>) {
-    const value = e.detail?.value;
-    if (typeof value !== "number") return;
-    this.userSettings.setWorldSoundsVolume(value / 100);
-    this.requestUpdate();
-  }
-
-  private toggleAlertsWhenUnfocused(e: Event) {
-    this.userSettings.setAlertsWhenUnfocused(
-      (e.target as HTMLInputElement).checked,
-    );
     this.requestUpdate();
   }
 
@@ -597,7 +467,7 @@ export class UserSettingModal extends BaseModal {
     `;
   }
 
-  private renderVolumeSlider(category: AudioCategory) {
+  renderVolumeSlider(category: AudioCategory) {
     const controls = audioControls();
     return html`
       <div class="flex flex-col gap-2">
@@ -621,162 +491,461 @@ export class UserSettingModal extends BaseModal {
     `;
   }
 
-  private renderAudioSettings() {
-    const muteOnBlur = this.userSettings.muteOnBlur();
-    return html`
-      ${AUDIO_TAB_ORDER.map((category) => this.renderVolumeSlider(category))}
+  // ---- Tabs ----
 
-      <setting-toggle
-        label="${translateText("user_setting.audio_world_sounds")}"
-        description="${translateText("user_setting.audio_world_sounds_desc")}"
-        id="audio-world-sounds-toggle"
-        .checked=${this.userSettings.worldSounds()}
-        @change=${this.toggleWorldSounds}
-      ></setting-toggle>
-      <setting-slider
-        label="${translateText("user_setting.audio_world_volume")}"
-        description="${translateText("user_setting.audio_world_volume_desc")}"
-        id="audio-world-volume-slider"
-        min="0"
-        max="100"
-        unit=""
-        .value=${Math.round(this.userSettings.worldSoundsVolume() * 100)}
-        @change=${this.sliderWorldSounds}
-      ></setting-slider>
-
-      <setting-toggle
-        label="${translateText("user_setting.audio_mute_on_blur")}"
-        description="${translateText("user_setting.audio_mute_on_blur_desc")}"
-        id="audio-mute-on-blur-toggle"
-        .checked=${muteOnBlur}
-        @change=${this.toggleMuteOnBlur}
-      ></setting-toggle>
-
-      <!-- Dependent on the row above: meaningless when nothing is muted. -->
-      <div class="pl-6">
-        <setting-toggle
-          label="${translateText("user_setting.audio_alerts_when_unfocused")}"
-          description="${translateText(
-            "user_setting.audio_alerts_when_unfocused_desc",
-          )}"
-          id="audio-alerts-when-unfocused-toggle"
-          .checked=${this.userSettings.alertsWhenUnfocused()}
-          ?disabled=${!muteOnBlur}
-          @change=${this.toggleAlertsWhenUnfocused}
-        ></setting-toggle>
-      </div>
-
-      <div class="flex justify-end pt-2">
-        <button
-          id="audio-reset"
-          class="px-3 py-1 text-sm font-medium rounded-lg border border-white/10 text-white bg-white/5 hover:bg-white/15 transition-colors"
-          @click=${this.resetAudio}
-        >
-          ${translateText("user_setting.audio_reset")}
-        </button>
-      </div>
-    `;
+  private tabAvailable(tab: SettingsTabKey): boolean {
+    // Keybinds is about having keys. A touch device has none, so the tab is a
+    // list of rebind controls the player can neither use nor trigger.
+    //
+    // Platform.isTouch tests the PRIMARY pointer (`pointer: coarse`), not the
+    // viewport, which is the distinction that matters here: a laptop with a
+    // touchscreen and a mouse keeps the tab, and a tablet loses it at any
+    // width. A CSS breakpoint would get both backwards.
+    if (tab === "keybinds") return !Platform.isTouch;
+    // The desktop app has no website footer: its version and legal links live
+    // here instead.
+    if (tab === "about") return isDesktopShell();
+    return true;
   }
 
   protected modalConfig() {
     return {
-      tabs: [
-        { key: "gameplay", label: translateText("user_setting.tab_gameplay") },
-        { key: "graphics", label: translateText("user_setting.tab_graphics") },
-        // Desktop only, and only on a shell that actually exposes the display
-        // bridge. isDesktopShell() is documentation — desktopDisplay() is
-        // already null everywhere it is false — and the second condition is
-        // what keeps the tab away from a shell too old to serve it, where
-        // rendering it would offer controls that do nothing.
-        ...(isDesktopShell() && desktopDisplay() !== null
-          ? [
-              {
-                key: "display",
-                label: translateText("user_setting.tab_display"),
-              },
-            ]
-          : []),
-        { key: "audio", label: translateText("user_setting.tab_audio") },
-        // Linking Discord needs its sign-in pages inside the window: a desktop
-        // app too old for that would show a link that cannot complete.
-        ...(isDesktopShell() && !desktopDiscordLink()
-          ? []
-          : [
-              {
-                key: "discord",
-                label: translateText("user_setting.tab_discord"),
-              },
-            ]),
-        // Keybinds is about having keys. A touch device has none, so the tab
-        // is a list of rebind controls the player can neither use nor trigger.
-        //
-        // Platform.isTouch tests the PRIMARY pointer (`pointer: coarse`), not
-        // the viewport, which is the distinction that matters here: a laptop
-        // with a touchscreen and a mouse keeps the tab, and a tablet loses it
-        // at any width. A CSS breakpoint would get both backwards.
-        //
-        // Removed from tabs[] rather than hidden, so BaseModal -- which
-        // validates a requested tab against this list -- lands
-        // open({ tab: "keybinds" }) on Gameplay instead of selecting a tab
-        // with nothing behind it.
-        ...(Platform.isTouch
-          ? []
-          : [
-              {
-                key: "keybinds",
-                label: translateText("user_setting.tab_keybinds"),
-              },
-            ]),
-        // The desktop app has no website footer: its language, version and
-        // legal links live here instead.
-        ...(isDesktopShell()
-          ? [{ key: "about", label: translateText("user_setting.tab_about") }]
-          : []),
-      ],
+      // The screen draws its own tab list (a sidebar, or a scrolling row on a
+      // narrow screen). The tabs below are what BaseModal validates a
+      // requested tab against, and what the pad's LB/RB step through.
+      hideTabs: true,
+      tabs: SETTINGS_TAB_ORDER.filter((tab) => this.tabAvailable(tab)).map(
+        (key) => ({
+          key,
+          label: translateText(SETTINGS_TAB_LABEL_KEYS[key]),
+        }),
+      ),
     };
   }
 
-  protected renderHeaderSlot() {
-    return modalHeader({
-      title: translateText("user_setting.title"),
-      onBack: () => this.close(),
-      ariaLabel: translateText("common.back"),
-      showDivider: true,
+  /**
+   * Accepts the tab keys the screen used before it was reorganised
+   * ("gameplay", "display", "discord", "basic") as well as the new ones, and
+   * reopens on the last tab of the session when none is asked for. A key that
+   * names no available tab is dropped, so BaseModal keeps the current one.
+   */
+  public open(args?: Record<string, unknown>): void {
+    const requested = resolveSettingsTab(args?.tab);
+    let tab: SettingsTabKey | null =
+      requested !== null && this.tabAvailable(requested) ? requested : null;
+    const remembered = UserSettingModal.sessionTab;
+    if (
+      tab === null &&
+      !this.isModalOpen &&
+      remembered !== null &&
+      this.tabAvailable(remembered)
+    ) {
+      tab = remembered;
+    }
+    const rest: Record<string, unknown> = { ...args };
+    delete rest.tab;
+    super.open(tab !== null ? { ...rest, tab } : rest);
+  }
+
+  protected onTabEnter(key: string): void {
+    // BaseModal has no onTabLeave: entering a tab is when the previous one's
+    // scroll position is saved, and this one's is restored.
+    if (this.shownTab !== null && this.shownTab !== key) {
+      this.tabScroll.set(this.shownTab, this.modalEl?.getScrollTop() ?? 0);
+    }
+    this.shownTab = key;
+    const resolved = resolveSettingsTab(key);
+    if (resolved !== null) UserSettingModal.sessionTab = resolved;
+    // Re-entering is idempotent: it unsubscribes before it subscribes.
+    this.syncDisplayWatch(true);
+    if (this.searchQuery === "") {
+      void this.updateComplete.then(() =>
+        this.modalEl?.setScrollTop(this.tabScroll.get(key) ?? 0),
+      );
+    }
+  }
+
+  private onTabClick(key: SettingsTabKey): void {
+    this.setActiveTab(key);
+    void this.updateComplete.then(() => {
+      // While a search is on, every tab's matches are listed: a tab takes the
+      // player to its group of results instead of replacing the list.
+      if (this.searchQuery !== "") {
+        this.querySelector(`[data-search-group="${key}"]`)?.scrollIntoView?.({
+          block: "start",
+        });
+      }
     });
   }
 
-  protected renderBody(tab: string) {
-    let body;
-    switch (tab) {
-      case "keybinds":
-        body = this.renderKeybindSettings();
-        break;
-      case "audio":
-        body = this.renderAudioSettings();
-        break;
-      case "graphics":
-        body = this.renderGraphicsSettings();
-        break;
-      case "display":
-        body = this.renderDisplaySettings();
-        break;
-      case "about":
-        body = this.renderAbout();
-        break;
-      case "discord":
-        body = html`<discord-share-toggle></discord-share-toggle>`;
-        break;
-      default:
-        body = this.renderGameplaySettings();
+  /** Keeps the selected tab in view in the narrow, scrolling tab row. */
+  private revealActiveTab(): void {
+    const selected = this.querySelector<HTMLElement>(
+      '[role="tab"][aria-selected="true"]',
+    );
+    // Centred, so both neighbours stay on screen for the pad's LB/RB.
+    selected?.scrollIntoView?.({
+      block: "nearest",
+      inline: "center",
+      behavior: reduceMotionEnabled() ? "auto" : "smooth",
+    });
+  }
+
+  private lastRevealedTab = "";
+
+  // ---- Search ----
+
+  private get isSearching(): boolean {
+    return this.searchQuery.trim() !== "";
+  }
+
+  private setSearch(query: string): void {
+    if (query.trim() !== "" && !this.isSearching) {
+      // Remember where the tab was, and start the results from the top.
+      this.tabScroll.set(this.activeTab, this.modalEl?.getScrollTop() ?? 0);
+      this.modalEl?.setScrollTop(0);
     }
+    const wasSearching = this.isSearching;
+    this.searchQuery = query;
+    this.syncDisplayWatch();
+    if (wasSearching && !this.isSearching) {
+      void this.updateComplete.then(() =>
+        this.modalEl?.setScrollTop(this.tabScroll.get(this.activeTab) ?? 0),
+      );
+    }
+  }
+
+  private clearSearch(): void {
+    this.setSearch("");
+    this.querySelector<HTMLInputElement>("#settings-search")?.focus();
+  }
+
+  private onSearchKeydown(e: KeyboardEvent): void {
+    // Escape empties the field first. Only an empty field lets it through to
+    // close the screen, so one stray key does not throw the search away along
+    // with the whole modal.
+    if (e.key === "Escape" && this.searchQuery !== "") {
+      e.preventDefault();
+      e.stopPropagation();
+      this.clearSearch();
+    }
+  }
+
+  private renderSearchField(): TemplateResult {
+    const label = translateText("user_setting.search_placeholder");
     return html`
-      <div class="flex flex-col gap-2 p-4 lg:p-[1.4rem]">${body}</div>
+      <div class="relative">
+        <svg
+          class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input
+          id="settings-search"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          aria-label=${label}
+          placeholder=${translateText("user_setting.search_placeholder")}
+          class="w-full rounded-lg border border-white/15 bg-black/40 py-2 pl-9 pr-10 text-sm text-white placeholder:text-white/40 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
+          .value=${this.searchQuery}
+          @input=${(e: Event) =>
+            this.setSearch((e.target as HTMLInputElement).value)}
+          @keydown=${(e: KeyboardEvent) => this.onSearchKeydown(e)}
+        />
+        ${this.searchQuery !== ""
+          ? html`<button
+              type="button"
+              id="settings-search-clear"
+              aria-label=${translateText("user_setting.search_clear")}
+              class="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-white/60 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright/80"
+              @click=${() => this.clearSearch()}
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>`
+          : nothing}
+      </div>
     `;
+  }
+
+  protected renderHeaderSlot() {
+    return html`
+      ${modalHeader({
+        title: translateText("user_setting.title"),
+        onBack: () => this.close(),
+        ariaLabel: translateText("common.back"),
+        showDivider: false,
+      })}
+      <div class="shrink-0 border-b border-white/10 px-4 pb-3 lg:px-6">
+        ${this.renderSearchField()}
+      </div>
+    `;
+  }
+
+  // ---- Body ----
+
+  protected renderBody(tab: string) {
+    this.askAboutVersion();
+    const matches = this.isSearching ? searchRows(this, this.searchQuery) : [];
+    return html`
+      <div class="flex min-h-full flex-col md:flex-row" data-settings-layout>
+        ${this.renderTabList(tab, matches)}
+        <div
+          role="tabpanel"
+          id="settings-panel"
+          class="flex min-w-0 flex-1 flex-col gap-5 p-4 lg:p-[1.4rem]"
+        >
+          ${keyed(
+            this.resetEpoch,
+            this.isSearching
+              ? this.renderSearchResults(matches)
+              : this.renderTabBody(tab as SettingsTabKey),
+          )}
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * One list of tabs for every width: a column down the side from the md
+   * breakpoint up, a scrolling row above the content below it. Keeping a
+   * single role="tab" list means the pad's LB/RB and a screen reader see each
+   * tab once.
+   */
+  private renderTabList(
+    active: string,
+    matches: readonly SettingRowDef[],
+  ): TemplateResult {
+    const counts = new Map<string, number>();
+    for (const row of matches)
+      counts.set(row.tab, (counts.get(row.tab) ?? 0) + 1);
+    return html`
+      <div
+        role="tablist"
+        aria-orientation="vertical"
+        aria-label=${translateText("user_setting.tabs_label")}
+        data-settings-tabs
+        class="sticky top-0 z-10 flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-white/10 bg-black/80 px-3 py-2 backdrop-blur md:w-52 md:flex-col md:self-start md:overflow-x-visible md:border-b-0 md:border-r md:bg-transparent md:p-3 md:backdrop-blur-none"
+      >
+        ${this.modalConfig().tabs.map((tab) => {
+          const selected = tab.key === active;
+          const hits = counts.get(tab.key) ?? 0;
+          const dim = this.isSearching && hits === 0;
+          return html`<button
+            type="button"
+            role="tab"
+            data-key=${tab.key}
+            aria-selected=${selected}
+            aria-controls="settings-panel"
+            class="flex shrink-0 cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-start font-display text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright/80 ${selected
+              ? "bg-white/10 text-white ring-1 ring-white/15"
+              : "text-white/55 hover:bg-white/5 hover:text-white/90"} ${dim
+              ? "opacity-40"
+              : ""}"
+            @click=${() => this.onTabClick(tab.key as SettingsTabKey)}
+          >
+            <span>${tab.label}</span>
+            ${this.isSearching && hits > 0
+              ? html`<span
+                  class="rounded-full bg-emerald-500/20 px-2 text-xs font-bold text-emerald-300"
+                  >${hits}</span
+                >`
+              : nothing}
+          </button>`;
+        })}
+      </div>
+    `;
+  }
+
+  private renderTabBody(tab: SettingsTabKey): TemplateResult {
+    return html`
+      ${tab === "keybinds"
+        ? html`<div
+            class="flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300/70"
+            data-keybinds-note
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-3.5 w-3.5 shrink-0 opacity-70"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            ${translateText("user_setting.keybinds_hint")}
+          </div>`
+        : nothing}
+      ${sectionsOfTab(tab).map((section) => this.renderSection(section))}
+    `;
+  }
+
+  private renderSection(
+    section: SettingsSectionDef,
+  ): TemplateResult | typeof nothing {
+    const rows = availableRows(this).filter((r) => r.section === section.id);
+    const notes =
+      section.id === "interface-window" ? this.renderDisplayNotes() : null;
+    if (rows.length === 0 && notes === null) return nothing;
+    const title = translateText(section.titleKey);
+    return html`
+      <section
+        data-settings-section=${section.id}
+        aria-labelledby="settings-title-${section.id}"
+        class="flex flex-col gap-2"
+      >
+        <div class="flex items-center justify-between gap-3 px-1">
+          <h3
+            id="settings-title-${section.id}"
+            class="text-xs font-bold uppercase tracking-wider text-white/50"
+          >
+            ${title}
+          </h3>
+          ${section.resettable
+            ? html`<button
+                type="button"
+                id="settings-reset-${section.id}"
+                data-reset-section=${section.id}
+                aria-label=${`${translateText("user_setting.reset_section")}: ${title}`}
+                class="shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright/80"
+                @click=${() => void this.onResetSection(section)}
+              >
+                ${translateText("user_setting.reset_section")}
+              </button>`
+            : nothing}
+        </div>
+        ${notes} ${rows.map((row) => row.render(this))}
+      </section>
+    `;
+  }
+
+  private renderSearchResults(
+    matches: readonly SettingRowDef[],
+  ): TemplateResult {
+    const groups = groupRowsByTab(matches);
+    return html`
+      <div class="sr-only" role="status" aria-live="polite">
+        ${translateText("user_setting.search_results", {
+          count: matches.length,
+        })}
+      </div>
+      ${groups.length === 0
+        ? html`<p
+            data-search-empty
+            class="rounded-xl border border-white/10 bg-white/5 p-6 text-center text-sm text-white/60"
+          >
+            ${translateText("user_setting.search_empty", {
+              query: this.searchQuery.trim(),
+            })}
+          </p>`
+        : groups.map(
+            (group) => html`
+              <section
+                data-search-group=${group.tab}
+                class="flex scroll-mt-16 flex-col gap-2"
+              >
+                <h3
+                  class="px-1 text-xs font-bold uppercase tracking-wider text-white/50"
+                >
+                  ${translateText(SETTINGS_TAB_LABEL_KEYS[group.tab])}
+                </h3>
+                ${group.rows.map((row) => row.render(this))}
+              </section>
+            `,
+          )}
+    `;
+  }
+
+  // ---- Reset ----
+
+  private async onResetSection(section: SettingsSectionDef): Promise<void> {
+    const ok = await this.confirmClose(
+      translateText("user_setting.reset_section_confirm", {
+        section: translateText(section.titleKey),
+      }),
+    );
+    if (!ok) return;
+    resetSection(this, section.id);
+    // A reset can leave a default key on one another action holds: reading
+    // the merged keybinds settles that, as it does at game start.
+    this.userSettings.keybinds(Platform.isMac);
+    this.loadKeybindsFromStorage();
+    this.resetEpoch++;
+  }
+
+  resetKeybinds(actions: readonly string[]): void {
+    const next = { ...this.userKeybinds };
+    for (const action of actions) delete next[action];
+    this.userKeybinds = next;
+    this.userSettings.setKeybinds(next);
+  }
+
+  // ---- Host helpers for the rows ----
+
+  openLanguagePicker(): void {
+    (
+      document.querySelector("lang-selector") as LangSelector | null
+    )?.openLanguagePicker();
+  }
+
+  openGraphicsCheck(): void {
+    this.graphicsCheckOpen = true;
+  }
+
+  toggleGraphicsAdvanced(): void {
+    this.graphicsAdvancedOpen = !this.graphicsAdvancedOpen;
+  }
+
+  displayBridgeAvailable(): boolean {
+    // isDesktopShell() is documentation — desktopDisplay() is already null
+    // everywhere it is false — and the second condition is what keeps the
+    // rows away from a shell too old to serve them, where rendering them
+    // would offer controls that do nothing.
+    return isDesktopShell() && desktopDisplay() !== null;
+  }
+
+  @state() aboutVersion = currentGameVersion();
+  private aboutVersionAsked = false;
+
+  private askAboutVersion(): void {
+    if (this.aboutVersionAsked || !isDesktopShell()) return;
+    this.aboutVersionAsked = true;
+    void desktopVersion().then((shell) => {
+      this.aboutVersion = composeVersionDisplay(currentGameVersion(), shell);
+    });
   }
 
   protected updated(): void {
     this.syncDisplayControls();
     this.syncGraphicsLayerWiring();
+    if (this.lastRevealedTab !== this.activeTab) {
+      this.lastRevealedTab = this.activeTab;
+      this.revealActiveTab();
+    }
   }
 
   /**
@@ -793,36 +962,10 @@ export class UserSettingModal extends BaseModal {
     advanced.mapLayers = this.mapLayers;
   }
 
-  private togglePowerSaving() {
-    this.userSettings.setPowerSaving(!this.userSettings.powerSaving());
-  }
-
-  private toggleReduceMotion() {
-    this.userSettings.setReduceMotion(!this.userSettings.reduceMotion());
-  }
-
-  private toggleHighContrast() {
-    this.userSettings.setHighContrast(!this.userSettings.highContrast());
-  }
-
-  private toggleGraphicsAdvanced() {
-    this.graphicsAdvancedOpen = !this.graphicsAdvancedOpen;
-  }
-
-  protected onTabEnter(key: string): void {
-    // BaseModal has no onTabLeave, so entering any other tab is what "left
-    // the Display tab" looks like. Subscribing only while the tab is on
-    // screen keeps a settings modal the player left open on Gameplay from
-    // taking an IPC push on every monitor change for the rest of the session.
-    if (key === "display") {
-      this.enterDisplayTab();
-    } else {
-      this.leaveDisplayTab();
-    }
-  }
-
   protected onClose(): void {
     this.leaveDisplayTab();
+    // A new visit starts with an empty search; the tab is what is remembered.
+    this.searchQuery = "";
     window.removeEventListener("keydown", this.handleEasterEggKey);
     // Fire once: a caller that reopens us on return would otherwise inherit
     // the previous caller's callback.
@@ -839,6 +982,23 @@ export class UserSettingModal extends BaseModal {
   // may refuse a patch (an unplugged monitor, a mode it does not know), and
   // when it does it answers with the state that actually holds.
 
+  /**
+   * The display rows live on Interface, and a search lists them wherever it
+   * is, so the shell is watched only while one of those is on screen. A
+   * settings modal the player left open on Game takes no IPC push on every
+   * monitor change for the rest of the session.
+   */
+  private syncDisplayWatch(reenter = false): void {
+    const wanted =
+      this.isModalOpen &&
+      this.displayBridgeAvailable() &&
+      (this.activeTab === "interface" || this.isSearching);
+    if (wanted && (reenter || !this.displayWatching)) this.enterDisplayTab();
+    else if (!wanted && this.displayWatching) this.leaveDisplayTab();
+  }
+
+  private displayWatching = false;
+
   private enterDisplayTab(): void {
     const bridge = desktopDisplay();
     if (bridge === null) return;
@@ -846,6 +1006,7 @@ export class UserSettingModal extends BaseModal {
     // tab, so re-opening the modal on Display re-enters it — and a second
     // subscribe without this would leak one listener per open.
     this.leaveDisplayTab();
+    this.displayWatching = true;
     const requestId = this.displayRequestId;
     void this.readDisplaySnapshot(requestId);
     if (typeof bridge.subscribe !== "function") return;
@@ -880,6 +1041,7 @@ export class UserSettingModal extends BaseModal {
   }
 
   private leaveDisplayTab(): void {
+    this.displayWatching = false;
     const unsubscribe = this.displayUnsubscribe;
     this.displayUnsubscribe = null;
     try {
@@ -998,7 +1160,7 @@ export class UserSettingModal extends BaseModal {
   private syncDisplayControls(): void {
     const snapshot = this.display;
     if (snapshot === null || this.displayBusy) return;
-    if (this.activeTab !== "display") return;
+    if (!this.displayWatching) return;
 
     const mode = this.querySelector<SettingSelect>("#display-mode-select");
     if (mode && mode.value !== snapshot.prefs.mode) {
@@ -1027,16 +1189,6 @@ export class UserSettingModal extends BaseModal {
     clearTimeout(this.displaySettleTimer);
     this.displaySettleTimer = undefined;
   }
-
-  private handleGraphicsQualityChange = (
-    e: CustomEvent<{ value: unknown }>,
-  ) => {
-    this.userSettings.setGraphicsQuality(e.detail?.value as GraphicsQuality);
-  };
-
-  private handleFrameRateCapChange = (e: CustomEvent<{ value: unknown }>) => {
-    this.userSettings.setFrameRateCap(Number(e.detail?.value));
-  };
 
   private handleDisplayModeChange = (e: CustomEvent<{ value: unknown }>) => {
     const value = e.detail?.value;
@@ -1086,1165 +1238,110 @@ export class UserSettingModal extends BaseModal {
       : label;
   }
 
-  @state() private aboutVersion = currentGameVersion();
-  private aboutVersionAsked = false;
+  // ---- Display rows (desktop shell only) ----
+  //
+  // The shell owns window mode and monitor choice; these rows are a view of
+  // the shell's state, never a second copy of it. They therefore render only
+  // what the shell last reported and never what the player just clicked: the
+  // shell may refuse a patch (an unplugged monitor, a mode it does not know),
+  // and when it does it answers with the state that actually holds.
 
-  private renderAbout() {
-    if (!this.aboutVersionAsked) {
-      this.aboutVersionAsked = true;
-      void desktopVersion().then((shell) => {
-        this.aboutVersion = composeVersionDisplay(currentGameVersion(), shell);
-      });
-    }
-    // Absolute links: the app opens them in the player's browser, and the
-    // offline build has no site of its own to resolve them against.
-    const site = ClientEnv.siteOrigin() ?? "https://territorium.gg";
-    const link = (href: string, label: string) =>
-      html`<a
-        href=${href}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-emerald-300 hover:text-emerald-200 underline decoration-emerald-300/30 transition-colors"
-        >${label}</a
-      >`;
-    const row = (label: string, value: unknown) =>
-      html`<div
-        class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg bg-white/5 border border-white/10"
-      >
-        <span class="text-white/80 text-sm font-medium">${label}</span>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          ${value}
-        </div>
-      </div>`;
-    const langSelector = document.querySelector(
-      "lang-selector",
-    ) as LangSelector | null;
-    return html`
-      ${row(
-        translateText("user_setting.about_language"),
-        html`<button
-          id="about-language"
-          class="px-3 py-1 text-sm font-medium rounded-lg border border-white/10 text-white bg-white/5 hover:bg-white/15 transition-colors"
-          @click=${() => langSelector?.openLanguagePicker()}
-        >
-          ${translateText("user_setting.about_language_change")}
-        </button>`,
-      )}
-      ${row(
-        translateText("user_setting.about_version"),
-        html`<span class="text-white/60" translate="no"
-          >${this.aboutVersion}</span
-        >`,
-      )}
-      ${row(
-        translateText("user_setting.about_legal"),
-        html`${link(
-          `${site}/terms-of-service.html#mentions`,
-          translateText("main.legal_notice"),
-        )}
-        ${link(
-          `${site}/terms-of-service.html`,
-          translateText("main.terms_of_service"),
-        )}
-        ${link(
-          `${site}/privacy-policy.html`,
-          translateText("main.privacy_policy"),
-        )}`,
-      )}
-      ${row(
-        translateText("user_setting.about_license"),
-        html`<span class="text-white/60"
-            >${translateText("game_starting_modal.code_license")}</span
-          >
-          ${link(
-            "https://github.com/BroussenDev/Territorium",
-            translateText("user_setting.about_source"),
-          )}
-          ${link(
-            "https://github.com/BroussenDev/Territorium/blob/main/CREDITS.md",
-            translateText("game_starting_modal.credits"),
-          )}`,
-      )}
-      <p class="px-1 pt-1 text-xs text-white/40">
-        ${translateText("main.based_on_openfront")} · ${OPENFRONT_NOTICE}
-      </p>
-    `;
-  }
-
-  private renderDisplaySettings() {
+  renderDisplayNotes(): TemplateResult | null {
+    if (!this.displayBridgeAvailable()) return null;
     const snapshot = this.display;
     // F11 is the shell's own escape hatch from a window with no title bar,
-    // and it is worth saying so on a tab whose Borderless option removes that
-    // title bar. Suppressed on macOS, where F11 is bound to Mission Control's
-    // Show Desktop by default and frequently never reaches the window — a
-    // hint that names a key that does nothing is worse than no hint.
+    // and it is worth saying so next to Borderless, which removes that title
+    // bar. Suppressed on macOS, where F11 is bound to Mission Control's Show
+    // Desktop by default and frequently never reaches the window — a hint
+    // that names a key that does nothing is worse than no hint.
     const f11Hint = Platform.isMac
       ? null
       : html`
           <div
             id="display-f11-hint"
-            class="flex items-center gap-2 px-3 py-2 mb-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300/70 text-xs"
+            class="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300/70 text-xs"
           >
             ${translateText("user_setting.display_f11_hint")}
           </div>
         `;
+    // Rendered as its own note rather than as an extra option inside the
+    // picker: losing the remembered monitor usually drops the count to one,
+    // which hides the picker — and with it the only explanation of why the
+    // game is suddenly on the other display.
+    const missingNote =
+      snapshot !== null && !snapshot.preferredDisplayPresent
+        ? html`
+            <div
+              id="display-missing-note"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-200/80 text-xs"
+            >
+              ${translateText("user_setting.display_missing")}
+            </div>
+          `
+        : null;
+    if (f11Hint === null && missingNote === null) return null;
+    return html`${f11Hint} ${missingNote}`;
+  }
 
+  renderDisplayMode(): TemplateResult | null {
+    const snapshot = this.display;
     // Before the first snapshot arrives there is nothing truthful to select,
-    // so the controls are withheld rather than rendered empty. The hint is
-    // true either way -- it does not read the snapshot.
-    if (snapshot === null) return html`${f11Hint}`;
-
-    const displays = snapshot.displays;
-    const selectedId = selectedDisplayId(snapshot);
-    const uiScale = snapshot.prefs.uiScale;
-
-    // Rendered as its own row rather than as the spec's extra option inside
-    // the picker: losing the remembered monitor usually drops the count to
-    // one, which hides the picker — and with it the only explanation of why
-    // the game is suddenly on the other display.
-    const missingNote = snapshot.preferredDisplayPresent
-      ? null
-      : html`
-          <div
-            id="display-missing-note"
-            class="flex items-center gap-2 px-3 py-2 mb-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-200/80 text-xs"
-          >
-            ${translateText("user_setting.display_missing")}
-          </div>
-        `;
-
-    return html`
-      ${f11Hint} ${missingNote}
-
-      <setting-select
-        id="display-mode-select"
-        label=${translateText("user_setting.display_mode_label")}
-        description=${translateText("user_setting.display_mode_desc")}
-        .value=${snapshot.prefs.mode}
-        ?disabled=${this.displayBusy}
-        .options=${[
-          {
-            value: "windowed",
-            label: translateText("user_setting.display_mode_windowed"),
-          },
-          {
-            value: "borderless",
-            label: translateText("user_setting.display_mode_borderless"),
-          },
-        ]}
-        @change=${this.handleDisplayModeChange}
-      ></setting-select>
-
-      ${uiScale === undefined
-        ? null
-        : html`
-            <setting-select
-              id="display-ui-scale-select"
-              label=${translateText("user_setting.display_ui_scale_label")}
-              description=${translateText("user_setting.display_ui_scale_desc")}
-              .value=${String(uiScale)}
-              ?disabled=${this.displayBusy}
-              .options=${uiScaleOptions(uiScale).map((scale) => ({
-                value: scale,
-                label: translateText("user_setting.display_ui_scale_option", {
-                  scale,
-                }),
-              }))}
-              @change=${this.handleUiScaleChange}
-            ></setting-select>
-          `}
-      ${displays.length > 1
-        ? html`
-            <setting-select
-              id="display-monitor-select"
-              label=${translateText("user_setting.display_monitor_label")}
-              description=${translateText("user_setting.display_monitor_desc")}
-              .value=${String(selectedId)}
-              ?disabled=${this.displayBusy}
-              .options=${displays.map((d, i) => ({
-                value: d.id,
-                label: this.displayOptionLabel(d, i),
-              }))}
-              @change=${this.handleDisplayMonitorChange}
-            ></setting-select>
-          `
-        : null}
-    `;
+    // so the controls are withheld rather than rendered empty.
+    if (snapshot === null) return null;
+    return html`<setting-select
+      id="display-mode-select"
+      label=${translateText("user_setting.display_mode_label")}
+      description=${translateText("user_setting.display_mode_desc")}
+      .value=${snapshot.prefs.mode}
+      ?disabled=${this.displayBusy}
+      .options=${[
+        {
+          value: "windowed",
+          label: translateText("user_setting.display_mode_windowed"),
+        },
+        {
+          value: "borderless",
+          label: translateText("user_setting.display_mode_borderless"),
+        },
+      ]}
+      @change=${this.handleDisplayModeChange}
+    ></setting-select>`;
   }
 
-  private renderKeybindSettings() {
-    return html`
-      <div
-        class="flex items-center gap-2 px-3 py-2 mb-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300/70 text-xs"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-3.5 w-3.5 shrink-0 opacity-70"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
-        ${translateText("user_setting.keybinds_hint")}
-      </div>
-
-      <h2
-        class="text-emerald-200 text-xl font-bold mt-4 mb-3 border-b border-white/10 pb-2"
-      >
-        ${translateText("user_setting.view_options")}
-      </h2>
-
-      <setting-keybind
-        action="toggleView"
-        label=${translateText("user_setting.toggle_view")}
-        description=${translateText("user_setting.toggle_view_desc")}
-        defaultKey=${this.defaultKeybinds.toggleView}
-        .value=${this.getKeyValue("toggleView")}
-        .display=${this.getKeyChar("toggleView")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="coordinateGrid"
-        label=${translateText("user_setting.coordinate_grid_label")}
-        description=${translateText("user_setting.coordinate_grid_desc")}
-        defaultKey=${this.defaultKeybinds.coordinateGrid}
-        .value=${this.getKeyValue("coordinateGrid")}
-        .display=${this.getKeyChar("coordinateGrid")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="altKey"
-        label=${translateText("user_setting.graphics_refresh_modifier")}
-        description=${translateText(
-          "user_setting.graphics_refresh_modifier_desc",
-          { key: this.getKeyChar("resetGfx").toUpperCase() },
-        )}
-        .defaultKey=${this.defaultKeybinds.altKey}
-        .value=${this.getKeyValue("altKey")}
-        .display=${this.getKeyChar("altKey")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="resetGfx"
-        label=${translateText("help_modal.action_reset_gfx")}
-        description=${translateText("user_setting.reset_gfx_desc")}
-        .defaultKey=${this.defaultKeybinds.resetGfx}
-        .value=${this.getKeyValue("resetGfx")}
-        .display=${this.getKeyChar("resetGfx")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <h2
-        class="text-emerald-200 text-xl font-bold mt-8 mb-3 border-b border-white/10 pb-2"
-      >
-        ${translateText("user_setting.build_controls")}
-      </h2>
-
-      <setting-keybind
-        action="buildCity"
-        label=${translateText("user_setting.build_city")}
-        description=${translateText("user_setting.build_city_desc")}
-        defaultKey=${this.defaultKeybinds.buildCity}
-        .value=${this.getKeyValue("buildCity")}
-        .display=${this.getKeyChar("buildCity")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildFactory"
-        label=${translateText("user_setting.build_factory")}
-        description=${translateText("user_setting.build_factory_desc")}
-        defaultKey=${this.defaultKeybinds.buildFactory}
-        .value=${this.getKeyValue("buildFactory")}
-        .display=${this.getKeyChar("buildFactory")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildPort"
-        label=${translateText("user_setting.build_port")}
-        description=${translateText("user_setting.build_port_desc")}
-        defaultKey=${this.defaultKeybinds.buildPort}
-        .value=${this.getKeyValue("buildPort")}
-        .display=${this.getKeyChar("buildPort")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildDefensePost"
-        label=${translateText("user_setting.build_defense_post")}
-        description=${translateText("user_setting.build_defense_post_desc")}
-        defaultKey=${this.defaultKeybinds.buildDefensePost}
-        .value=${this.getKeyValue("buildDefensePost")}
-        .display=${this.getKeyChar("buildDefensePost")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildMissileSilo"
-        label=${translateText("user_setting.build_missile_silo")}
-        description=${translateText("user_setting.build_missile_silo_desc")}
-        defaultKey=${this.defaultKeybinds.buildMissileSilo}
-        .value=${this.getKeyValue("buildMissileSilo")}
-        .display=${this.getKeyChar("buildMissileSilo")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildSamLauncher"
-        label=${translateText("user_setting.build_sam_launcher")}
-        description=${translateText("user_setting.build_sam_launcher_desc")}
-        defaultKey=${this.defaultKeybinds.buildSamLauncher}
-        .value=${this.getKeyValue("buildSamLauncher")}
-        .display=${this.getKeyChar("buildSamLauncher")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildRadar"
-        label=${translateText("user_setting.build_radar")}
-        description=${translateText("user_setting.build_radar_desc")}
-        defaultKey=${this.defaultKeybinds.buildRadar}
-        .value=${this.getKeyValue("buildRadar")}
-        .display=${this.getKeyChar("buildRadar")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildWarship"
-        label=${translateText("user_setting.build_warship")}
-        description=${translateText("user_setting.build_warship_desc")}
-        defaultKey=${this.defaultKeybinds.buildWarship}
-        .value=${this.getKeyValue("buildWarship")}
-        .display=${this.getKeyChar("buildWarship")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildAtomBomb"
-        label=${translateText("user_setting.build_atom_bomb")}
-        description=${translateText("user_setting.build_atom_bomb_desc")}
-        defaultKey=${this.defaultKeybinds.buildAtomBomb}
-        .value=${this.getKeyValue("buildAtomBomb")}
-        .display=${this.getKeyChar("buildAtomBomb")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildHydrogenBomb"
-        label=${translateText("user_setting.build_hydrogen_bomb")}
-        description=${translateText("user_setting.build_hydrogen_bomb_desc")}
-        defaultKey=${this.defaultKeybinds.buildHydrogenBomb}
-        .value=${this.getKeyValue("buildHydrogenBomb")}
-        .display=${this.getKeyChar("buildHydrogenBomb")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildEmpBomb"
-        label=${translateText("user_setting.build_emp_bomb")}
-        description=${translateText("user_setting.build_emp_bomb_desc")}
-        defaultKey=${this.defaultKeybinds.buildEmpBomb}
-        .value=${this.getKeyValue("buildEmpBomb")}
-        .display=${this.getKeyChar("buildEmpBomb")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="buildMIRV"
-        label=${translateText("user_setting.build_mirv")}
-        description=${translateText("user_setting.build_mirv_desc")}
-        defaultKey=${this.defaultKeybinds.buildMIRV}
-        .value=${this.getKeyValue("buildMIRV")}
-        .display=${this.getKeyChar("buildMIRV")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <h2
-        class="text-emerald-200 text-xl font-bold mt-8 mb-3 border-b border-white/10 pb-2"
-      >
-        ${translateText("user_setting.menu_shortcuts")}
-      </h2>
-
-      <setting-keybind
-        action="buildMenuModifier"
-        label=${translateText("user_setting.build_menu_modifier")}
-        description=${translateText("user_setting.build_menu_modifier_desc")}
-        .defaultKey=${this.defaultKeybinds.buildMenuModifier}
-        .value=${this.getKeyValue("buildMenuModifier")}
-        .display=${this.getKeyChar("buildMenuModifier")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="emojiMenuModifier"
-        label=${translateText("user_setting.emoji_menu_modifier")}
-        description=${translateText("user_setting.emoji_menu_modifier_desc")}
-        .defaultKey=${this.defaultKeybinds.emojiMenuModifier}
-        .value=${this.getKeyValue("emojiMenuModifier")}
-        .display=${this.getKeyChar("emojiMenuModifier")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="boxSelectWarships"
-        label=${translateText("user_setting.box_select_warships")}
-        description=${translateText("user_setting.box_select_warships_desc")}
-        .defaultKey=${this.defaultKeybinds.boxSelectWarships}
-        .value=${this.getKeyValue("boxSelectWarships")}
-        .display=${this.getKeyChar("boxSelectWarships")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="selectAllWarships"
-        label=${translateText("user_setting.select_all_warships")}
-        description=${translateText("user_setting.select_all_warships_desc")}
-        .defaultKey=${this.defaultKeybinds.selectAllWarships}
-        .value=${this.getKeyValue("selectAllWarships")}
-        .display=${this.getKeyChar("selectAllWarships")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="pauseGame"
-        label=${translateText("user_setting.pause_game")}
-        description=${translateText("user_setting.pause_game_desc")}
-        .defaultKey=${this.defaultKeybinds.pauseGame}
-        .value=${this.getKeyValue("pauseGame")}
-        .display=${this.getKeyChar("pauseGame")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="gameMenu"
-        label=${translateText("user_setting.game_menu_key")}
-        description=${translateText("user_setting.game_menu_key_desc")}
-        .defaultKey=${this.defaultKeybinds.gameMenu}
-        .value=${this.getKeyValue("gameMenu")}
-        .display=${this.getKeyChar("gameMenu")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="gameSpeedUp"
-        label=${translateText("user_setting.game_speed_up")}
-        description=${translateText("user_setting.game_speed_up_desc")}
-        .defaultKey=${this.defaultKeybinds.gameSpeedUp}
-        .value=${this.getKeyValue("gameSpeedUp")}
-        .display=${this.getKeyChar("gameSpeedUp")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="gameSpeedDown"
-        label=${translateText("user_setting.game_speed_down")}
-        description=${translateText("user_setting.game_speed_down_desc")}
-        .defaultKey=${this.defaultKeybinds.gameSpeedDown}
-        .value=${this.getKeyValue("gameSpeedDown")}
-        .display=${this.getKeyChar("gameSpeedDown")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <h2
-        class="text-emerald-200 text-xl font-bold mt-8 mb-3 border-b border-white/10 pb-2"
-      >
-        ${translateText("user_setting.attack_ratio_controls")}
-      </h2>
-
-      <setting-keybind
-        action="attackRatioDown"
-        label=${translateText("user_setting.attack_ratio_down")}
-        description=${translateText("user_setting.attack_ratio_down_desc", {
-          amount: this.userSettings.attackRatioIncrement(),
-        })}
-        defaultKey=${this.defaultKeybinds.attackRatioDown}
-        .value=${this.getKeyValue("attackRatioDown")}
-        .display=${this.getKeyChar("attackRatioDown")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="attackRatioUp"
-        label=${translateText("user_setting.attack_ratio_up")}
-        description=${translateText("user_setting.attack_ratio_up_desc", {
-          amount: this.userSettings.attackRatioIncrement(),
-        })}
-        defaultKey=${this.defaultKeybinds.attackRatioUp}
-        .value=${this.getKeyValue("attackRatioUp")}
-        .display=${this.getKeyChar("attackRatioUp")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <h2
-        class="text-emerald-200 text-xl font-bold mt-8 mb-3 border-b border-white/10 pb-2"
-      >
-        ${translateText("user_setting.attack_keybinds")}
-      </h2>
-
-      <setting-keybind
-        action="boatAttack"
-        label=${translateText("user_setting.boat_attack")}
-        description=${translateText("user_setting.boat_attack_desc")}
-        defaultKey=${this.defaultKeybinds.boatAttack}
-        .value=${this.getKeyValue("boatAttack")}
-        .display=${this.getKeyChar("boatAttack")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="groundAttack"
-        label=${translateText("user_setting.ground_attack")}
-        description=${translateText("user_setting.ground_attack_desc")}
-        defaultKey=${this.defaultKeybinds.groundAttack}
-        .value=${this.getKeyValue("groundAttack")}
-        .display=${this.getKeyChar("groundAttack")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="retaliateAttack"
-        label=${translateText("user_setting.retaliate_attack")}
-        description=${translateText("user_setting.retaliate_attack_desc")}
-        defaultKey=${this.defaultKeybinds.retaliateAttack}
-        .value=${this.getKeyValue("retaliateAttack")}
-        .display=${this.getKeyChar("retaliateAttack")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="swapDirection"
-        label=${translateText("user_setting.swap_direction")}
-        description=${translateText("user_setting.swap_direction_desc")}
-        .defaultKey=${this.defaultKeybinds.swapDirection}
-        .value=${this.getKeyValue("swapDirection")}
-        .display=${this.getKeyChar("swapDirection")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <h2
-        class="text-emerald-200 text-xl font-bold mt-8 mb-3 border-b border-white/10 pb-2"
-      >
-        ${translateText("user_setting.ally_keybinds")}
-      </h2>
-
-      <setting-keybind
-        action="requestAlliance"
-        label=${translateText("user_setting.request_alliance")}
-        description=${translateText("user_setting.request_alliance_desc")}
-        defaultKey=${this.defaultKeybinds.requestAlliance}
-        .value=${this.getKeyValue("requestAlliance")}
-        .display=${this.getKeyChar("requestAlliance")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="breakAlliance"
-        label=${translateText("user_setting.break_alliance")}
-        description=${translateText("user_setting.break_alliance_desc")}
-        defaultKey=${this.defaultKeybinds.breakAlliance}
-        .value=${this.getKeyValue("breakAlliance")}
-        .display=${this.getKeyChar("breakAlliance")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="targetPlayer"
-        label=${translateText("user_setting.target_player")}
-        description=${translateText("user_setting.target_player_desc")}
-        defaultKey=${this.defaultKeybinds.targetPlayer}
-        .value=${this.getKeyValue("targetPlayer")}
-        .display=${this.getKeyChar("targetPlayer")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="emojiMenu"
-        label=${translateText("user_setting.emoji_menu")}
-        description=${translateText("user_setting.emoji_menu_desc")}
-        defaultKey=${this.defaultKeybinds.emojiMenu}
-        .value=${this.getKeyValue("emojiMenu")}
-        .display=${this.getKeyChar("emojiMenu")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="quickChat"
-        label=${translateText("user_setting.quick_chat")}
-        description=${translateText("user_setting.quick_chat_desc")}
-        defaultKey=${this.defaultKeybinds.quickChat}
-        .value=${this.getKeyValue("quickChat")}
-        .display=${this.getKeyChar("quickChat")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <h2
-        class="text-emerald-200 text-xl font-bold mt-8 mb-3 border-b border-white/10 pb-2"
-      >
-        ${translateText("user_setting.zoom_controls")}
-      </h2>
-
-      <setting-keybind
-        action="zoomOut"
-        label=${translateText("user_setting.zoom_out")}
-        description=${translateText("user_setting.zoom_out_desc")}
-        defaultKey=${this.defaultKeybinds.zoomOut}
-        .value=${this.getKeyValue("zoomOut")}
-        .display=${this.getKeyChar("zoomOut")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="zoomIn"
-        label=${translateText("user_setting.zoom_in")}
-        description=${translateText("user_setting.zoom_in_desc")}
-        defaultKey=${this.defaultKeybinds.zoomIn}
-        .value=${this.getKeyValue("zoomIn")}
-        .display=${this.getKeyChar("zoomIn")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <h2
-        class="text-emerald-200 text-xl font-bold mt-8 mb-3 border-b border-white/10 pb-2"
-      >
-        ${translateText("user_setting.camera_movement")}
-      </h2>
-
-      <setting-keybind
-        action="centerCamera"
-        label=${translateText("user_setting.center_camera")}
-        description=${translateText("user_setting.center_camera_desc")}
-        defaultKey=${this.defaultKeybinds.centerCamera}
-        .value=${this.getKeyValue("centerCamera")}
-        .display=${this.getKeyChar("centerCamera")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="moveUp"
-        label=${translateText("user_setting.move_up")}
-        description=${translateText("user_setting.move_up_desc")}
-        defaultKey=${this.defaultKeybinds.moveUp}
-        .value=${this.getKeyValue("moveUp")}
-        .display=${this.getKeyChar("moveUp")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="moveLeft"
-        label=${translateText("user_setting.move_left")}
-        description=${translateText("user_setting.move_left_desc")}
-        defaultKey=${this.defaultKeybinds.moveLeft}
-        .value=${this.getKeyValue("moveLeft")}
-        .display=${this.getKeyChar("moveLeft")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="moveDown"
-        label=${translateText("user_setting.move_down")}
-        description=${translateText("user_setting.move_down_desc")}
-        defaultKey=${this.defaultKeybinds.moveDown}
-        .value=${this.getKeyValue("moveDown")}
-        .display=${this.getKeyChar("moveDown")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-
-      <setting-keybind
-        action="moveRight"
-        label=${translateText("user_setting.move_right")}
-        description=${translateText("user_setting.move_right_desc")}
-        defaultKey=${this.defaultKeybinds.moveRight}
-        .value=${this.getKeyValue("moveRight")}
-        .display=${this.getKeyChar("moveRight")}
-        @change=${this.handleKeybindChange}
-      ></setting-keybind>
-    `;
+  renderDisplayUiScale(): TemplateResult | null {
+    const uiScale = this.display?.prefs.uiScale;
+    if (uiScale === undefined) return null;
+    return html`<setting-select
+      id="display-ui-scale-select"
+      label=${translateText("user_setting.display_ui_scale_label")}
+      description=${translateText("user_setting.display_ui_scale_desc")}
+      .value=${String(uiScale)}
+      ?disabled=${this.displayBusy}
+      .options=${uiScaleOptions(uiScale).map((scale) => ({
+        value: scale,
+        label: translateText("user_setting.display_ui_scale_option", {
+          scale,
+        }),
+      }))}
+      @change=${this.handleUiScaleChange}
+    ></setting-select>`;
   }
 
-  /**
-   * Purely visual switches — how the map and HUD are drawn. Anything that
-   * changes how the game is played, or what the game tells you, belongs in
-   * renderGameplaySettings() instead.
-   */
-  private renderGraphicsSettings() {
-    return html`
-      <!-- ⚙️ Graphics quality -->
-      <setting-select
-        id="graphics-quality-select"
-        label=${translateText("user_setting.graphics_quality_label")}
-        description=${translateText("user_setting.graphics_quality_desc")}
-        .value=${this.userSettings.graphicsQuality()}
-        .options=${GRAPHICS_QUALITIES.map((quality) => ({
-          value: quality,
-          label: translateText(`user_setting.graphics_quality_${quality}`),
-        }))}
-        @change=${this.handleGraphicsQualityChange}
-      ></setting-select>
-
-      <!-- 🧪 Performance test -->
-      <div
-        class="flex flex-col w-full p-4 bg-white/5 border border-white/10 rounded-xl gap-3"
-        data-graphics-test-row
-      >
-        <div class="flex items-center gap-4">
-          <div class="flex flex-col min-w-0 flex-1">
-            <div class="text-white font-bold text-base block mb-1">
-              ${translateText("graphics_check.settings_label")}
-            </div>
-            <div class="text-white/50 text-sm leading-snug">
-              ${translateText("graphics_check.settings_desc")}
-            </div>
-          </div>
-          ${this.graphicsCheckOpen
-            ? null
-            : html`<button
-                type="button"
-                data-graphics-test-open
-                class="shrink-0 rounded-md bg-emerald-500 px-4 py-2 text-sm font-bold text-emerald-950 transition-colors hover:bg-emerald-400"
-                @click=${() => (this.graphicsCheckOpen = true)}
-              >
-                ${translateText("graphics_check.run")}
-              </button>`}
-        </div>
-        ${this.graphicsCheckOpen
-          ? html`<graphics-check
-              autostart
-              @quality-change=${() => this.requestUpdate()}
-            ></graphics-check>`
-          : null}
-      </div>
-
-      <!-- 🎨 Graphics preset -->
-      <div
-        class="flex flex-col w-full p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all gap-3"
-      >
-        <div class="flex flex-col min-w-0">
-          <div class="text-white font-bold text-base block mb-1">
-            ${translateText("user_setting.graphics_preset_label")}
-          </div>
-          <div class="text-white/50 text-sm leading-snug">
-            ${translateText("user_setting.graphics_preset_desc")}
-          </div>
-        </div>
-        <graphics-preset-selector></graphics-preset-selector>
-      </div>
-
-      <!-- 💾 Save / share the whole configuration. Top level, not inside
-           Advanced: a player who never expands the fold should still find it. -->
-      <graphics-preset-tools></graphics-preset-tools>
-
-      <!-- 😊 Emojis -->
-      <setting-toggle
-        label="${translateText("user_setting.emojis_label")}"
-        description="${translateText("user_setting.emojis_desc")}"
-        id="emoji-toggle"
-        .checked=${this.userSettings.emojis()}
-        @change=${this.toggleEmojis}
-      ></setting-toggle>
-
-      <!-- 💬 In-game chat -->
-      <setting-toggle
-        label="${translateText("user_setting.game_chat_label")}"
-        description="${translateText("user_setting.game_chat_desc")}"
-        id="game-chat-toggle"
-        .checked=${this.userSettings.gameChat()}
-        @change=${this.toggleGameChat}
-      ></setting-toggle>
-
-      <!-- 🎞️ Frame-rate cap -->
-      <setting-select
-        id="frame-rate-cap-select"
-        label=${translateText("user_setting.frame_rate_cap_label")}
-        description=${translateText("user_setting.frame_rate_cap_desc")}
-        .value=${String(this.userSettings.frameRateCap())}
-        .options=${FRAME_RATE_CAPS.map((cap) => ({
-          value: String(cap),
-          label:
-            cap === 0
-              ? translateText("user_setting.frame_rate_cap_display")
-              : translateText("user_setting.frame_rate_cap_fps", {
-                  fps: cap,
-                }),
-        }))}
-        @change=${this.handleFrameRateCapChange}
-      ></setting-select>
-
-      <!-- 🔋 Power saving -->
-      <setting-toggle
-        label="${translateText("user_setting.power_saving_label")}"
-        description="${translateText("user_setting.power_saving_desc")}"
-        id="power-saving-toggle"
-        .checked=${this.userSettings.powerSaving()}
-        @change=${this.togglePowerSaving}
-      ></setting-toggle>
-
-      <!-- 📱 Performance Overlay -->
-      <setting-toggle
-        label="${translateText("user_setting.performance_overlay_label")}"
-        description="${translateText("user_setting.performance_overlay_desc")}"
-        id="performance-overlay-toggle"
-        .checked=${this.userSettings.performanceOverlay()}
-        @change=${this.togglePerformanceOverlay}
-      ></setting-toggle>
-
-      <!-- Accessibility: reduce motion and flashes, high contrast -->
-      <setting-toggle
-        label="${translateText("user_setting.reduce_motion_label")}"
-        description="${translateText("user_setting.reduce_motion_desc")}"
-        id="reduce-motion-toggle"
-        .checked=${this.userSettings.reduceMotion()}
-        @change=${this.toggleReduceMotion}
-      ></setting-toggle>
-
-      <setting-toggle
-        label="${translateText("user_setting.high_contrast_label")}"
-        description="${translateText("user_setting.high_contrast_desc")}"
-        id="high-contrast-toggle"
-        .checked=${this.userSettings.highContrast()}
-        @change=${this.toggleHighContrast}
-      ></setting-toggle>
-
-      <!-- 🔧 Advanced -->
-      <setting-toggle
-        label="${translateText("graphics_setting.advanced_label")}"
-        description="${translateText("graphics_setting.advanced_desc")}"
-        id="graphics-advanced-toggle"
-        .checked=${this.graphicsAdvancedOpen}
-        @change=${this.toggleGraphicsAdvanced}
-      ></setting-toggle>
-
-      ${this.graphicsAdvancedOpen
-        ? html`<graphics-advanced-settings></graphics-advanced-settings>`
-        : nothing}
-    `;
-  }
-
-  private renderGameplaySettings() {
-    return html`
-      <!-- 🚨 Alert frame -->
-      <setting-toggle
-        label="${translateText("user_setting.alert_frame_label")}"
-        description="${translateText("user_setting.alert_frame_desc")}"
-        id="alert-frame-toggle"
-        .checked=${this.userSettings.alertFrame()}
-        @change=${this.toggleAlertFrame}
-      ></setting-toggle>
-
-      <setting-toggle
-        label="${translateText("user_setting.attack_preview_label")}"
-        description="${translateText("user_setting.attack_preview_desc")}"
-        id="attack-preview-toggle"
-        .checked=${this.userSettings.attackPreview()}
-        @change=${() => this.userSettings.toggleAttackPreview()}
-      ></setting-toggle>
-
-      <!-- 💰 Cursor Price Pill -->
-      <setting-toggle
-        label="${translateText("user_setting.cursor_cost_label_label")}"
-        description="${translateText("user_setting.cursor_cost_label_desc")}"
-        id="cursor_cost_label-toggle"
-        .checked=${this.userSettings.cursorCostLabel()}
-        @change=${this.toggleCursorCostLabel}
-      ></setting-toggle>
-
-      <!-- 🖱️ Left Click Menu -->
-      <setting-toggle
-        label="${translateText("user_setting.left_click_label")}"
-        description="${translateText("user_setting.left_click_desc")}"
-        id="left-click-toggle"
-        .checked=${this.userSettings.leftClickOpensMenu()}
-        @change=${this.toggleLeftClickOpensMenu}
-      ></setting-toggle>
-
-      <!-- 🙈 Anonymous Names -->
-      <setting-toggle
-        label="${translateText("user_setting.anonymous_names_label")}"
-        description="${translateText("user_setting.anonymous_names_desc")}"
-        id="anonymous-names-toggle"
-        .checked=${this.userSettings.anonymousNames()}
-        @change=${this.toggleAnonymousNames}
-      ></setting-toggle>
-
-      <!-- 👁️ Hidden Lobby IDs -->
-      <setting-toggle
-        label="${translateText("user_setting.lobby_id_visibility_label")}"
-        description="${translateText("user_setting.lobby_id_visibility_desc")}"
-        id="lobby-id-visibility-toggle"
-        .checked=${!this.userSettings.lobbyIdVisibility()}
-        @change=${this.toggleLobbyIdVisibility}
-      ></setting-toggle>
-
-      ${canHandOffToSteam()
-        ? html`<setting-toggle
-            label="${translateText("user_setting.steam_lobby_links_label")}"
-            description="${translateText(
-              "user_setting.steam_lobby_links_desc",
-            )}"
-            id="steam-lobby-links-toggle"
-            .checked=${this.userSettings.steamLobbyLinks() === "steam"}
-            @change=${this.toggleSteamLobbyLinks}
-          ></setting-toggle>`
-        : null}
-
-      <!-- 🔍 Go to player -->
-      <setting-toggle
-        label="${translateText("user_setting.go_to_player_label")}"
-        description="${translateText("user_setting.go_to_player_desc")}"
-        id="go-to-player-toggle"
-        .checked=${this.userSettings.goToPlayer()}
-        @change=${this.toggleGoToPlayer}
-      ></setting-toggle>
-
-      <!-- Help messages (moved here from the in-game menu) -->
-      <setting-toggle
-        label="${translateText("user_setting.help_messages_label")}"
-        description="${translateText("user_setting.help_messages_desc")}"
-        id="help-messages-toggle"
-        .checked=${this.userSettings.helpMessages()}
-        @change=${this.toggleHelpMessages}
-      ></setting-toggle>
-
-      <!-- In-game tips for new players (GameTips) -->
-      <setting-toggle
-        label="${translateText("user_setting.game_tips_label")}"
-        description="${translateText("user_setting.game_tips_desc")}"
-        id="game-tips-toggle"
-        .checked=${this.userSettings.gameTips()}
-        @change=${() => this.userSettings.toggleGameTips()}
-      ></setting-toggle>
-
-      <!-- "Moments forts": commentator banners (HighlightBanner) -->
-      <setting-toggle
-        label="${translateText("user_setting.highlights_label")}"
-        description="${translateText("user_setting.highlights_desc")}"
-        id="highlights-toggle"
-        .checked=${this.userSettings.highlights()}
-        @change=${() => this.userSettings.toggleHighlights()}
-      ></setting-toggle>
-
-      <!-- Attacking troops overlay (moved here from the in-game menu) -->
-      <setting-toggle
-        label="${translateText("user_setting.attacking_troops_overlay_label")}"
-        description="${translateText(
-          "user_setting.attacking_troops_overlay_desc",
-        )}"
-        id="attacking-troops-overlay-toggle"
-        .checked=${this.userSettings.attackingTroopsOverlay()}
-        @change=${this.toggleAttackingTroopsOverlay}
-      ></setting-toggle>
-
-      <!-- Map objective names -->
-      <setting-toggle
-        label="${translateText("user_setting.objective_labels_label")}"
-        description="${translateText("user_setting.objective_labels_desc")}"
-        id="objective-labels-toggle"
-        .checked=${this.userSettings.objectiveLabels()}
-        @change=${this.toggleObjectiveLabels}
-      ></setting-toggle>
-
-      <!-- ⚔️ Attack Ratio -->
-      <setting-slider
-        label="${translateText("user_setting.attack_ratio_label")}"
-        description="${translateText("user_setting.attack_ratio_desc")}"
-        id="attack-ratio-slider"
-        min="1"
-        max="100"
-        .value=${Math.round(this.currentAttackRatio() * 100)}
-        @change=${this.sliderAttackRatio}
-      ></setting-slider>
-
-      <!-- ⚔️ Attack Ratio Increment -->
-      <setting-select
-        label=${translateText("user_setting.attack_ratio_increment_label")}
-        description=${translateText("user_setting.attack_ratio_increment_desc")}
-        .options=${[
-          { value: 1, label: "1%" },
-          { value: 2, label: "2%" },
-          { value: 5, label: "5%" },
-          { value: 10, label: "10%" },
-          { value: 20, label: "20%" },
-        ]}
-        .value=${String(this.userSettings.attackRatioIncrement())}
-        @change=${this.changeAttackRatioIncrement}
-      ></setting-select>
-
-      <!-- 🎮 Controller -->
-      <div
-        class="px-1 pt-2 text-xs font-bold uppercase tracking-wider text-white/50"
-      >
-        ${translateText("user_setting.controller_title")}
-      </div>
-      <setting-toggle
-        label="${translateText("user_setting.controller_enabled")}"
-        description="${translateText("user_setting.controller_enabled_desc")}"
-        id="controller-enabled-toggle"
-        .checked=${this.userSettings.gamepadEnabled()}
-        @change=${() => {
-          this.userSettings.setGamepadEnabled(
-            !this.userSettings.gamepadEnabled(),
-          );
-          this.requestUpdate();
-        }}
-      ></setting-toggle>
-      <setting-slider
-        label="${translateText("user_setting.controller_cursor_speed")}"
-        description="${translateText(
-          "user_setting.controller_cursor_speed_desc",
-        )}"
-        id="controller-cursor-speed-slider"
-        min="40"
-        max="250"
-        step="5"
-        .value=${Math.round(this.userSettings.gamepadCursorSpeed() * 100)}
-        @change=${(e: CustomEvent<{ value: number }>) => {
-          const value = e.detail?.value;
-          if (typeof value !== "number") return;
-          this.userSettings.setGamepadCursorSpeed(value / 100);
-        }}
-      ></setting-slider>
-      <setting-slider
-        label="${translateText("user_setting.controller_dead_zone")}"
-        description="${translateText("user_setting.controller_dead_zone_desc")}"
-        id="controller-dead-zone-slider"
-        min="5"
-        max="40"
-        .value=${Math.round(this.userSettings.gamepadDeadZone() * 100)}
-        @change=${(e: CustomEvent<{ value: number }>) => {
-          const value = e.detail?.value;
-          if (typeof value !== "number") return;
-          this.userSettings.setGamepadDeadZone(value / 100);
-        }}
-      ></setting-slider>
-      <setting-select
-        label="${translateText("user_setting.controller_button_icons")}"
-        description="${translateText(
-          "user_setting.controller_button_icons_desc",
-        )}"
-        id="controller-button-icons-select"
-        .options=${[
-          {
-            value: "auto",
-            label: translateText("user_setting.controller_icons_auto"),
-          },
-          {
-            value: "xbox",
-            label: translateText("user_setting.controller_icons_xbox"),
-          },
-          {
-            value: "playstation",
-            label: translateText("user_setting.controller_icons_playstation"),
-          },
-        ]}
-        .value=${this.userSettings.gamepadButtonIcons()}
-        @change=${(e: CustomEvent<{ value: string }>) => {
-          const value = e.detail?.value;
-          if (value !== "auto" && value !== "xbox" && value !== "playstation") {
-            return;
-          }
-          this.userSettings.setGamepadButtonIcons(value);
-        }}
-      ></setting-select>
-      <setting-toggle
-        label="${translateText("user_setting.controller_vibration")}"
-        description="${translateText("user_setting.controller_vibration_desc")}"
-        id="controller-vibration-toggle"
-        .checked=${this.userSettings.gamepadVibration()}
-        @change=${() =>
-          this.userSettings.setGamepadVibration(
-            !this.userSettings.gamepadVibration(),
-          )}
-      ></setting-toggle>
-      <div
-        class="flex w-full flex-row items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/5 p-4"
-      >
-        <div class="mr-4 flex min-w-0 flex-1 flex-col">
-          <div class="mb-1 block text-base font-bold text-white">
-            ${translateText("user_setting.controller_setup")}
-          </div>
-          <div class="text-sm leading-snug text-white/50">
-            ${translateText("user_setting.controller_setup_desc")}
-          </div>
-        </div>
-        <button
-          type="button"
-          id="controller-setup-button"
-          class="shrink-0 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/15"
-          @click=${() => openControllerSetup()}
-        >
-          ${translateText("user_setting.controller_setup_run")}
-        </button>
-      </div>
-
-      <setting-slider
-        label="${translateText("user_setting.nuke_alliance_safety_label")}"
-        description="${translateText("user_setting.nuke_alliance_safety_desc")}"
-        min="0"
-        max="30"
-        .value=${this.userSettings.nukeAllianceSafetyDuration()}
-        .formatValue=${(val: number) =>
-          val > 0
-            ? translateText("user_setting.nuke_alliance_safety_duration", {
-                count: val,
-                seconds: (val / 10).toFixed(1),
-              })
-            : translateText("user_setting.off")}
-        @change=${this.sliderNukeAllianceSafetyDuration}
-      ></setting-slider>
-
-      ${this.showEasterEggSettings
-        ? html`
-            <setting-slider
-              label="${translateText(
-                "user_setting.easter_writing_speed_label",
-              )}"
-              description="${translateText(
-                "user_setting.easter_writing_speed_desc",
-              )}"
-              min="0"
-              max="100"
-              value="40"
-              easter="true"
-              @change=${(e: CustomEvent) => {
-                const value = e.detail?.value;
-                if (value !== undefined) {
-                  console.log("Changed:", value);
-                } else {
-                  console.warn("Slider event missing detail.value", e);
-                }
-              }}
-            ></setting-slider>
-
-            <setting-number
-              label="${translateText("user_setting.easter_bug_count_label")}"
-              description="${translateText(
-                "user_setting.easter_bug_count_desc",
-              )}"
-              value="100"
-              min="0"
-              max="1000"
-              easter="true"
-              @change=${(e: CustomEvent) => {
-                const value = e.detail?.value;
-                if (value !== undefined) {
-                  console.log("Changed:", value);
-                } else {
-                  console.warn("Slider event missing detail.value", e);
-                }
-              }}
-            ></setting-number>
-          `
-        : null}
-    `;
+  renderDisplayMonitor(): TemplateResult | null {
+    const snapshot = this.display;
+    if (snapshot === null || snapshot.displays.length <= 1) return null;
+    return html`<setting-select
+      id="display-monitor-select"
+      label=${translateText("user_setting.display_monitor_label")}
+      description=${translateText("user_setting.display_monitor_desc")}
+      .value=${String(selectedDisplayId(snapshot))}
+      ?disabled=${this.displayBusy}
+      .options=${snapshot.displays.map((d, i) => ({
+        value: d.id,
+        label: this.displayOptionLabel(d, i),
+      }))}
+      @change=${this.handleDisplayMonitorChange}
+    ></setting-select>`;
   }
 
   protected onOpen(args?: Record<string, unknown>): void {

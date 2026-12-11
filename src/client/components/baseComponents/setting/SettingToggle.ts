@@ -31,7 +31,7 @@ export class SettingToggle extends LitElement {
 
     return html`
       <label
-        class="flex flex-row items-center justify-between w-full p-4 bg-white/5 border border-white/10 rounded-xl transition-all gap-4 ${this
+        class="flex flex-row items-center justify-between w-full min-h-[72px] p-4 bg-white/5 border border-white/10 rounded-xl transition-all gap-4 ${this
           .disabled
           ? "opacity-50 cursor-not-allowed"
           : "hover:bg-white/10 cursor-pointer"} ${rainbowClass}"

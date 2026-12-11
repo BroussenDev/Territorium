@@ -11,7 +11,7 @@ async function mountGameplayWithEasterEggs(): Promise<TestModal> {
   const el = document.createElement("user-setting") as TestModal;
   document.body.appendChild(el);
   await el.updateComplete;
-  el.open({ tab: "gameplay" });
+  el.open({ tab: "game" });
   (el as any).showEasterEggSettings = true;
   await el.updateComplete;
   return el;

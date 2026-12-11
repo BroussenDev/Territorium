@@ -3,8 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import en from "../../resources/lang/en.json";
 import { modalRouter } from "../../src/client/ModalRouter";
 import type { UIState } from "../../src/client/UIState";
-import "../../src/client/UserSettingModal";
-import type { UserSettingModal } from "../../src/client/UserSettingModal";
+import { UserSettingModal } from "../../src/client/UserSettingModal";
 import { UserSettings } from "../../src/core/game/UserSettings";
 
 type TestModal = UserSettingModal & {
@@ -23,6 +22,7 @@ async function mount(inline: boolean): Promise<TestModal> {
 
 describe("user-setting tabs", () => {
   beforeEach(() => {
+    (UserSettingModal as unknown as { sessionTab: null }).sessionTab = null;
     document.body.innerHTML = "";
     localStorage.clear();
     location.hash = "";
@@ -33,31 +33,36 @@ describe("user-setting tabs", () => {
     });
   });
 
-  it("groups the settings as Gameplay, Graphics, Audio, Discord and Keybinds, in that order", async () => {
+  it("groups the settings as Game, Interface, Graphics, Accessibility, Audio, Controller, Keybinds and Account, in that order", async () => {
     const el = await mount(false);
     expect(el.modalConfig().tabs?.map((t) => t.key)).toEqual([
-      "gameplay",
+      "game",
+      "interface",
       "graphics",
+      "accessibility",
       "audio",
-      "discord",
+      "controller",
       "keybinds",
+      "account",
     ]);
   });
 
-  it("shows the Discord tab in a desktop app that keeps Discord's sign-in in its window, not in an older one", async () => {
+  it("shows the Discord link in a desktop app that keeps Discord's sign-in in its window, not in an older one", async () => {
     const w = window as unknown as { openfrontDesktop?: unknown };
     try {
       w.openfrontDesktop = {};
       const old = await mount(false);
-      expect(old.modalConfig().tabs?.map((t) => t.key)).not.toContain(
-        "discord",
-      );
+      old.open({ tab: "account" });
+      await old.updateComplete;
+      expect(old.querySelector("discord-share-toggle")).toBeNull();
+      // The privacy rows stay: the tab is not only Discord.
+      expect(old.querySelector("#lobby-id-visibility-toggle")).not.toBeNull();
       document.body.innerHTML = "";
       w.openfrontDesktop = { discordLinkInWindow: true };
       const current = await mount(false);
-      expect(current.modalConfig().tabs?.map((t) => t.key)).toContain(
-        "discord",
-      );
+      current.open({ tab: "account" });
+      await current.updateComplete;
+      expect(current.querySelector("discord-share-toggle")).not.toBeNull();
     } finally {
       delete w.openfrontDesktop;
     }
@@ -70,6 +75,7 @@ describe("user-setting tabs", () => {
       expect(strings[`tab_${tab.key}`]).toBeTruthy();
     }
     expect(strings.tab_graphics).toBe("Graphics");
+    expect(strings.tab_game).toBe("Game");
   });
 
   it("opens on the requested tab", async () => {
@@ -79,77 +85,69 @@ describe("user-setting tabs", () => {
     expect(el.activeTab).toBe("audio");
   });
 
-  it("lands an old tab=basic bookmark on Gameplay", async () => {
+  it("lands an old tab=basic bookmark on Game", async () => {
     // BaseModal validates the requested tab against tabs[] and falls back to
     // the first one, so no alias for the retired "basic" key is needed.
     const el = await mount(false);
     el.open({ tab: "basic" });
     await el.updateComplete;
-    expect(el.activeTab).toBe("gameplay");
+    expect(el.activeTab).toBe("game");
   });
 
-  it("shows the toggles that moved out of the in-game menu on Gameplay", async () => {
+  it("shows the toggles that moved out of the in-game menu", async () => {
     const el = await mount(false);
-    el.open({ tab: "gameplay" });
+    el.open({ tab: "game" });
     await el.updateComplete;
     expect(el.querySelector("#help-messages-toggle")).not.toBeNull();
+    el.setActiveTab("interface");
+    await el.updateComplete;
     expect(el.querySelector("#attacking-troops-overlay-toggle")).not.toBeNull();
   });
 
-  // The visual switches live on Graphics and nowhere else. Each selector is
-  // asserted on both tabs, so moving one back to Gameplay fails the second
-  // half of the pair rather than silently passing.
-  const GRAPHICS_CONTROLS = [
-    "graphics-preset-selector",
-    "#emoji-toggle",
-    "#performance-overlay-toggle",
+  // Where each control lives now. Every selector is asserted on its own tab
+  // and absent from the others, so a row that drifts to another tab fails.
+  const PLACEMENT: [string, string][] = [
+    ["#attack-ratio-slider", "game"],
+    ["#left-click-toggle", "game"],
+    ["#cursor_cost_label-toggle", "game"],
+    ["#go-to-player-toggle", "game"],
+    ["#alert-frame-toggle", "game"],
+    ["#help-messages-toggle", "game"],
+    ["#attacking-troops-overlay-toggle", "interface"],
+    ["#emoji-toggle", "interface"],
+    ["#anonymous-names-toggle", "interface"],
+    ["graphics-preset-selector", "graphics"],
+    ["#performance-overlay-toggle", "graphics"],
+    ["#reduce-motion-toggle", "accessibility"],
+    ["#high-contrast-toggle", "accessibility"],
+    ["#controller-enabled-toggle", "controller"],
+    ["#lobby-id-visibility-toggle", "account"],
+  ];
+  const OTHER_TABS = [
+    "game",
+    "interface",
+    "graphics",
+    "accessibility",
+    "controller",
+    "account",
   ];
 
-  // Everything that changes how the game is played, or what the game tells
-  // you, stays on Gameplay.
-  const GAMEPLAY_CONTROLS = [
-    "#alert-frame-toggle",
-    "#cursor_cost_label-toggle",
-    "#left-click-toggle",
-    "#anonymous-names-toggle",
-    "#lobby-id-visibility-toggle",
-    "#go-to-player-toggle",
-    "#help-messages-toggle",
-    "#attacking-troops-overlay-toggle",
-    "#attack-ratio-slider",
-  ];
-
-  it.each(GRAPHICS_CONTROLS)("renders %s on Graphics", async (selector) => {
+  it.each(PLACEMENT)("renders %s on %s", async (selector, tab) => {
     const el = await mount(false);
-    el.open({ tab: "graphics" });
+    el.open({ tab });
     await el.updateComplete;
     expect(el.querySelector(selector)).not.toBeNull();
   });
 
-  it.each(GRAPHICS_CONTROLS)(
-    "does not render %s on Gameplay",
-    async (selector) => {
+  it.each(PLACEMENT)(
+    "keeps %s off the other tabs (home: %s)",
+    async (selector, home) => {
       const el = await mount(false);
-      el.open({ tab: "gameplay" });
-      await el.updateComplete;
-      expect(el.querySelector(selector)).toBeNull();
-    },
-  );
-
-  it.each(GAMEPLAY_CONTROLS)("keeps %s on Gameplay", async (selector) => {
-    const el = await mount(false);
-    el.open({ tab: "gameplay" });
-    await el.updateComplete;
-    expect(el.querySelector(selector)).not.toBeNull();
-  });
-
-  it.each(GAMEPLAY_CONTROLS)(
-    "does not render %s on Graphics",
-    async (selector) => {
-      const el = await mount(false);
-      el.open({ tab: "graphics" });
-      await el.updateComplete;
-      expect(el.querySelector(selector)).toBeNull();
+      for (const tab of OTHER_TABS.filter((t) => t !== home)) {
+        el.setActiveTab(tab);
+        await el.updateComplete;
+        expect(el.querySelector(selector), tab).toBeNull();
+      }
     },
   );
 
@@ -195,7 +193,7 @@ describe("user-setting tabs", () => {
     // AttackRatioEvent deltas, so it accumulates representation noise and
     // would render as "30.000000000000004%" unrounded.
     el.uiState = { attackRatio: 0.30000000000000004 } as UIState;
-    el.open({ tab: "gameplay" });
+    el.open({ tab: "game" });
     await el.updateComplete;
 
     const slider = el.querySelector("#attack-ratio-slider") as HTMLElement & {
@@ -208,7 +206,7 @@ describe("user-setting tabs", () => {
   it("falls back to the stored ratio on the page instance", async () => {
     new UserSettings().setAttackRatio(0.35);
     const el = await mount(true);
-    el.open({ tab: "gameplay" });
+    el.open({ tab: "game" });
     await el.updateComplete;
 
     const slider = el.querySelector("#attack-ratio-slider") as HTMLElement & {
@@ -241,7 +239,7 @@ describe("user-setting tabs", () => {
   it("calls onReturn once, when the modal closes", async () => {
     const el = await mount(false);
     let returns = 0;
-    el.open({ tab: "gameplay", onReturn: () => returns++ });
+    el.open({ tab: "game", onReturn: () => returns++ });
     await el.updateComplete;
     expect(returns).toBe(0);
 
@@ -250,7 +248,7 @@ describe("user-setting tabs", () => {
     expect(returns).toBe(1);
 
     // A later open with no callback must not inherit the previous one.
-    el.open({ tab: "gameplay" });
+    el.open({ tab: "game" });
     el.close();
     await el.updateComplete;
     expect(returns).toBe(1);

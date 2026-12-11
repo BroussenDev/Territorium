@@ -84,7 +84,7 @@ describe("in-game menu opens the shared settings modal", () => {
     // Menu hidden, settings open, pause untouched.
     expect(menu.querySelector("[data-open-settings]")).toBeNull();
     expect(settings.isOpen()).toBe(true);
-    expect(settings.activeTab).toBe("gameplay");
+    expect(settings.activeTab).toBe("game");
     expect(pauses).toEqual([true]);
   });
 
@@ -93,8 +93,8 @@ describe("in-game menu opens the shared settings modal", () => {
     openSettingsRow()!.click();
     await settle();
 
-    // The in-game entry point still lands on Gameplay...
-    expect(settings.activeTab).toBe("gameplay");
+    // The in-game entry point still lands on Game...
+    expect(settings.activeTab).toBe("game");
     expect(settings.querySelector("graphics-preset-selector")).toBeNull();
 
     // ...and Graphics is a tab the player can reach from there.

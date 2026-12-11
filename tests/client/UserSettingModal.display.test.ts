@@ -11,7 +11,7 @@ import {
 import { modalRouter } from "../../src/client/ModalRouter";
 import { Platform } from "../../src/client/Platform";
 import "../../src/client/UserSettingModal";
-import type { UserSettingModal } from "../../src/client/UserSettingModal";
+import { UserSettingModal } from "../../src/client/UserSettingModal";
 
 type TestModal = UserSettingModal & {
   updateComplete: Promise<unknown>;
@@ -156,6 +156,8 @@ afterEach(() => {
 });
 
 function resetDom(): void {
+  // The screen reopens on the session's last tab; each test starts fresh.
+  (UserSettingModal as unknown as { sessionTab: null }).sessionTab = null;
   document.body.innerHTML = "";
   localStorage.clear();
   location.hash = "";
@@ -177,19 +179,25 @@ describe("Display tab visibility", () => {
   it("is absent with no desktop shell", async () => {
     window.openfrontDesktop = undefined;
     const el = await mount();
-    expect(tabKeys(el)).not.toContain("display");
+    el.open({ tab: "interface" });
+    await flush(el);
+    expect(modeSelect(el)).toBeNull();
   });
 
   it("is absent on a shell older than the display bridge", async () => {
     window.openfrontDesktop = { shell: { api: 2 } };
     const el = await mount();
-    expect(tabKeys(el)).not.toContain("display");
+    el.open({ tab: "interface" });
+    await flush(el);
+    expect(modeSelect(el)).toBeNull();
   });
 
   it("is absent on a display namespace missing setPrefs", async () => {
     window.openfrontDesktop = { display: { getPrefs: () => undefined } };
     const el = await mount();
-    expect(tabKeys(el)).not.toContain("display");
+    el.open({ tab: "interface" });
+    await flush(el);
+    expect(modeSelect(el)).toBeNull();
   });
 
   // A deep link or a stale bookmark must not reach the tab body on the web:
@@ -199,17 +207,18 @@ describe("Display tab visibility", () => {
     const el = await mount();
     el.open({ tab: "display" });
     await flush(el);
-    expect(el.activeTab).toBe("gameplay");
+    expect(el.activeTab).toBe("interface");
     expect(modeSelect(el)).toBeNull();
   });
 
-  it("sits after Gameplay and before Audio with a bridge", async () => {
+  it("lives on the Interface tab with a bridge, and the old display key lands there", async () => {
     fakeBridge().install();
     const el = await mount();
-    const keys = tabKeys(el);
-    expect(keys).toContain("display");
-    expect(keys.indexOf("display")).toBeGreaterThan(keys.indexOf("gameplay"));
-    expect(keys.indexOf("display")).toBeLessThan(keys.indexOf("audio"));
+    expect(tabKeys(el)).not.toContain("display");
+    el.open({ tab: "display" });
+    await flush(el);
+    expect(el.activeTab).toBe("interface");
+    expect(modeSelect(el)).not.toBeNull();
   });
 });
 
@@ -241,13 +250,21 @@ describe("Keybinds tab on touch devices", () => {
     const el = await mount();
     el.open({ tab: "keybinds" });
     await flush(el);
-    expect(el.activeTab).toBe("gameplay");
+    expect(el.activeTab).toBe("game");
   });
 
   it("leaves the order of the remaining tabs alone", async () => {
     vi.spyOn(Platform, "isTouch", "get").mockReturnValue(true);
     const el = await mount();
-    expect(tabKeys(el)).toEqual(["gameplay", "graphics", "audio", "discord"]);
+    expect(tabKeys(el)).toEqual([
+      "game",
+      "interface",
+      "graphics",
+      "accessibility",
+      "audio",
+      "controller",
+      "account",
+    ]);
   });
 
   // The Display tab is orthogonal: a touch device with a desktop shell is not
@@ -257,10 +274,13 @@ describe("Keybinds tab on touch devices", () => {
     fakeBridge().install();
     const el = await mount();
     expect(tabKeys(el)).toEqual([
-      "gameplay",
+      "game",
+      "interface",
       "graphics",
-      "display",
+      "accessibility",
       "audio",
+      "controller",
+      "account",
       "about",
     ]);
   });
@@ -304,7 +324,7 @@ describe("Display tab contents", () => {
     el.open({ tab: "display" });
     await flush(el);
 
-    expect(el.activeTab).toBe("display");
+    expect(el.activeTab).toBe("interface");
     expect(fake.bridge.getPrefs).toHaveBeenCalledTimes(1);
     expect(modeSelect(el)?.value).toBe("borderless");
   });

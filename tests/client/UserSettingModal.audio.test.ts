@@ -110,6 +110,17 @@ function stubControls(
   return controls;
 }
 
+/** Clicks "Reset this section" on Audio and accepts the confirmation. */
+async function resetAudio(
+  el: HTMLElement & { updateComplete: Promise<unknown> },
+) {
+  (el.querySelector("#settings-reset-audio") as HTMLButtonElement).click();
+  await el.updateComplete;
+  el.querySelector("confirm-dialog")!.dispatchEvent(new CustomEvent("confirm"));
+  await new Promise((r) => setTimeout(r, 0));
+  await el.updateComplete;
+}
+
 describe("user-setting audio tab", () => {
   beforeEach(() => {
     document.body.innerHTML = "";
@@ -367,8 +378,7 @@ describe("user-setting audio tab", () => {
         .value,
     ).toBe(10);
 
-    (el.querySelector("#audio-reset") as HTMLButtonElement).click();
-    await el.updateComplete;
+    await resetAudio(el);
 
     // Storage is clean, and the sliders re-read it.
     expect(localStorage.getItem("settings.audio.music")).toBeNull();
@@ -395,8 +405,7 @@ describe("user-setting audio tab", () => {
     expect(box().checked).toBe(true);
     expect(new UserSettings().muteOnBlur()).toBe(true);
 
-    (el.querySelector("#audio-reset") as HTMLButtonElement).click();
-    await el.updateComplete;
+    await resetAudio(el);
 
     expect(new UserSettings().muteOnBlur()).toBe(false);
     expect(box().checked).toBe(false);
@@ -411,8 +420,7 @@ describe("user-setting audio tab", () => {
       el.querySelector("#audio-music-slider input[type=range]") as HTMLElement;
     expect(track().style.getPropertyValue("--fill")).toBe("10%");
 
-    (el.querySelector("#audio-reset") as HTMLButtonElement).click();
-    await el.updateComplete;
+    await resetAudio(el);
 
     expect(track().style.getPropertyValue("--fill")).toBe("50%");
   });

@@ -42,9 +42,9 @@ export class SettingSelect extends LitElement {
   render() {
     return html`
       <div
-        class="flex flex-col w-full p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all gap-3"
+        class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full min-h-[72px] p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all gap-3 sm:gap-4"
       >
-        <div class="flex flex-col min-w-0">
+        <div class="flex flex-col flex-1 min-w-0 sm:mr-4">
           <label
             class="text-white font-bold text-base block mb-1"
             for="setting-select-input"
@@ -54,7 +54,7 @@ export class SettingSelect extends LitElement {
             ${this.description}
           </div>
         </div>
-        <div class="relative w-full">
+        <div class="relative w-full sm:w-[220px] shrink-0">
           <select
             id="setting-select-input"
             class="w-full appearance-none py-2 pl-3 pr-9 border border-white/20 rounded-lg bg-black/40 text-white font-mono text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"

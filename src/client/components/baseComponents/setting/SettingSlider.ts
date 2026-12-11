@@ -68,7 +68,7 @@ export class SettingSlider extends LitElement {
 
     return html`
       <div
-        class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all gap-3 sm:gap-4 ${rainbowClass}"
+        class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full min-h-[72px] p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all gap-3 sm:gap-4 ${rainbowClass}"
       >
         <div class="flex flex-col flex-1 min-w-0 sm:mr-4">
           <label class="text-white font-bold text-base block mb-1"
