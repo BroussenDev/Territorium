@@ -18,6 +18,7 @@ import "../CosmeticPreview";
  * - `previewing`  true while the items shown include one the player is only
  *                 hovering, not wearing: a "Preview" pill is shown.
  * - `compact`   a slim horizontal header for narrow screens.
+ * - `heading`   the title of the full layout (default: "Your look").
  *
  * It only draws what it is given, so a hovered card can swap one slot and the
  * rest of the look stays. The idle sway and crown bob stop with reduced motion
@@ -55,6 +56,7 @@ export class TerritoryPreview extends LitElement {
   @property({ type: String }) playerName = "";
   @property({ type: Boolean }) previewing = false;
   @property({ type: Boolean }) compact = false;
+  @property({ type: String }) heading = "";
 
   createRenderRoot() {
     return this;
@@ -170,7 +172,7 @@ export class TerritoryPreview extends LitElement {
       aria-label=${translateText("shop.your_look")}
     >
       <h2 class="font-display text-lg font-bold text-white">
-        ${translateText("shop.your_look")}
+        ${this.heading || translateText("shop.your_look")}
       </h2>
       ${this.renderStage()}${this.renderSummary()}
     </div>`;

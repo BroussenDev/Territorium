@@ -64,6 +64,9 @@ export class EffectsGrid extends LitElement {
   @property({ attribute: false })
   renderPurchaseAction?: (resolved: ResolvedCosmetic) => TemplateResult;
   @property({ type: String }) focusedKey: string | null = null;
+  // A deep link target: switches to the sub-tab holding this item's key so
+  // the store can scroll to it (the key is only consumed when it changes).
+  @property({ type: String }) revealKey: string | null = null;
   @state() private activeType: EffectType = EFFECT_TYPES[0];
   // Active nuke-explosion sub-tab (atom / hydro / mirv); only shown for the
   // nukeExplosion effectType, which groups its effects by nukeType.
@@ -247,6 +250,21 @@ export class EffectsGrid extends LitElement {
     );
   }
 
+  protected willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has("revealKey") && this.revealKey !== null) {
+      const target = this.resolvedItems().find(
+        (item) => item.key === this.revealKey,
+      );
+      if (target?.effectType !== undefined) {
+        const type = EFFECT_TYPES.find((t) => t === target.effectType);
+        if (type !== undefined) this.activeType = type;
+        const nuke = this.nukeTypeOf(target);
+        const nukeType = NUKE_EXPLOSION_TYPES.find((t) => t === nuke);
+        if (nukeType !== undefined) this.activeNukeType = nukeType;
+      }
+    }
+  }
+
   protected updated(changed: PropertyValues<this>): void {
     if (
       changed.has("cosmetics") ||
@@ -265,6 +283,8 @@ export class EffectsGrid extends LitElement {
     if (this.mode === "purchase") {
       return html`<cosmetic-card
         data-store-product
+        data-cosmetic-key=${r.key}
+        data-cosmetic-group-keys=${r.key}
         class="block h-full min-w-0"
         .resolved=${r}
         state=${r.key === this.focusedKey ? "focused" : "idle"}

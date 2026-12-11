@@ -96,6 +96,14 @@ export class ProgressiveList implements ReactiveController {
     }
   }
 
+  /** Grows a list to show at least `count` items (e.g. a deep-link target). */
+  ensure(slot: string, count: number): void {
+    const state = this.lists.get(slot);
+    if (state === undefined || state.limit >= count) return;
+    state.limit = count;
+    this.host.requestUpdate();
+  }
+
   /** Back to the first page for every list, e.g. when the host closes. */
   reset(): void {
     this.lists.clear();

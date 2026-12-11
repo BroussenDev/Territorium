@@ -23,6 +23,7 @@ export interface MissingChip {
  *               catalogue item; the chips never show a price (the store does).
  * - `maxChips`  how many chips show before "+N more" (a button that expands).
  * - `compact`   a single slim line without the chips.
+ * - `countKey`  translation key of the count text, given {owned} and {total}.
  * - `onMissingActivate(key)`  called when a chip is chosen (the inventory
  *               opens the store at that item).
  *
@@ -37,6 +38,8 @@ export class CollectionProgress extends LitElement {
   @property({ attribute: false }) missing: readonly MissingChip[] = [];
   @property({ type: Number }) maxChips = 6;
   @property({ type: Boolean }) compact = false;
+  /** Translation key of the "N of M" text (default: "N / M collected"). */
+  @property({ type: String }) countKey = "shop.collected";
   @property({ attribute: false }) onMissingActivate?: (key: string) => void;
   @state() private expanded = false;
 
@@ -106,7 +109,7 @@ export class CollectionProgress extends LitElement {
                   "shop.complete",
                 )}</span
               >`
-            : translateText("shop.collected", {
+            : translateText(this.countKey, {
                 owned: progress.owned,
                 total: progress.total,
               })}</span
@@ -118,7 +121,7 @@ export class CollectionProgress extends LitElement {
         aria-valuemin="0"
         aria-valuemax=${progress.total}
         aria-valuenow=${progress.owned}
-        aria-valuetext=${translateText("shop.collected", {
+        aria-valuetext=${translateText(this.countKey, {
           owned: progress.owned,
           total: progress.total,
         })}

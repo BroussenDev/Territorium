@@ -249,6 +249,13 @@ export class PurchaseButton extends LitElement {
   @property({ type: Boolean })
   reserveDollar = false;
 
+  /**
+   * The player's wallet, only to tell them in the confirmation what is left
+   * after paying. Display only: the purchase itself never reads it.
+   */
+  @property({ attribute: false })
+  balances: { hard: number | null; soft: number | null } | null = null;
+
   @property({ type: Boolean })
   reserveHard = false;
 
@@ -331,6 +338,28 @@ export class PurchaseButton extends LitElement {
         void showInGameAlert(translateText("store.purchase_failed"));
       })
       .finally(() => (this.busy = false));
+  }
+
+  /** The confirmation text, with the balance left after paying when known. */
+  private confirmationMessage(pending: {
+    method: "hard" | "soft";
+    amount: number;
+    itemName: string;
+  }): string {
+    const currency = translateText(
+      pending.method === "hard" ? "cosmetics.hard" : "cosmetics.soft",
+    );
+    const base = translateText("store.confirm_purchase_body", {
+      item: pending.itemName,
+      amount: pending.amount,
+      currency,
+    });
+    const balance = this.balances?.[pending.method] ?? null;
+    if (balance === null || balance < pending.amount) return base;
+    return `${base} ${translateText("storefront.balance_after", {
+      amount: (balance - pending.amount).toLocaleString(),
+      currency,
+    })}`;
   }
 
   showInsufficient(result: InsufficientCurrency) {
@@ -479,15 +508,7 @@ export class PurchaseButton extends LitElement {
       ${this.confirmingPurchase
         ? html`<confirm-dialog
             .heading=${translateText("store.confirm_purchase_title")}
-            .message=${translateText("store.confirm_purchase_body", {
-              item: this.confirmingPurchase.itemName,
-              amount: this.confirmingPurchase.amount,
-              currency: translateText(
-                this.confirmingPurchase.method === "hard"
-                  ? "cosmetics.hard"
-                  : "cosmetics.soft",
-              ),
-            })}
+            .message=${this.confirmationMessage(this.confirmingPurchase)}
             variant="warning"
             @confirm=${() => {
               const pending = this.confirmingPurchase;

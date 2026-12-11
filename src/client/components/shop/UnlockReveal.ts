@@ -21,8 +21,10 @@ export const UNLOCK_REVEAL_MS = 1600;
  * Properties
  * - `resolved`   the new item. Required.
  * - `canEquip`   shows the "Equip now" button (default true).
+ * - `inventoryLink`  shows a "View in inventory" button (the store sets it).
  *
- * Events (bubbling): `unlock-equip` (detail: the item) and `unlock-close`.
+ * Events (bubbling): `unlock-equip` (detail: the item), `unlock-close` and
+ * `unlock-inventory` (the player asked to see it in the inventory).
  *
  * Animated mode (about 1.6 seconds): the card turns in, a ring and rays in the
  * rarity colour burst once, then the card settles. Everything happens once, so
@@ -37,6 +39,7 @@ export const UNLOCK_REVEAL_MS = 1600;
 export class UnlockReveal extends LitElement {
   @property({ attribute: false }) resolved!: ResolvedCosmetic;
   @property({ type: Boolean }) canEquip = true;
+  @property({ type: Boolean }) inventoryLink = false;
   @state() private settled = false;
   private animated = true;
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -82,6 +85,10 @@ export class UnlockReveal extends LitElement {
 
   private close() {
     this.dispatchEvent(new CustomEvent("unlock-close", { bubbles: true }));
+  }
+
+  private openInventory() {
+    this.dispatchEvent(new CustomEvent("unlock-inventory", { bubbles: true }));
   }
 
   private equip() {
@@ -223,6 +230,16 @@ export class UnlockReveal extends LitElement {
                   ${shopIcon("check", "size-4")}${translateText(
                     "shop.equip_now",
                   )}
+                </button>`
+              : nothing}
+            ${this.inventoryLink
+              ? html`<button
+                  type="button"
+                  data-reveal-inventory
+                  class="inline-flex h-11 cursor-pointer items-center rounded-lg border border-white/20 bg-white/5 px-5 font-display text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-capital-light"
+                  @click=${() => this.openInventory()}
+                >
+                  ${translateText("shop.view_inventory")}
                 </button>`
               : nothing}
             <button

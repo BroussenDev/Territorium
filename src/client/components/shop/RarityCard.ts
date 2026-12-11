@@ -23,6 +23,8 @@ import { shopIcon } from "./ShopIcons";
  * - `equipped`          worn now: emerald badge, ring, `aria-pressed`.
  * - `locked`            show it dimmed with a lock (a missing item).
  * - `interactive`       false makes the card a plain tile (no button).
+ * - `hideNotOwned`      drops the "Not owned" badge (a store shelf is all
+ *                       things the player does not own yet, so it is noise).
  * - `onActivate`        called with the shown item on click, Enter or Space.
  * - `priceContent`      a template for the price line. The store fills it; the
  *                       inventory leaves it empty.
@@ -96,6 +98,7 @@ export class RarityCard extends LitElement {
   @property({ type: Boolean }) equipped = false;
   @property({ type: Boolean }) locked = false;
   @property({ type: Boolean }) interactive = true;
+  @property({ type: Boolean }) hideNotOwned = false;
   /** Overrides the owned flag derived from the item's relationship. */
   @property({ attribute: false }) owned: boolean | null = null;
   @property({ attribute: false }) onActivate?: (r: ResolvedCosmetic) => void;
@@ -173,6 +176,7 @@ export class RarityCard extends LitElement {
         )}</span
       >`;
     }
+    if (!owned && this.hideNotOwned && !this.locked) return nothing;
     if (this.locked || !owned) {
       return html`<span
         data-rarity-badge="locked"

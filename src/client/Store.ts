@@ -9,29 +9,65 @@ import {
   Product,
   Subscription,
 } from "../core/CosmeticSchemas";
+import { UserSettings } from "../core/game/UserSettings";
+import { reduceMotionEnabled } from "./Accessibility";
 import { packMoneyPrice } from "./CheckoutPrice";
 import { BaseModal } from "./components/BaseModal";
+import "./components/CapIcon";
 import "./components/CosmeticCard";
 import { cosmeticSelectionLabel } from "./components/CosmeticPresentation";
 import { isPreviewableCosmetic } from "./components/CosmeticPreviewBubble";
 import "./components/CosmeticPreviewModal";
-import type { CreatorChangedDetail } from "./components/CreatorCodePanel";
 import "./components/CurrencyDisplay";
 import "./components/CustomCurrencyCard";
 import "./components/EffectsGrid";
+import type { EffectsGrid } from "./components/EffectsGrid";
 import type { InlineCheckout } from "./components/InlineCheckout";
 import "./components/NotLoggedInWarning";
 import "./components/PackContentsDialog";
+import "./components/PlutoniumIcon";
 import { ProgressiveList } from "./components/ProgressiveList";
 import "./components/PurchaseButton";
 import { alignPurchaseRows } from "./components/PurchaseButton";
+import {
+  categoryOf,
+  CollectionCategory,
+} from "./components/shop/CollectionModel";
+import { shopIcon, ShopIconId } from "./components/shop/ShopIcons";
+import {
+  bundleExtras,
+  cardTools,
+  completionPanel,
+  featuredTab,
+  StoreView,
+} from "./components/shop/StoreFeatured";
+import {
+  bundleSavings,
+  equippedLook,
+  featuredSelection,
+  itemPrice,
+  loadWishlist,
+  Look,
+  markSeenByInventory,
+  newlyOwnedItems,
+  ownedCosmeticKeys,
+  saveWishlist,
+  searchGroups,
+  sellableGroups,
+  setCompletion,
+  setsToComplete,
+  toggledWishlist,
+} from "./components/shop/StoreModel";
+import "./components/shop/SupportCreatorButton";
+import "./components/shop/TryOnDialog";
+import "./components/shop/UnlockReveal";
 import "./components/SteamEditionCard";
 import "./components/StoreEditions";
 import "./components/SupportCreatorDialog";
 import "./components/TribesPanel";
 import { modalHeader } from "./components/ui/ModalHeader";
 import {
-  discountedPrice,
+  equipCosmetic,
   fetchCosmetics,
   findPackItem,
   groupCosmeticVariants,
@@ -58,6 +94,7 @@ import { uiIcon } from "./ui/UiIcons";
 import { translateText } from "./Utils";
 
 type StoreTab =
+  | "featured"
   | "cosmetics"
   | "bundles"
   | "effects"
@@ -77,6 +114,61 @@ interface StoreBrowserOptions {
   cardClass?: string;
   emptyClass?: string;
 }
+
+const STORE_STYLE_ID = "store-modal-styles";
+if (
+  typeof document !== "undefined" &&
+  !document.getElementById(STORE_STYLE_ID)
+) {
+  const style = document.createElement("style");
+  style.id = STORE_STYLE_ID;
+  // The card an `item=` deep link points at: a gold ring that settles once
+  // (two slow pulses, far below 3 Hz). Reduced motion keeps the ring only.
+  style.textContent = `
+    @keyframes store-highlight-pulse {
+      0% { outline-offset: 2px; }
+      50% { outline-offset: 8px; }
+      100% { outline-offset: 4px; }
+    }
+    [data-store-highlight="true"] {
+      outline: 3px solid var(--color-capital-light, #f7c85a);
+      outline-offset: 4px;
+      border-radius: 0.9rem;
+      animation: store-highlight-pulse 1.4s ease-out 2;
+    }
+    body[data-reduce-motion] [data-store-highlight="true"] { animation: none; }
+    body[data-high-contrast] [data-store-highlight="true"] { outline-color: #fff; }
+    body[data-high-contrast] [data-store-hero] {
+      background: #0a1512;
+      border: 2px solid #f4f7f5;
+    }
+    body[data-high-contrast] [data-store-nav] button[aria-selected="true"] {
+      border-color: #6ee7b7;
+      outline: 2px solid #6ee7b7;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+/** The store's sections, in the order players look for them. */
+const STORE_TABS: readonly {
+  key: StoreTab;
+  labelKey: string;
+  icon: ShopIconId;
+}[] = [
+  { key: "featured", labelKey: "storefront.featured", icon: "featured" },
+  { key: "cosmetics", labelKey: "store.cosmetics", icon: "skins" },
+  { key: "effects", labelKey: "store.effects", icon: "effects" },
+  { key: "bundles", labelKey: "store.bundles", icon: "bundles" },
+  { key: "editions", labelKey: "store.editions.tab", icon: "editions" },
+  {
+    key: "subscriptions",
+    labelKey: "store.subscriptions",
+    icon: "subscriptions",
+  },
+  { key: "packs", labelKey: "store.packs", icon: "emeralds" },
+  { key: "tribes", labelKey: "store.tribes", icon: "tribes" },
+];
 
 @customElement("store-modal")
 export class StoreModal extends BaseModal {
@@ -99,7 +191,22 @@ export class StoreModal extends BaseModal {
   private visibleGroups: readonly (readonly ResolvedCosmetic[])[] = [];
   /** The bundle whose contents dialog is open, if any. */
   private openedPack: ResolvedCosmetic | null = null;
-  @state() private supportCreatorOpen = false;
+  /** What the player typed in the header's search field. */
+  @state() private search = "";
+  /** Item keys the player hearted; kept on this device only. */
+  @state() private wishlist: ReadonlySet<string> = loadWishlist();
+  /** The colour picked on a shelf card, by the head key of its group. */
+  @state() private picked: Record<string, string> = {};
+  /** The item shown in the "Try it" dialog. */
+  @state() private tryOn: ResolvedCosmetic | null = null;
+  /** Items just bought, waiting for their reveal. */
+  @state() private reveals: ResolvedCosmetic[] = [];
+  /** The card the `item=` deep link points at. */
+  @state() private highlightKey: string | null = null;
+  private pendingScroll = false;
+  /** Owned cosmetics at the last look, to tell what a purchase added. */
+  private ownedSnapshot: { player: string; keys: Set<string> } | null = null;
+  private userSettings = new UserSettings();
   /** Order of the cosmetics and bundles grids, remembered between visits. */
   @state() private sort: StoreSort = savedStoreSort();
   private readonly pages = new ProgressiveList(this);
@@ -109,16 +216,16 @@ export class StoreModal extends BaseModal {
       // Affiliate mode: hide tabs, show only items associated with the code.
       return {};
     }
+    // The tabs are drawn by the store itself (a left column of icon tabs, a
+    // scrolling row on narrow screens); the shell only keeps the list so the
+    // router and open({ tab }) can validate a tab. What players want first
+    // comes first.
     return {
-      tabs: [
-        { key: "packs", label: translateText("store.packs") },
-        { key: "subscriptions", label: translateText("store.subscriptions") },
-        { key: "editions", label: translateText("store.editions.tab") },
-        { key: "bundles", label: translateText("store.bundles") },
-        { key: "cosmetics", label: translateText("store.cosmetics") },
-        { key: "effects", label: translateText("store.effects") },
-        { key: "tribes", label: translateText("store.tribes") },
-      ],
+      hideTabs: true,
+      tabs: STORE_TABS.map((tab) => ({
+        key: tab.key,
+        label: translateText(tab.labelKey),
+      })),
     };
   }
 
@@ -163,11 +270,21 @@ export class StoreModal extends BaseModal {
     // The cards are nested components, so their purchase buttons only exist
     // (and only have positions) after their own updates commit — a frame later.
     alignPurchaseRows(this);
+    this.syncEffectReveal();
+    this.revealHighlight();
     if (typeof requestAnimationFrame === "undefined") return;
     this.alignFrame ??= requestAnimationFrame(() => {
       this.alignFrame = null;
       alignPurchaseRows(this);
     });
+  }
+
+  /** Tells the effects grid which item a deep link points at. */
+  private syncEffectReveal(): void {
+    const grid = this.querySelector<EffectsGrid>("effects-grid");
+    if (grid === null) return;
+    const key = this.pendingScroll ? this.highlightKey : null;
+    if (grid.revealKey !== key) grid.revealKey = key;
   }
 
   private onUserMeEvent = (event: Event) => {
@@ -188,80 +305,106 @@ export class StoreModal extends BaseModal {
     this.userMeResponse = userMeResponse;
     this.authSettled = true;
     this.cosmetics = await fetchCosmetics();
+    this.detectNewlyOwned();
     this.selectVisible(this.groupsForTab(this.activeTab));
     await this.refresh();
   }
 
+  private renderBalances(): TemplateResult | typeof nothing {
+    if (this.userMeResponse === false) return nothing;
+    const currency = this.userMeResponse.player.currency;
+    if (currency === undefined) return nothing;
+    const hard = Number(currency.hard);
+    const soft = Number(currency.soft);
+    return html`<div
+      data-store-balances
+      role="group"
+      aria-label=${translateText("storefront.balance_label")}
+      class="flex items-center gap-2"
+    >
+      <span
+        data-balance="hard"
+        aria-label=${`${hard.toLocaleString()} ${translateText("cosmetics.hard")}`}
+        title=${translateText("cosmetics.hard")}
+        class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3 font-display text-sm font-bold tabular-nums text-emerald-100"
+      >
+        <plutonium-icon .size=${20}></plutonium-icon>${hard.toLocaleString()}
+      </span>
+      <span
+        data-balance="soft"
+        aria-label=${`${soft.toLocaleString()} ${translateText("cosmetics.soft")}`}
+        title=${translateText("cosmetics.soft")}
+        class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/10 px-3 font-display text-sm font-bold tabular-nums text-amber-100"
+      >
+        <cap-icon .size=${20}></cap-icon>${soft.toLocaleString()}
+      </span>
+    </div>`;
+  }
+
   private renderHeader(): TemplateResult {
-    const currency =
-      this.userMeResponse === false
-        ? undefined
-        : this.userMeResponse.player.currency;
     const discount = shopDiscountPercent(this.userMeResponse);
-    // Undefined when signed out or when the API predates creator codes.
-    const creator =
-      this.userMeResponse === false
-        ? undefined
-        : this.userMeResponse.player.creator;
-    return modalHeader({
-      title: translateText("store.title"),
-      onBack: () => this.close(),
-      ariaLabel: translateText("common.back"),
-      rightContent: html`<div class="flex items-center gap-4">
-        ${discount > 0
-          ? html`<span
-              data-store-discount
-              class="rounded-full border border-amber-300/50 bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-200"
-              title=${translateText("store.subscriber_discount_info")}
-              >${translateText("store.subscriber_discount", {
-                percent: discount,
-              })}</span
-            >`
-          : ""}
-        ${creator !== undefined
-          ? html`<button
-              type="button"
-              data-support-creator-button
-              class="flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${creator
-                ? "border-rose-300/50 bg-rose-400/15 text-rose-100 hover:bg-rose-400/25"
-                : "border-white/20 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white"}"
-              title=${creator
-                ? translateText("creator_code.supporting", {
-                    name: creator.displayName,
-                    code: creator.code,
-                  })
-                : translateText("store.support_creator")}
-              @click=${() => (this.supportCreatorOpen = true)}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                class="h-4 w-4"
-                fill=${creator ? "currentColor" : "none"}
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3.1 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 2.9 1.5-1.8 3-2.9 5.1-2.9 3.8 0 6 3.9 4.5 7.3C19.5 16.4 12 21 12 21Z"
-                ></path>
-              </svg>
-              <span class="hidden sm:inline"
-                >${creator
-                  ? creator.displayName
-                  : translateText("store.support_creator")}</span
-              >
-            </button>`
-          : ""}
-        ${currency
-          ? html`<currency-display
-              .hard=${currency.hard}
-              .soft=${currency.soft}
-            ></currency-display>`
-          : ""}
-        <not-logged-in-warning></not-logged-in-warning>
-      </div>`,
-    });
+    return html`<div class="border-b border-white/10 px-4 py-3 lg:px-6">
+      ${modalHeader({
+        title: translateText("store.title"),
+        onBack: () => this.close(),
+        ariaLabel: translateText("common.back"),
+        padded: false,
+        showDivider: false,
+        leftClassName: "flex-none",
+        titleClassName: "!text-2xl",
+        rightContent: html`<div
+          class="flex w-full min-w-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:flex-1"
+        >
+          ${this.affiliateCode ? nothing : this.renderSearch()}
+          ${discount > 0
+            ? html`<span
+                data-store-discount
+                class="rounded-full border border-amber-300/50 bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-200"
+                title=${translateText("store.subscriber_discount_info")}
+                >${translateText("store.subscriber_discount", {
+                  percent: discount,
+                })}</span
+              >`
+            : nothing}
+          ${this.renderBalances()}
+          <support-creator-button
+            class="no-crazygames"
+            .userMe=${this.userMeResponse}
+            @creator-changed=${() => this.requestUpdate()}
+          ></support-creator-button>
+          <not-logged-in-warning></not-logged-in-warning>
+        </div>`,
+      })}
+    </div>`;
+  }
+
+  private renderSearch(): TemplateResult {
+    return html`<label
+      class="relative block w-full min-w-0 sm:w-72 sm:flex-none"
+    >
+      <span class="sr-only">${translateText("storefront.search_label")}</span>
+      <span
+        class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/50"
+        >${shopIcon("search", "size-5")}</span
+      >
+      <input
+        type="search"
+        data-store-search
+        .value=${this.search}
+        placeholder=${translateText("storefront.search_placeholder")}
+        autocomplete="off"
+        class="min-h-11 w-full rounded-xl border border-white/15 bg-black/35 py-2 pl-10 pr-3 text-sm text-white placeholder:text-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-capital-light"
+        @input=${(event: Event) =>
+          this.setSearch((event.target as HTMLInputElement).value)}
+      />
+    </label>`;
+  }
+
+  private setSearch(value: string): void {
+    this.search = value;
+    this.highlightKey = null;
+    this.pages.reset();
+    this.requestUpdate();
   }
 
   private resolvedPurchasables(): ResolvedCosmetic[] {
@@ -514,10 +657,17 @@ export class StoreModal extends BaseModal {
     return html`${groups.map((group) => {
       const focused = group.find((item) => item.key === this.inspected?.key);
       const active = focused ?? group[0];
-      const action = this.renderCardAction(active, userHasSubscription);
+      const action = html`${this.renderBundleExtras(
+        active,
+      )}${this.renderToolsRow(active)}${this.renderCardAction(
+        active,
+        userHasSubscription,
+      )}`;
       return html`<cosmetic-card
         data-store-product
         data-cosmetic-key=${group[0].key}
+        data-cosmetic-group-keys=${group.map((item) => item.key).join(" ")}
+        data-store-highlight=${this.isHighlighted(group) ? "true" : nothing}
         class=${cardClass}
         .resolved=${group[0]}
         .variants=${group.length > 1 ||
@@ -533,6 +683,59 @@ export class StoreModal extends BaseModal {
           this.inspect(resolved)}
       ></cosmetic-card>`;
     })}`;
+  }
+
+  /** The wallet, for the "balance after" line of the purchase confirmation. */
+  private balances(): { hard: number | null; soft: number | null } | null {
+    if (this.userMeResponse === false) return null;
+    const currency = this.userMeResponse.player.currency;
+    if (currency === undefined) return null;
+    return { hard: Number(currency.hard), soft: Number(currency.soft) };
+  }
+
+  private isHighlighted(group: readonly ResolvedCosmetic[]): boolean {
+    return (
+      this.highlightKey !== null &&
+      group.some((item) => item.key === this.highlightKey)
+    );
+  }
+
+  /** "Try it" and the heart, for items that can be tried or hearted. */
+  private renderToolsRow(
+    resolved: ResolvedCosmetic,
+  ): TemplateResult | typeof nothing {
+    if (
+      resolved.relationship !== "purchasable" &&
+      resolved.type !== "cosmeticPack"
+    ) {
+      return nothing;
+    }
+    if (resolved.type === "pack" || resolved.type === "subscription") {
+      return nothing;
+    }
+    return html`<div class="mb-1">
+      ${cardTools(resolved, this.storeView())}
+    </div>`;
+  }
+
+  /** Collection progress, honest savings and the set-completion line. */
+  private renderBundleExtras(
+    resolved: ResolvedCosmetic,
+  ): TemplateResult | typeof nothing {
+    if (resolved.type !== "cosmeticPack" || resolved.cosmetic === null) {
+      return nothing;
+    }
+    const discount = shopDiscountPercent(this.userMeResponse);
+    return html`<div class="mb-2">
+      ${bundleExtras(
+        resolved,
+        this.storeView(),
+        resolved.relationship === "purchasable"
+          ? bundleSavings(resolved, discount)
+          : null,
+        setCompletion(resolved, discount),
+      )}
+    </div>`;
   }
 
   private renderPurchaseAction(
@@ -561,19 +764,14 @@ export class StoreModal extends BaseModal {
       isPurchasable && resolved.type === "pack"
         ? packMoneyPrice(resolved.cosmetic as Pack)
         : null;
-    // Subscribers pay less in emeralds for cosmetics and bundles; emerald
-    // packs and subscriptions keep their price, and medal prices never move.
+    // One price function feeds the cards, shelves, dialogs and this button, so
+    // a thing costs the same wherever it is shown. Subscribers pay less in
+    // emeralds for cosmetics and bundles; emerald packs and subscriptions keep
+    // their price, and medal prices never move.
+    const price = itemPrice(resolved, shopDiscountPercent(this.userMeResponse));
     const listPriceHard = isPurchasable ? priced?.priceHard : undefined;
-    const priceHard =
-      listPriceHard !== undefined &&
-      resolved.type !== "pack" &&
-      resolved.type !== "subscription"
-        ? discountedPrice(
-            listPriceHard,
-            shopDiscountPercent(this.userMeResponse),
-          )
-        : listPriceHard;
-    const priceSoft = isPurchasable ? priced?.priceSoft : undefined;
+    const priceHard = price.hard;
+    const priceSoft = price.soft;
     const purchase = (method: "dollar" | "hard" | "soft") =>
       purchaseCosmetic(resolved, method);
     // Currency packs check out inline (wallet button / in-page card form)
@@ -614,6 +812,7 @@ export class StoreModal extends BaseModal {
         ? (listPriceHard ?? null)
         : null}
       .priceSoft=${priceSoft ?? null}
+      .balances=${this.balances()}
       .rarity=${priced?.rarity ?? "common"}
       .itemName=${cosmeticSelectionLabel(resolved)}
       .priceSuffix=${resolved.type === "subscription"
@@ -711,9 +910,11 @@ export class StoreModal extends BaseModal {
       .userMeResponse=${this.userMeResponse}
       .affiliateCode=${this.affiliateCode}
       .focusedKey=${this.inspected?.key ?? null}
+      .revealKey=${this.pendingScroll ? this.highlightKey : null}
       .onPurchaseFocus=${(item: ResolvedCosmetic) => this.activate(item)}
       .renderPurchaseAction=${(item: ResolvedCosmetic) =>
-        this.renderPurchaseAction(item, false)}
+        html`<div class="mb-1">${cardTools(item, this.storeView())}</div>
+          ${this.renderPurchaseAction(item, false)}`}
       .onVisiblePurchaseItemsChange=${(items: readonly ResolvedCosmetic[]) => {
         this.selectVisible(items.map((item) => [item]));
         this.requestUpdate();
@@ -741,7 +942,7 @@ export class StoreModal extends BaseModal {
   }
 
   private renderBundleGrid(): TemplateResult {
-    return html`${this.renderSortBar()}${this.renderBrowser(
+    return html`${this.renderCompletions()}${this.renderSortBar()}${this.renderBrowser(
       this.visibleGroups,
       {
         emptyTranslationKey: "store.no_bundles",
@@ -784,6 +985,319 @@ export class StoreModal extends BaseModal {
     });
   }
 
+  // ---- the shared view of the store (shelves, hero, tools) -------------
+
+  private storeItems(): ResolvedCosmetic[] {
+    return resolveCosmetics(
+      this.cosmetics,
+      this.userMeResponse,
+      this.affiliateCode,
+    );
+  }
+
+  private playerName(): string {
+    try {
+      return localStorage.getItem("username") ?? translateText("shop.you");
+    } catch {
+      return translateText("shop.you");
+    }
+  }
+
+  private currentLook(): Look {
+    return equippedLook(this.storeItems(), this.userSettings, this.cosmetics);
+  }
+
+  private storeView(): StoreView {
+    return {
+      discount: shopDiscountPercent(this.userMeResponse),
+      look: this.currentLook(),
+      playerName: this.playerName(),
+      wishlist: this.wishlist,
+      picked: this.picked,
+      highlightKey: this.highlightKey,
+      onTry: (item) => (this.tryOn = item),
+      onToggleWish: (key) => this.toggleWish(key),
+      onPick: (head, variant) =>
+        (this.picked = { ...this.picked, [head.key]: variant.key }),
+      onOpenBundle: (item) => this.activate(item),
+    };
+  }
+
+  private toggleWish(key: string): void {
+    this.wishlist = toggledWishlist(this.wishlist, key);
+    saveWishlist(this.wishlist);
+  }
+
+  // ---- navigation --------------------------------------------------------
+
+  private renderNav(): TemplateResult {
+    const tabs = STORE_TABS;
+    return html`<nav
+      data-store-nav
+      role="tablist"
+      aria-label=${translateText("storefront.nav_label")}
+      class="sticky top-0 z-20 flex shrink-0 gap-1.5 overflow-x-auto border-b border-white/10 bg-[#08110e]/95 px-3 py-2 backdrop-blur lg:w-56 lg:flex-col lg:self-start lg:overflow-visible lg:border-b-0 lg:border-r lg:bg-transparent lg:px-3 lg:py-4 lg:backdrop-blur-none"
+      @keydown=${(event: KeyboardEvent) => {
+        const delta =
+          event.key === "ArrowRight" || event.key === "ArrowDown"
+            ? 1
+            : event.key === "ArrowLeft" || event.key === "ArrowUp"
+              ? -1
+              : 0;
+        if (delta === 0) return;
+        const index = tabs.findIndex((tab) => tab.key === this.activeTab);
+        const next = tabs[(index + delta + tabs.length) % tabs.length];
+        this.chooseTab(next.key);
+        event.preventDefault();
+        void this.updateComplete.then(() =>
+          this.querySelector<HTMLButtonElement>(
+            `[data-store-tab="${next.key}"]`,
+          )?.focus(),
+        );
+      }}
+    >
+      ${tabs.map((tab) => {
+        const active = tab.key === this.activeTab;
+        const lit = active && this.search === "";
+        return html`<button
+          type="button"
+          role="tab"
+          data-store-tab=${tab.key}
+          aria-selected=${active ? "true" : "false"}
+          tabindex=${active ? "0" : "-1"}
+          class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-xl border px-3.5 py-2 text-left font-display text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-capital-light lg:w-full ${lit
+            ? "border-emerald-400/70 bg-emerald-500/15 text-white"
+            : "border-transparent bg-transparent text-white/65 hover:bg-white/10 hover:text-white"}"
+          @click=${() => this.chooseTab(tab.key)}
+        >
+          <span class=${lit ? "text-capital-light" : ""}
+            >${shopIcon(tab.icon, "size-5")}</span
+          >
+          ${translateText(tab.labelKey)}
+        </button>`;
+      })}
+    </nav>`;
+  }
+
+  private chooseTab(key: StoreTab): void {
+    // Picking a section leaves a search and any deep-link highlight behind.
+    this.search = "";
+    this.highlightKey = null;
+    this.setActiveTab(key);
+    this.requestUpdate();
+  }
+
+  // ---- search ------------------------------------------------------------
+
+  /** Every item for sale that matches the search, across all sections. */
+  private searchResults(): readonly (readonly ResolvedCosmetic[])[] {
+    const items = this.storeItems();
+    const bundles = items
+      .filter(
+        (item) =>
+          item.type === "cosmeticPack" &&
+          !(item.cosmetic as CosmeticPack).clanOnly &&
+          (item.relationship === "purchasable" ||
+            item.relationship === "owned"),
+      )
+      .map((item) => [item]);
+    return searchGroups(
+      [...sellableGroups(items), ...bundles],
+      this.search,
+      cosmeticSelectionLabel,
+    );
+  }
+
+  private renderSearchResults(): TemplateResult {
+    const groups = this.searchResults();
+    const query = this.search.trim();
+    const page = this.pages.page("store-grid", `search:${query}`, groups);
+    return html`<div data-store-search-results class="p-3 sm:p-5">
+      <h2 class="mb-3 font-display text-xl font-bold text-white">
+        ${translateText("storefront.search_results", { query })}
+      </h2>
+      ${groups.length === 0
+        ? html`<p
+            data-store-search-empty
+            class="py-8 text-center text-sm text-white/55"
+          >
+            ${translateText("storefront.empty_search", { query })}
+          </p>`
+        : html`<div
+            data-store-grid
+            class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4"
+          >
+            ${this.renderCosmeticCards(page.items)}${page.more}
+          </div>`}
+    </div>`;
+  }
+
+  // ---- the Featured landing tab ------------------------------------------
+
+  private renderFeatured(): TemplateResult {
+    const selection = featuredSelection(this.storeItems(), {
+      discountPercent: shopDiscountPercent(this.userMeResponse),
+      wishlist: this.wishlist,
+    });
+    return featuredTab(selection, this.storeView(), {
+      wishlistGroups: selection.wishlist,
+    });
+  }
+
+  /** The sets the player has started, above the Bundles grid. */
+  private renderCompletions(): TemplateResult | typeof nothing {
+    const entries = setsToComplete(
+      this.storeItems(),
+      shopDiscountPercent(this.userMeResponse),
+    );
+    if (entries.length === 0) return nothing;
+    const view = this.storeView();
+    return html`<section data-store-completions class="px-3 pt-3 sm:px-5">
+      <h3 class="mb-2 font-display text-xl font-bold text-white">
+        ${translateText("storefront.complete_title")}
+      </h3>
+      <div class="flex flex-col gap-3">
+        ${entries.map((entry) => completionPanel(entry, view))}
+      </div>
+    </section>`;
+  }
+
+  // ---- overlays: try it on, the reveal after a purchase -------------------
+
+  private renderTryOn(): TemplateResult | typeof nothing {
+    const item = this.tryOn;
+    if (item === null) return nothing;
+    // Always the live record, so a price or ownership change shows at once.
+    const live =
+      this.storeItems().find((candidate) => candidate.key === item.key) ?? item;
+    return html`<try-on-dialog
+      .resolved=${live}
+      .look=${this.currentLook()}
+      .playerName=${this.playerName()}
+      .owned=${live.relationship === "owned"}
+      .actionContent=${live.relationship === "purchasable"
+        ? html`<div data-try-on-action>
+            ${this.renderPurchaseAction(live, false)}
+          </div>`
+        : nothing}
+      @try-close=${() => (this.tryOn = null)}
+    ></try-on-dialog>`;
+  }
+
+  private renderReveal(): TemplateResult | typeof nothing {
+    const item = this.reveals[0];
+    if (item === undefined) return nothing;
+    return html`<unlock-reveal
+      .resolved=${item}
+      .inventoryLink=${true}
+      @unlock-equip=${(event: CustomEvent<ResolvedCosmetic>) => {
+        equipCosmetic(event.detail, this.userSettings);
+        window.dispatchEvent(
+          new CustomEvent("show-message", {
+            detail: {
+              message: translateText("inventory.selected_cosmetic", {
+                name: cosmeticSelectionLabel(event.detail),
+              }),
+              duration: 2000,
+            },
+          }),
+        );
+        this.reveals = this.reveals.slice(1);
+      }}
+      @unlock-close=${() => (this.reveals = this.reveals.slice(1))}
+      @unlock-inventory=${() => {
+        const category = categoryOf(item) as CollectionCategory | null;
+        this.reveals = [];
+        this.close();
+        window.location.hash = `modal=inventory&tab=${category ?? "skins"}`;
+      }}
+    ></unlock-reveal>`;
+  }
+
+  /**
+   * Looks at what the player owns now against the last look, so what a
+   * purchase just added is revealed. The first look at an account (a new
+   * session, another player) reveals nothing: the back catalogue is never
+   * replayed as new. The payment itself is untouched; this only reads the
+   * profile the purchase flow already broadcast.
+   */
+  private detectNewlyOwned(): void {
+    if (this.userMeResponse === false || this.cosmetics === null) {
+      this.ownedSnapshot = null;
+      return;
+    }
+    const items = this.storeItems();
+    const player = this.userMeResponse.player.publicId ?? "";
+    const snapshot = this.ownedSnapshot;
+    const before =
+      snapshot !== null && snapshot.player === player ? snapshot.keys : null;
+    const fresh = newlyOwnedItems(before, items);
+    this.ownedSnapshot = { player, keys: new Set(ownedCosmeticKeys(items)) };
+    if (fresh.length === 0) return;
+    this.reveals = [...this.reveals, ...fresh];
+    this.tryOn = null;
+    // The inventory would reveal the same items again on its next visit.
+    markSeenByInventory(fresh.map((item) => item.key));
+  }
+
+  // ---- deep link: item=<key> ----------------------------------------------
+
+  /** The store section and cosmetics sub-tab that sell an item. */
+  private locate(item: ResolvedCosmetic): {
+    tab: StoreTab;
+    sub?: CosmeticsSubTab;
+  } {
+    switch (categoryOf(item)) {
+      case "skins":
+        return { tab: "cosmetics", sub: "patterns" };
+      case "flags":
+        return { tab: "cosmetics", sub: "flags" };
+      case "crowns":
+        return { tab: "cosmetics", sub: "crowns" };
+      case "effects":
+        return { tab: "effects" };
+      case "sets":
+        return { tab: "bundles" };
+      default:
+        return { tab: item.type === "pack" ? "packs" : "cosmetics" };
+    }
+  }
+
+  /** Points the store at an item: right section, then scroll and highlight. */
+  private focusItem(key: string): void {
+    const target = this.storeItems().find((item) => item.key === key);
+    if (target === undefined) return;
+    const place = this.locate(target);
+    if (place.sub !== undefined) this.cosmeticsSubTab = place.sub;
+    this.search = "";
+    this.highlightKey = key;
+    this.pendingScroll = true;
+    if (this.activeTab !== place.tab) this.setActiveTab(place.tab);
+    else this.onTabEnter(place.tab);
+    // Make sure the card is on the page the progressive list renders.
+    const index = this.visibleGroups.findIndex((group) =>
+      group.some((item) => item.key === key),
+    );
+    if (index >= 0) this.pages.ensure("store-grid", index + 1);
+  }
+
+  /** Scrolls to the highlighted card once it exists in the DOM. */
+  private revealHighlight(): void {
+    if (!this.pendingScroll || this.highlightKey === null) return;
+    const key = this.highlightKey;
+    const target = [
+      ...this.querySelectorAll<HTMLElement>("[data-cosmetic-group-keys]"),
+    ].find((el) =>
+      (el.dataset.cosmeticGroupKeys ?? "").split(" ").includes(key),
+    );
+    if (target === undefined) return;
+    this.pendingScroll = false;
+    target.scrollIntoView({
+      block: "center",
+      behavior: reduceMotionEnabled() ? "auto" : "smooth",
+    });
+  }
+
   protected renderHeaderSlot() {
     return html`${this.renderHeader()}
     ${this.previewingCosmetic
@@ -795,24 +1309,14 @@ export class StoreModal extends BaseModal {
           }}
         ></cosmetic-preview-modal>`
       : ""}
-    ${this.supportCreatorOpen && this.userMeResponse !== false
-      ? html`<support-creator-dialog
-          .creator=${this.userMeResponse.player.creator}
-          @close=${() => (this.supportCreatorOpen = false)}
-          @creator-changed=${(e: CustomEvent<CreatorChangedDetail>) => {
-            if (this.userMeResponse === false) return;
-            this.userMeResponse.player.creator = e.detail.creator;
-            this.requestUpdate();
-          }}
-        ></support-creator-dialog>`
-      : ""}`;
+    ${this.renderTryOn()} ${this.renderReveal()}`;
   }
 
-  protected renderBody(key: string): TemplateResult {
-    if (this.affiliateCode) {
-      return this.renderAffiliateGrid();
-    }
+  private renderTabContent(key: string): TemplateResult {
+    if (this.search.trim() !== "") return this.renderSearchResults();
     switch (key as StoreTab) {
+      case "featured":
+        return this.renderFeatured();
       case "cosmetics":
         return this.renderCosmeticsPanel();
       case "bundles":
@@ -833,6 +1337,35 @@ export class StoreModal extends BaseModal {
       default:
         return this.renderPackGrid();
     }
+  }
+
+  protected renderBody(key: string): TemplateResult {
+    if (this.affiliateCode) {
+      return this.renderAffiliateGrid();
+    }
+    return html`<div
+      class="mx-auto flex min-h-full w-full max-w-[96rem] flex-col lg:flex-row"
+    >
+      ${this.renderNav()}
+      <div data-store-content class="min-w-0 flex-1">
+        ${this.renderTabContent(key)}
+        <p class="px-4 pb-6 pt-2 sm:px-6">
+          <button
+            type="button"
+            data-earn-medals-footer
+            class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-amber-200/90 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-capital-light"
+            @click=${() => {
+              this.close();
+              window.showPage?.("page-challenges");
+            }}
+          >
+            ${shopIcon("medal", "size-5")}${translateText(
+              "storefront.earn_medals",
+            )}
+          </button>
+        </p>
+      </div>
+    </div>`;
   }
 
   private renderTribeGrid(): TemplateResult {
@@ -863,8 +1396,14 @@ export class StoreModal extends BaseModal {
     // Deep link from the inventory: `sub` picks the Skins / Flags / Crowns view.
     const sub = COSMETICS_SUB_TABS.find((tab) => tab === args?.sub);
     if (sub !== undefined) this.cosmeticsSubTab = sub;
+    this.wishlist = loadWishlist();
     this.cosmetics ??= await fetchCosmetics();
+    if (this.ownedSnapshot === null) this.detectNewlyOwned();
     this.selectVisible(this.groupsForTab(this.activeTab));
+    // `item=<key>`: scroll to that card and highlight it.
+    if (typeof args?.item === "string" && args.item !== "") {
+      this.focusItem(args.item);
+    }
     await this.refresh();
   }
 
@@ -880,6 +1419,10 @@ export class StoreModal extends BaseModal {
     this.affiliateCode = null;
     this.openedPack = null;
     this.previewingCosmetic = null;
+    this.tryOn = null;
+    this.search = "";
+    this.highlightKey = null;
+    this.pendingScroll = false;
     this.pages.reset();
     this.selectVisible(this.groupsForTab(this.activeTab));
   }
