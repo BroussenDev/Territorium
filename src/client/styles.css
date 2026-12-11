@@ -1100,3 +1100,141 @@ setting-keybind {
     outline-color 0.1s,
     box-shadow 0.1s;
 }
+
+/* Reduce motion and flashes (Settings > Graphics, or the OS preference until
+   the player chooses). Accessibility.ts sets data-reduce-motion on the body.
+   Animations still run once, so anything waiting for animationend (the alert
+   frame, modal closing) still finishes. Shadow-root components and the map
+   canvas handle the setting in code. */
+[data-reduce-motion] *,
+[data-reduce-motion] *::before,
+[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* High contrast (Settings > Graphics). Accessibility.ts sets
+   data-high-contrast on the body. The values below are mirrored in
+   HighContrast.ts, where tests check their contrast ratios; keep both in
+   step. Written as attribute selectors on the utility classes so every
+   component follows without being edited. */
+body[data-high-contrast] {
+  --hc-text: #f4f7f5;
+  --hc-muted-text: #e3eae6;
+  --hc-disabled-text: #a3b0aa;
+  --hc-accent-text: #f7c85a;
+  --hc-brand-text: #6ee7b7;
+  --hc-panel: #0a1512;
+  --hc-panel-raised: #11221c;
+  --hc-focus: #ffd85a;
+  --hc-border-alpha: 0.55;
+  --hc-fill-alpha: 0.14;
+  --hc-scrim-alpha: 0.88;
+}
+
+/* Text: every low-alpha white and grey becomes near white. */
+body[data-high-contrast] [class*="text-white/"],
+body[data-high-contrast] [class*="text-gray-2"],
+body[data-high-contrast] [class*="text-gray-3"],
+body[data-high-contrast] [class*="text-gray-4"],
+body[data-high-contrast] [class*="text-gray-5"],
+body[data-high-contrast] [class*="text-slate-2"],
+body[data-high-contrast] [class*="text-slate-3"],
+body[data-high-contrast] [class*="text-slate-4"],
+body[data-high-contrast] [class*="text-slate-5"],
+body[data-high-contrast] [class*="text-zinc-"] {
+  color: var(--hc-muted-text) !important;
+}
+
+body[data-high-contrast] [class*="text-white/8"],
+body[data-high-contrast] [class*="text-white/9"] {
+  color: var(--hc-text) !important;
+}
+
+body[data-high-contrast] [class*="text-emerald-1"],
+body[data-high-contrast] [class*="text-emerald-2"],
+body[data-high-contrast] [class*="text-emerald-3"],
+body[data-high-contrast] [class*="text-emerald-4"] {
+  color: var(--hc-brand-text) !important;
+}
+
+body[data-high-contrast]
+  [class*="text-capital"]:not([class*="text-capital-ink"]),
+body[data-high-contrast] [class*="text-cyber-yellow"] {
+  color: var(--hc-accent-text) !important;
+}
+
+body[data-high-contrast] ::placeholder,
+body[data-high-contrast] [class*="placeholder:text-white"]::placeholder {
+  color: var(--hc-muted-text) !important;
+  opacity: 0.85 !important;
+}
+
+/* Surfaces: translucent panels become more opaque, so what is behind them
+   (the map, a page) does not wash the text out. Full-screen scrims keep
+   their job and only get darker. */
+body[data-high-contrast] [class*="bg-black/"] {
+  background-color: rgb(0 0 0 / var(--hc-scrim-alpha)) !important;
+}
+
+body[data-high-contrast] [class*="bg-white/"] {
+  background-color: rgb(255 255 255 / var(--hc-fill-alpha)) !important;
+}
+
+body[data-high-contrast] [class*="bg-plate-"][class*="/"] {
+  background-color: var(--hc-panel-raised) !important;
+}
+
+/* Borders and separators. */
+body[data-high-contrast] [class*="border-white/"],
+body[data-high-contrast] [class*="border-emerald-"][class*="/"] {
+  border-color: rgb(255 255 255 / var(--hc-border-alpha)) !important;
+}
+
+body[data-high-contrast] [class*="divide-white/"] > * + * {
+  border-color: rgb(255 255 255 / var(--hc-border-alpha)) !important;
+}
+
+body[data-high-contrast] [class*="bg-white/"][class*="h-px"],
+body[data-high-contrast] [class*="bg-white/"][class*="w-px"] {
+  background-color: rgb(255 255 255 / var(--hc-border-alpha)) !important;
+}
+
+/* Buttons and fields get a solid outline, so they read without their fill. */
+body[data-high-contrast] button:not([data-gamepad-focus]),
+body[data-high-contrast] [role="button"]:not([data-gamepad-focus]),
+body[data-high-contrast] select,
+body[data-high-contrast]
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body[data-high-contrast] textarea {
+  outline: 1.5px solid rgb(255 255 255 / var(--hc-border-alpha));
+  outline-offset: -1.5px;
+}
+
+/* Disabled stays distinguishable: dimmer text, a dashed outline. */
+body[data-high-contrast] button:disabled,
+body[data-high-contrast] input:disabled,
+body[data-high-contrast] select:disabled,
+body[data-high-contrast] textarea:disabled,
+body[data-high-contrast] [aria-disabled="true"] {
+  color: var(--hc-disabled-text) !important;
+  outline-style: dashed !important;
+  opacity: 0.6 !important;
+  cursor: not-allowed;
+}
+
+/* Thicker focus rings, including the game controller's. */
+body[data-high-contrast] :focus-visible {
+  outline: 4px solid var(--hc-focus) !important;
+  outline-offset: 2px !important;
+}
+
+body[data-high-contrast] [data-gamepad-focus] {
+  outline: 5px solid var(--hc-focus) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 10px rgb(255 216 90 / 0.3) !important;
+}

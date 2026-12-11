@@ -1,3 +1,4 @@
+import { reduceMotionEnabled } from "./Accessibility";
 // Leaving the page (back to the menu after a game, into another lobby,
 // reloading) in the desktop app: the curtain (index.html) fades in over the
 // page first, then the next page opens behind it and fades it out once
@@ -14,7 +15,7 @@ let leaving = false;
 function curtainShown(): boolean {
   const root = document.documentElement;
   if (!root.classList.contains("desktop-shell")) return false;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+  if (reduceMotionEnabled()) {
     return false;
   }
   return true;

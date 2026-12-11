@@ -6,12 +6,15 @@ import {
   GameUpdateType,
 } from "../../../core/game/GameUpdates";
 import { UserSettings } from "../../../core/game/UserSettings";
+import { reduceMotionEnabled } from "../../Accessibility";
 import { Controller } from "../../Controller";
 import { GameView, PlayerView } from "../../view";
 
 // Parameters for the alert animation
 const ALERT_SPEED = 1.6;
 const ALERT_COUNT = 2;
+// How long the steady border stays when motion is reduced.
+const STILL_ALERT_MS = 2500;
 const RETALIATION_WINDOW_TICKS = 15 * 10; // 15 seconds
 const ALERT_COOLDOWN_TICKS = 15 * 10; // 15 seconds
 
@@ -51,6 +54,11 @@ export class AlertFrame extends LitElement implements Controller {
 
     .alert-border.land-attack {
       border-color: #ffa500;
+    }
+
+    /* Reduced motion: the border shows steadily, without blinking. */
+    .alert-border.still {
+      opacity: 0.85;
     }
 
     .alert-border.animate {
@@ -249,6 +257,16 @@ export class AlertFrame extends LitElement implements Controller {
   render() {
     if (!this.isActive) {
       return html``;
+    }
+
+    if (reduceMotionEnabled()) {
+      if (this.animationTimeout === null) {
+        this.animationTimeout = window.setTimeout(
+          () => this.dismissAlert(),
+          STILL_ALERT_MS,
+        );
+      }
+      return html`<div class=${`alert-border still ${this.alertType}`}></div>`;
     }
 
     return html`

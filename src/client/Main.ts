@@ -15,6 +15,7 @@ import {
 import { toWireGameStartInfo } from "../core/Util";
 import { GameEnv } from "../core/configuration/Config";
 import { UserSettings } from "../core/game/UserSettings";
+import { initAccessibility } from "./Accessibility";
 import "./AccountModal";
 import { claimAccountNameIfMissing } from "./AccountNameClaim";
 import "./AccountSettingsModal";
@@ -1990,6 +1991,8 @@ const bootstrap = () => {
   // of the map. See issue #5098.
   installCtrlWheelZoomBlocker();
 
+  // Reduce motion / high contrast: body attributes, live with the settings.
+  initAccessibility();
   initLayout();
   new Client().initialize();
   initNavigation();

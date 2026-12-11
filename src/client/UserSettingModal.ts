@@ -796,6 +796,14 @@ export class UserSettingModal extends BaseModal {
     this.userSettings.setPowerSaving(!this.userSettings.powerSaving());
   }
 
+  private toggleReduceMotion() {
+    this.userSettings.setReduceMotion(!this.userSettings.reduceMotion());
+  }
+
+  private toggleHighContrast() {
+    this.userSettings.setHighContrast(!this.userSettings.highContrast());
+  }
+
   private toggleGraphicsAdvanced() {
     this.graphicsAdvancedOpen = !this.graphicsAdvancedOpen;
   }
@@ -1886,6 +1894,23 @@ export class UserSettingModal extends BaseModal {
         id="performance-overlay-toggle"
         .checked=${this.userSettings.performanceOverlay()}
         @change=${this.togglePerformanceOverlay}
+      ></setting-toggle>
+
+      <!-- Accessibility: reduce motion and flashes, high contrast -->
+      <setting-toggle
+        label="${translateText("user_setting.reduce_motion_label")}"
+        description="${translateText("user_setting.reduce_motion_desc")}"
+        id="reduce-motion-toggle"
+        .checked=${this.userSettings.reduceMotion()}
+        @change=${this.toggleReduceMotion}
+      ></setting-toggle>
+
+      <setting-toggle
+        label="${translateText("user_setting.high_contrast_label")}"
+        description="${translateText("user_setting.high_contrast_desc")}"
+        id="high-contrast-toggle"
+        .checked=${this.userSettings.highContrast()}
+        @change=${this.toggleHighContrast}
       ></setting-toggle>
 
       <!-- 🔧 Advanced -->

@@ -92,6 +92,20 @@ function storedGamesPlayed(): number {
 
 export const GRAPHICS_QUALITY_KEY = "settings.graphicsQuality";
 export const POWER_SAVING_KEY = "settings.powerSaving";
+export const REDUCE_MOTION_KEY = "settings.reduceMotion";
+export const HIGH_CONTRAST_KEY = "settings.highContrast";
+
+/** True when the operating system asks for reduced motion. */
+function osPrefersReducedMotion(): boolean {
+  try {
+    return (
+      globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ??
+      false
+    );
+  } catch {
+    return false;
+  }
+}
 // Actions that may share a key. Reset graphics only fires with its modifier
 // (altKey) held, and quick chat only without one.
 const SHARED_KEY_ACTIONS: ReadonlyArray<readonly [string, string]> = [
@@ -517,6 +531,30 @@ export class UserSettings {
 
   setPowerSaving(value: boolean) {
     this.setBool(POWER_SAVING_KEY, value);
+  }
+
+  /**
+   * Reduce motion and flashes. Until the player chooses, it follows the
+   * operating system's reduced-motion preference; their choice then wins.
+   */
+  reduceMotion(): boolean {
+    const stored = this.getCached(REDUCE_MOTION_KEY);
+    if (stored === "true") return true;
+    if (stored === "false") return false;
+    return osPrefersReducedMotion();
+  }
+
+  setReduceMotion(value: boolean) {
+    this.setBool(REDUCE_MOTION_KEY, value);
+  }
+
+  /** High contrast UI and stronger territory borders. Off by default. */
+  highContrast(): boolean {
+    return this.getBool(HIGH_CONTRAST_KEY, false);
+  }
+
+  setHighContrast(value: boolean) {
+    this.setBool(HIGH_CONTRAST_KEY, value);
   }
 
   /**

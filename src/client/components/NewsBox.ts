@@ -2,6 +2,7 @@ import { LitElement, html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import type { NewsItem } from "../../core/ApiSchemas";
 import type { ClientPlatform } from "../../core/Schemas";
+import { reduceMotionEnabled } from "../Accessibility";
 import { getNews } from "../Api";
 import { clientPlatform } from "../ClientPlatform";
 import { renderMarkdown } from "../Markdown";
@@ -135,6 +136,8 @@ export class NewsBox extends LitElement {
     this.stopCycle();
     if (this.items.length > 1) {
       this.cycleTimer = setInterval(() => {
+        // Reduced motion: no automatic rotation; the player pages by hand.
+        if (reduceMotionEnabled()) return;
         this.activeIndex = (this.activeIndex + 1) % this.items.length;
       }, CYCLE_INTERVAL_MS);
     }

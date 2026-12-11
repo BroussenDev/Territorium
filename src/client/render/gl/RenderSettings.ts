@@ -46,6 +46,11 @@ export interface ThemeSettings {
 
 export interface RenderSettings {
   theme: ThemeSettings;
+  /** Set from the Reduce motion setting (AccessibilityOverrides.ts). */
+  accessibility: {
+    /** Passes drop their pulsing, flashing and looping animations. */
+    reducedMotion: boolean;
+  };
   passEnabled: {
     terrain: boolean;
     territory: boolean;

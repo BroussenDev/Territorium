@@ -28,6 +28,7 @@ import {
 } from "../../../core/game/GameUpdates";
 import { SURVIVAL_WAVES } from "../../../core/game/Survival";
 import type { Winner } from "../../../core/Schemas";
+import { reduceMotionEnabled } from "../../Accessibility";
 import { responseHasLinkedIdentity } from "../../AccountIdentity";
 import {
   fetchChallenges,
@@ -860,9 +861,7 @@ export class WinModal extends LitElement implements Controller {
   private animatePlace(placed: { place: number; total: number }) {
     if (this.placeTimer !== null) clearInterval(this.placeTimer);
     this.placeTimer = null;
-    const reduced =
-      typeof matchMedia === "function" &&
-      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = reduceMotionEnabled();
     if (reduced || placed.total === placed.place) {
       this.shownPlace = placed.place;
       return;

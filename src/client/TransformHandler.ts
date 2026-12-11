@@ -1,5 +1,6 @@
 import { EventBus, GameEvent } from "../core/EventBus";
 import { Cell } from "../core/game/Game";
+import { reduceMotionEnabled } from "./Accessibility";
 import {
   CenterCameraEvent,
   DragEvent,
@@ -263,16 +264,23 @@ export class TransformHandler {
     }
     this.lastGoToCallTime = now;
 
+    // Reduced motion: the camera jumps to its target instead of gliding.
+    const instant = reduceMotionEnabled();
     const r = 1 - Math.pow(CAMERA_SMOOTHING, dt / 1000);
 
-    this.offsetX += Math.max(
-      Math.min((this.target.x - screenX) * r, CAMERA_MAX_SPEED),
-      -CAMERA_MAX_SPEED,
-    );
-    this.offsetY += Math.max(
-      Math.min((this.target.y - screenY) * r, CAMERA_MAX_SPEED),
-      -CAMERA_MAX_SPEED,
-    );
+    if (instant) {
+      this.offsetX += this.target.x - screenX;
+      this.offsetY += this.target.y - screenY;
+    } else {
+      this.offsetX += Math.max(
+        Math.min((this.target.x - screenX) * r, CAMERA_MAX_SPEED),
+        -CAMERA_MAX_SPEED,
+      );
+      this.offsetY += Math.max(
+        Math.min((this.target.y - screenY) * r, CAMERA_MAX_SPEED),
+        -CAMERA_MAX_SPEED,
+      );
+    }
 
     if (this.targetScale !== null) {
       const oldScale = this.scale;
@@ -282,8 +290,12 @@ export class TransformHandler {
       const smoothStep = diff * zoomR;
       const minStep =
         Math.sign(diff) * Math.min(Math.abs(diff), (6.0 * dt) / 1000);
-      this.scale +=
-        Math.abs(smoothStep) >= Math.abs(minStep) ? smoothStep : minStep;
+      if (instant) {
+        this.scale = this.targetScale;
+      } else {
+        this.scale +=
+          Math.abs(smoothStep) >= Math.abs(minStep) ? smoothStep : minStep;
+      }
       // Keep screen center pinned as scale changes: (canvasSize - mapSize) / (2 * scale)
       // shifts the apparent center when canvas != map dimensions (always on mobile).
       const { width: canvasWidth, height: canvasHeight } = this.boundingRect();

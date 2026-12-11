@@ -33,6 +33,8 @@ import { loadTerrainMap, TerrainMapData } from "../core/game/TerrainMapLoader";
 import {
   GRAPHICS_KEY,
   GRAPHICS_QUALITY_KEY,
+  HIGH_CONTRAST_KEY,
+  REDUCE_MOTION_KEY,
   USER_SETTINGS_CHANGED_EVENT,
   UserSettings,
 } from "../core/game/UserSettings";
@@ -101,6 +103,7 @@ import {
   showGLGate,
   trackGLInit,
 } from "./render/gl";
+import { applyAccessibilityOverrides } from "./render/gl/AccessibilityOverrides";
 import { qualityOverrides } from "./render/gl/GraphicsQuality";
 import { ALL_UNIT_TYPES, UnitState } from "./render/types";
 import { audioMixer, initAudioMixer } from "./sound/AudioMixer";
@@ -821,6 +824,10 @@ async function createClientGame(
         qualityOverrides(userSettings.graphicsQuality()),
       );
       applyGraphicsOverrides(settings, userSettings.graphicsOverrides());
+      applyAccessibilityOverrides(settings, {
+        reduceMotion: userSettings.reduceMotion(),
+        highContrast: userSettings.highContrast(),
+      });
       return settings;
     };
 
@@ -917,6 +924,20 @@ async function createClientGame(
       },
       { signal: graphicsListenerAbort.signal },
     );
+
+    // Reduce motion and high contrast apply live: effects switch and the
+    // borders are recolored from the new theme values.
+    const onAccessibilityChanged = (): void => {
+      regenerateRenderSettings();
+      refreshDerivedGraphics();
+    };
+    for (const key of [REDUCE_MOTION_KEY, HIGH_CONTRAST_KEY]) {
+      globalThis.addEventListener(
+        `${USER_SETTINGS_CHANGED_EVENT}:${key}`,
+        onAccessibilityChanged,
+        { signal: graphicsListenerAbort.signal },
+      );
+    }
 
     // Loaded on demand so lil-gui and the debug GUI stay out of the main bundle.
     // Two folders: "Effect Editor" and "Render Settings".

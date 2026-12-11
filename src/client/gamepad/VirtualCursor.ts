@@ -1,3 +1,4 @@
+import { reduceMotionEnabled } from "../Accessibility";
 import type { Vec2 } from "./GamepadMapping";
 
 /** Custom cursor art: a pointer with an emerald ring around its hot spot. */
@@ -56,6 +57,7 @@ export class VirtualCursor {
   pulse(): void {
     const el = this.el;
     if (el === null || typeof el.animate !== "function") return;
+    if (reduceMotionEnabled()) return;
     el.animate(
       [{ scale: "1" }, { scale: "0.78" }, { scale: "1" }] as Keyframe[],
       { duration: 140, easing: "ease-out" },

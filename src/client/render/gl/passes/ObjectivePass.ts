@@ -19,6 +19,7 @@ import {
   OBJECTIVE_TROOP_GROWTH_PERCENT,
 } from "../../../../core/game/Objectives";
 import { translateText } from "../../../Utils";
+import type { RenderSettings } from "../RenderSettings";
 import { renderDpr } from "../utils/Dpr";
 import { createProgram } from "../utils/GlUtils";
 
@@ -92,7 +93,10 @@ export class ObjectivePass {
   private titles: string[] = [];
   private subtitle = "";
 
-  constructor(gl: WebGL2RenderingContext) {
+  constructor(
+    gl: WebGL2RenderingContext,
+    private readonly settings?: RenderSettings,
+  ) {
     this.gl = gl;
     this.program = createProgram(gl, vertSrc, fragSrc);
     this.labelProgram = createProgram(gl, labelVertSrc, labelFragSrc);
@@ -165,7 +169,11 @@ export class ObjectivePass {
     gl.useProgram(this.program);
     gl.uniformMatrix3fv(this.uCamera, false, cameraMatrix);
     gl.uniform1f(this.uPx, px);
-    gl.uniform1f(this.uTime, performance.now() / 1000);
+    // Frozen when motion is reduced: no pinging ring, no contested pulse.
+    gl.uniform1f(
+      this.uTime,
+      this.settings?.accessibility.reducedMotion ? 0 : performance.now() / 1000,
+    );
     gl.uniform1f(this.uHighlight, this.highlight);
     gl.bindVertexArray(this.vao);
 
@@ -201,7 +209,9 @@ export class ObjectivePass {
     const px = 1 / Math.max(zoom, 1e-3);
     const dpr = renderDpr();
     const h = this.highlight;
-    const pulse = 1 + 0.05 * h * Math.sin((performance.now() / 1000) * Math.PI);
+    const pulse = this.settings?.accessibility.reducedMotion
+      ? 1
+      : 1 + 0.05 * h * Math.sin((performance.now() / 1000) * Math.PI);
     const titlePx = (TITLE_PX + (TITLE_HIGHLIGHT_PX - TITLE_PX) * h) * pulse;
 
     gl.useProgram(this.labelProgram);

@@ -1,4 +1,7 @@
 {
+  "accessibility": {
+    "reducedMotion": false
+  },
   "passEnabled": {
     "terrain": true,
     "territory": true,

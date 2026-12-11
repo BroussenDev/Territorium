@@ -2,6 +2,7 @@ import { colord } from "colord";
 import { html, LitElement, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { VictoryEffectAttributes } from "../../core/CosmeticSchemas";
+import { reduceMotionEnabled } from "../Accessibility";
 
 // Gold and white when a catalog palette has no usable color.
 const FALLBACK_COLORS = ["#facc15", "#ffffff"];
@@ -391,9 +392,7 @@ export function loadFlagImage(url: string): Promise<HTMLCanvasElement | null> {
 }
 
 export function prefersReducedMotion(): boolean {
-  return (
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
-  );
+  return reduceMotionEnabled();
 }
 
 /**

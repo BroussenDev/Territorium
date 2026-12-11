@@ -245,13 +245,16 @@ export class FxShockwavePass {
   // fixed so an EMP always reads as an EMP.
   pushEmpBurst(x: number, y: number): void {
     const fx = this.settings.fx;
+    // With reduced motion the white flash and flickering lightning give way
+    // to the plain expanding ring SAM interceptions use.
+    const calm = this.settings.accessibility.reducedMotion;
     this.active.push({
       x,
       y,
       startMs: this.timeFn(),
       durationMs: fx.empBurstDurationMs,
       maxRadius: fx.empBurstRadius,
-      style: STYLE_EMP_BURST,
+      style: calm ? 0 : STYLE_EMP_BURST,
       colors: [WHITE],
       speed: 1,
       transitionSpeed: 0,

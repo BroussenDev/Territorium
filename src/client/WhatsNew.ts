@@ -8,6 +8,7 @@ import {
 } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { assetUrl } from "../core/AssetUrls";
+import { reduceMotionEnabled } from "./Accessibility";
 import { translateText } from "./Utils";
 
 /**
@@ -111,9 +112,7 @@ export function openWhatsNew(): void {
 }
 
 function prefersReducedMotion(): boolean {
-  return (
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
-  );
+  return reduceMotionEnabled();
 }
 
 /** Drawn with the emerald outline and the gold accents of the capital. */

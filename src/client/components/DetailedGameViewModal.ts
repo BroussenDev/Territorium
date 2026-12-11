@@ -5,6 +5,7 @@ import { UserMeResponse } from "../../core/ApiSchemas";
 import { GameMapType } from "../../core/game/Game";
 import { isVersusGameType } from "../../core/game/Versus";
 import { PublicGameInfo, PublicGames } from "../../core/Schemas";
+import { reduceMotionEnabled } from "../Accessibility";
 import { getDesktopSessionState } from "../Auth";
 import { crazyGamesSDK } from "../CrazyGamesSDK";
 import { isDesktopShell, type DesktopSessionState } from "../DesktopShell";
@@ -236,7 +237,7 @@ export class DetailedGameViewModal extends BaseModal {
   }
 
   protected updated(): void {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduceMotionEnabled()) return;
     for (const el of this.slotElements()) {
       const previousTop = this.slotTops.get(el.dataset.lobbySlot ?? "");
       if (previousTop === undefined) continue;
