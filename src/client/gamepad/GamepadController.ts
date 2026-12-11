@@ -160,6 +160,15 @@ export class GamepadController {
     void queryBridgePadType().then((type) => {
       this.padTypeQuery = false;
       if (type === this.bridgePadType) return;
+      // A momentary "unknown" (Steam between two frames) must not flip the
+      // icons back once the app has named the pad.
+      if (
+        type === "unknown" &&
+        this.bridgePadType !== null &&
+        this.bridgePadType !== "unknown"
+      ) {
+        return;
+      }
       const before = this.glyphStyle();
       this.bridgePadType = type;
       if (this.padActive && this.glyphStyle() !== before) {

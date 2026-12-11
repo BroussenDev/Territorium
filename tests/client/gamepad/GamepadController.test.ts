@@ -445,6 +445,39 @@ describe("FocusNavigator", () => {
     expect(a.hasAttribute("data-gamepad-focus")).toBe(true);
   });
 
+  it("pressing LB/RB several times in a row steps once each, even before the bar updates", () => {
+    document.body.innerHTML = "";
+    const bar = document.createElement("div");
+    const pages = ["page-play", "page-modes", "page-store", "page-clans"].map(
+      (id, k) => {
+        const b = document.createElement("button");
+        b.className = "nav-menu-item";
+        b.dataset.page = id;
+        rect(b, 10 + k * 120, 10);
+        bar.appendChild(b);
+        return b;
+      },
+    );
+    pages[0].classList.add("active");
+    document.body.appendChild(bar);
+    const clicked: string[] = [];
+    for (const b of pages) {
+      // The page change is not applied: "active" stays on the first page.
+      b.addEventListener("click", () => clicked.push(b.dataset.page!));
+    }
+    const n = new FocusNavigator();
+    n.switchTab(1);
+    n.switchTab(1);
+    n.switchTab(1);
+    n.switchTab(-1);
+    expect(clicked).toEqual([
+      "page-modes",
+      "page-store",
+      "page-clans",
+      "page-store",
+    ]);
+  });
+
   it("LB/RB switch the pages of the main menu bar, not the utility icons", () => {
     document.body.innerHTML = "";
     const bar = document.createElement("div");

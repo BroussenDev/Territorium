@@ -237,7 +237,9 @@ export function chooseGlyphStyle(
   padId: string,
 ): PadStyle {
   if (setting === "xbox" || setting === "playstation") return setting;
-  if (bridgeType !== null) return padStyleFromBridge(bridgeType);
+  if (bridgeType !== null && bridgeType !== "unknown") {
+    return padStyleFromBridge(bridgeType);
+  }
   return padStyleFromId(padId);
 }
 

@@ -64,9 +64,14 @@ describe("glyph style choice", () => {
 
   it("Auto follows the desktop app when there is one", () => {
     expect(chooseGlyphStyle("auto", "playstation", XBOX)).toBe("playstation");
-    for (const t of ["xbox", "switch", "deck", "unknown"] as const) {
+    for (const t of ["xbox", "switch", "deck"] as const) {
       expect(chooseGlyphStyle("auto", t, SONY)).toBe("xbox");
     }
+  });
+
+  it("Auto reads the pad id when the app cannot tell which pad it is", () => {
+    expect(chooseGlyphStyle("auto", "unknown", SONY)).toBe("playstation");
+    expect(chooseGlyphStyle("auto", "unknown", XBOX)).toBe("xbox");
   });
 
   it("Auto falls back to the pad id without a bridge", () => {

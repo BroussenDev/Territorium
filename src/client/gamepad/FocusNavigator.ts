@@ -21,6 +21,9 @@ const FOCUSABLE =
   'button, a[href], input, select, textarea, summary, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="menuitem"], [role="option"], [tabindex]:not([tabindex="-1"])';
 
 /** Anything the navigator treats as the top modal layer. */
+/** How long the last chosen menu page outranks the bar's "active" mark. */
+const PAGE_MEMORY_MS = 1500;
+
 const MODAL_SELECTOR =
   'o-modal, [aria-modal="true"], [data-gamepad-modal], build-menu';
 
@@ -113,6 +116,7 @@ export function findTopModal(doc: Document = document): Element | null {
 /** Spatial focus navigation over light DOM and open shadow roots. */
 export class FocusNavigator {
   private current: Element | null = null;
+  private lastPage: { id: string; at: number } | null = null;
 
   /**
    * A text field was focused with A (element) or left (null): the controller
@@ -242,9 +246,19 @@ export class FocusNavigator {
       }
     });
     if (items.length < 2) return false;
-    let i = items.findIndex((t) => t.classList.contains("active"));
+    // The bar marks the new page "active" only once the page change has run
+    // (it can wait for a close confirmation), so presses in quick succession
+    // step from the page this navigator chose last, not from the stale mark.
+    const now = Date.now();
+    let i = -1;
+    if (this.lastPage !== null && now - this.lastPage.at < PAGE_MEMORY_MS) {
+      const last = this.lastPage.id;
+      i = items.findIndex((t) => t.dataset.page === last);
+    }
+    if (i < 0) i = items.findIndex((t) => t.classList.contains("active"));
     if (i < 0) i = 0;
     const next = items[(i + delta + items.length) % items.length];
+    this.lastPage = { id: next.dataset.page ?? "", at: now };
     next.click();
     this.setFocus(next);
     return true;

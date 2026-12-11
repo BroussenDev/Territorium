@@ -76,6 +76,9 @@ export class VirtualCursor {
     el.style.cssText =
       "position:fixed;left:0;top:0;width:40px;height:40px;z-index:2147483000;" +
       "pointer-events:none;display:none;will-change:transform;" +
+      // The press animation scales around the tip, not the middle of the
+      // box, or the tip would slide away and back on every click.
+      `transform-origin:${HOT_SPOT}px ${HOT_SPOT}px;` +
       "filter:drop-shadow(0 2px 3px rgba(0,0,0,0.6));";
     el.innerHTML = CURSOR_SVG;
     this.doc.body.appendChild(el);
