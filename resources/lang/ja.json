@@ -1443,7 +1443,17 @@
     "step_ready": "プレイ",
     "subtitle": "画面下の旗からいつでも変更できます。",
     "suggested": "おすすめ",
-    "title": "言語を選択"
+    "title": "言語を選択",
+    "controller_controls": "主な操作",
+    "controller_detected": "コントローラーを検出しました: {name}",
+    "controller_generic": "汎用コントローラー",
+    "controller_preview": "ゲーム内のアイコン:",
+    "controller_sticks": "カーソルとマップ",
+    "controller_subtitle": "ボタンを押したりスティックを動かしたりして、コントローラーが動作することを確認し、好みに合わせて調整しましょう。",
+    "controller_title": "あなたのコントローラー",
+    "controller_waiting": "コントローラーのボタンを押すと検出されます。",
+    "done": "完了",
+    "step_controller": "コントローラー"
   },
   "flags": {
     "chevron_royal": "ロイヤル シェブロン",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "画面上のヒントに表示するボタンの記号です。自動ではお使いのコントローラーに合わせます。",
     "controller_icons_auto": "自動",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "コントローラー設定",
+    "controller_setup_desc": "コントローラーを確認し、アイコン、カーソル、振動を調整します。",
+    "controller_setup_run": "コントローラー設定をもう一度実行"
   },
   "username": {
     "account_invalid_chars": "ユーザー名は英字、数字、アンダースコア、ハイフンのみ使用できます。",

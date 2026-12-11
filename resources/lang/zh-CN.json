@@ -1443,7 +1443,17 @@
     "step_ready": "开始游戏",
     "subtitle": "你可以随时通过屏幕底部的旗帜更改语言。",
     "suggested": "推荐",
-    "title": "选择你的语言"
+    "title": "选择你的语言",
+    "controller_controls": "主要操作",
+    "controller_detected": "已检测到手柄：{name}",
+    "controller_generic": "通用手柄",
+    "controller_preview": "游戏中的图标：",
+    "controller_sticks": "光标与地图",
+    "controller_subtitle": "按下按钮、推动摇杆，确认手柄正常工作，然后按喜好进行调整。",
+    "controller_title": "你的手柄",
+    "controller_waiting": "按下手柄上的任意按钮即可检测。",
+    "done": "完成",
+    "step_controller": "手柄"
   },
   "flags": {
     "chevron_royal": "皇家雪佛龙",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "屏幕提示中显示哪种按钮符号。自动会跟随你的手柄。",
     "controller_icons_auto": "自动",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "手柄设置",
+    "controller_setup_desc": "检查手柄，并调整图标、光标和震动。",
+    "controller_setup_run": "重新运行手柄设置"
   },
   "username": {
     "account_invalid_chars": "用户名只能包含字母、数字、下划线、连字符和单词之间的单个空格。",

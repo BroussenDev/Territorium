@@ -22,6 +22,7 @@ import "./components/baseComponents/setting/SettingSlider";
 import "./components/baseComponents/setting/SettingToggle";
 import { BaseModal } from "./components/BaseModal";
 import "./components/DiscordShareToggle";
+import { openControllerSetup } from "./components/FirstLaunchLanguage";
 import "./components/GraphicsAdvancedSettings";
 import type { GraphicsAdvancedSettings } from "./components/GraphicsAdvancedSettings";
 import "./components/GraphicsCheck";
@@ -2163,6 +2164,26 @@ export class UserSettingModal extends BaseModal {
             !this.userSettings.gamepadVibration(),
           )}
       ></setting-toggle>
+      <div
+        class="flex w-full flex-row items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/5 p-4"
+      >
+        <div class="mr-4 flex min-w-0 flex-1 flex-col">
+          <div class="mb-1 block text-base font-bold text-white">
+            ${translateText("user_setting.controller_setup")}
+          </div>
+          <div class="text-sm leading-snug text-white/50">
+            ${translateText("user_setting.controller_setup_desc")}
+          </div>
+        </div>
+        <button
+          type="button"
+          id="controller-setup-button"
+          class="shrink-0 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/15"
+          @click=${() => openControllerSetup()}
+        >
+          ${translateText("user_setting.controller_setup_run")}
+        </button>
+      </div>
 
       <setting-slider
         label="${translateText("user_setting.nuke_alliance_safety_label")}"

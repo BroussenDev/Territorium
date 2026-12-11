@@ -1443,7 +1443,17 @@
     "step_ready": "Igraj",
     "subtitle": "Kadar koli ga lahko spremenite z zastavico na dnu zaslona.",
     "suggested": "Predlagano",
-    "title": "Izberite jezik"
+    "title": "Izberite jezik",
+    "controller_controls": "Glavno upravljanje",
+    "controller_detected": "Krmilnik zaznan: {name}",
+    "controller_generic": "Splošni krmilnik",
+    "controller_preview": "Ikone v igri:",
+    "controller_sticks": "Kazalec in zemljevid",
+    "controller_subtitle": "Pritiskajte gumbe in premikajte palčke, da preverite, ali krmilnik deluje, nato ga nastavite po svojem.",
+    "controller_title": "Vaš krmilnik",
+    "controller_waiting": "Pritisnite gumb na krmilniku, da bo zaznan.",
+    "done": "Končano",
+    "step_controller": "Krmilnik"
   },
   "flags": {
     "chevron_royal": "Royal Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Katere simbole gumbov prikazujejo namigi na zaslonu. Samodejno sledi vašemu krmilniku.",
     "controller_icons_auto": "Samodejno",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Nastavitev krmilnika",
+    "controller_setup_desc": "Preverite krmilnik in prilagodite ikone, kazalec in vibracijo.",
+    "controller_setup_run": "Znova zaženi nastavitev krmilnika"
   },
   "username": {
     "account_invalid_chars": "Uporabniško ime lahko vsebuje samo črke, številke, podčrtaje, vezaje in posamezne presledke med besedami.",

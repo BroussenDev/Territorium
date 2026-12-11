@@ -1443,7 +1443,17 @@
     "step_ready": "Jouer",
     "subtitle": "Vous pourrez la changer à tout moment avec le drapeau en bas de l'écran.",
     "suggested": "Suggérée",
-    "title": "Choisissez votre langue"
+    "title": "Choisissez votre langue",
+    "controller_controls": "Commandes principales",
+    "controller_detected": "Manette détectée : {name}",
+    "controller_generic": "Manette générique",
+    "controller_preview": "Icônes en jeu :",
+    "controller_sticks": "Curseur et carte",
+    "controller_subtitle": "Appuyez sur les boutons et bougez les sticks pour vérifier que votre manette fonctionne, puis réglez-la à votre goût.",
+    "controller_title": "Votre manette",
+    "controller_waiting": "Appuyez sur un bouton de votre manette pour la détecter.",
+    "done": "Terminé",
+    "step_controller": "Manette"
   },
   "flags": {
     "chevron_royal": "Chevron royal",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Quels symboles de boutons les indications à l'écran affichent. Auto suit votre manette.",
     "controller_icons_auto": "Auto",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Configuration de la manette",
+    "controller_setup_desc": "Vérifiez votre manette et réglez ses icônes, son curseur et ses vibrations.",
+    "controller_setup_run": "Relancer la configuration de la manette"
   },
   "username": {
     "account_invalid_chars": "Les pseudonymes peuvent uniquement contenir des lettres, chiffres, tirets et espaces.",

@@ -1443,7 +1443,17 @@
     "step_ready": "Hrát",
     "subtitle": "Kdykoli ho můžete změnit pomocí vlajky dole na obrazovce.",
     "suggested": "Doporučený",
-    "title": "Vyberte si jazyk"
+    "title": "Vyberte si jazyk",
+    "controller_controls": "Hlavní ovládání",
+    "controller_detected": "Ovladač rozpoznán: {name}",
+    "controller_generic": "Obecný ovladač",
+    "controller_preview": "Ikony ve hře:",
+    "controller_sticks": "Kurzor a mapa",
+    "controller_subtitle": "Mačkejte tlačítka a pohybujte páčkami, abyste zkontrolovali, že ovladač funguje, a pak si ho nastavte podle sebe.",
+    "controller_title": "Váš ovladač",
+    "controller_waiting": "Stiskněte tlačítko na ovladači, aby se rozpoznal.",
+    "done": "Hotovo",
+    "step_controller": "Ovladač"
   },
   "flags": {
     "chevron_royal": "Royal Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Které symboly tlačítek se zobrazí v nápovědě na obrazovce. Automaticky se řídí vaším ovladačem.",
     "controller_icons_auto": "Automaticky",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Nastavení ovladače",
+    "controller_setup_desc": "Zkontrolujte ovladač a upravte ikony, kurzor a vibrace.",
+    "controller_setup_run": "Spustit nastavení ovladače znovu"
   },
   "username": {
     "account_invalid_chars": "Uživatelské jméno smí obsahovat pouze písmena, číslice, podtržítka, spojovníky a mezi slovy vždy jen jednu mezeru.",

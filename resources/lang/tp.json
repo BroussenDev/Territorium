@@ -630,7 +630,10 @@
     "controller_button_icons_desc": "sitelen nena seme li lon lipu pi pana sona. ilo li alasa e ilo pali sina.",
     "controller_icons_auto": "ilo",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "nasin ilo pana",
+    "controller_setup_desc": "o lukin e ilo pana. o ante e sitelen, ilo lukin, utala.",
+    "controller_setup_run": "o open sin e nasin ilo pana"
   },
   "username": {
     "enter_username": "o wile e nimi",
@@ -742,5 +745,17 @@
       "video_legend": "sitelen tawa pi pini musi li pana e jan nanpa luka. nimi jan en ma ona li lon. ona li ante lon musi. linja sina li suli.",
       "video_legend_title": "lipu pi sitelen tawa"
     }
+  },
+  "first_launch": {
+    "controller_controls": "nasin ilo suli",
+    "controller_detected": "mi alasa e ilo pana: {name}",
+    "controller_generic": "ilo pana",
+    "controller_preview": "sitelen lili lon musi:",
+    "controller_sticks": "ilo lukin en sitelen ma",
+    "controller_subtitle": "o pilin e nena. o tawa e ilo. ni la sina sona e pali ilo. tenpo kama la o ante e ona.",
+    "controller_title": "ilo pana sina",
+    "controller_waiting": "o pilin e nena wan lon ilo pana. ni la mi alasa e ona.",
+    "done": "pini",
+    "step_controller": "ilo pana"
   }
 }

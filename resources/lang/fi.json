@@ -1443,7 +1443,17 @@
     "step_ready": "Pelaa",
     "subtitle": "Voit vaihtaa sen milloin tahansa näytön alareunan lipusta.",
     "suggested": "Ehdotettu",
-    "title": "Valitse kieli"
+    "title": "Valitse kieli",
+    "controller_controls": "Pääohjaimet",
+    "controller_detected": "Ohjain tunnistettu: {name}",
+    "controller_generic": "Yleisohjain",
+    "controller_preview": "Kuvakkeet pelissä:",
+    "controller_sticks": "Kohdistin ja kartta",
+    "controller_subtitle": "Paina painikkeita ja liikuta ohjaussauvoja varmistaaksesi, että ohjain toimii, ja säädä se sitten mieleisekseksi.",
+    "controller_title": "Ohjaimesi",
+    "controller_waiting": "Tunnista ohjain painamalla jotakin sen painiketta.",
+    "done": "Valmis",
+    "step_controller": "Ohjain"
   },
   "flags": {
     "chevron_royal": "Kuninkaallinen Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Mitä painikesymboleja näytön vihjeet näyttävät. Automaattinen seuraa ohjaintasi.",
     "controller_icons_auto": "Automaattinen",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Ohjaimen asetukset",
+    "controller_setup_desc": "Tarkista ohjain ja säädä sen kuvakkeet, kohdistin ja värinä.",
+    "controller_setup_run": "Suorita ohjaimen asetukset uudelleen"
   },
   "username": {
     "account_invalid_chars": "Käyttäjätunnus voi sisältää vain kirjaimia, numeroita, alaviivoja, yhdysmerkkejä ja yksittäisiä välilyöntejä sanojen välissä.",

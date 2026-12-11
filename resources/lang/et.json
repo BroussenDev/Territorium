@@ -1443,7 +1443,17 @@
     "step_ready": "Mängi",
     "subtitle": "Saad seda igal ajal muuta ekraani allservas oleva lipu kaudu.",
     "suggested": "Soovitatud",
-    "title": "Vali oma keel"
+    "title": "Vali oma keel",
+    "controller_controls": "Peamised juhtnupud",
+    "controller_detected": "Kontroller tuvastatud: {name}",
+    "controller_generic": "Üldine kontroller",
+    "controller_preview": "Ikoonid mängus:",
+    "controller_sticks": "Kursor ja kaart",
+    "controller_subtitle": "Vajuta nuppe ja liiguta juhtkangi, et kontrollida, kas kontroller töötab, ning seejärel seadista see enda moodi.",
+    "controller_title": "Sinu kontroller",
+    "controller_waiting": "Tuvastamiseks vajuta kontrolleril mõnda nuppu.",
+    "done": "Valmis",
+    "step_controller": "Kontroller"
   },
   "flags": {
     "chevron_royal": "Kuninglik Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Milliseid nupusümboleid ekraanil olevad vihjed näitavad. Automaatne järgib sinu kontrollerit.",
     "controller_icons_auto": "Automaatne",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Kontrolleri seadistus",
+    "controller_setup_desc": "Kontrolli oma kontrollerit ning seadista selle ikoonid, kursor ja vibratsioon.",
+    "controller_setup_run": "Käivita kontrolleri seadistus uuesti"
   },
   "username": {
     "account_invalid_chars": "Kasutajanimi võib sisaldada ainult tähti, numbreid, allkriipse, sidekriipse ja üksikuid tühikuid sõnade vahel.",

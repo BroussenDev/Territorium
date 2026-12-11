@@ -1443,7 +1443,17 @@
     "step_ready": "Παιχνίδι",
     "subtitle": "Μπορείτε να την αλλάξετε ανά πάσα στιγμή από τη σημαία στο κάτω μέρος της οθόνης.",
     "suggested": "Προτεινόμενη",
-    "title": "Επιλέξτε τη γλώσσα σας"
+    "title": "Επιλέξτε τη γλώσσα σας",
+    "controller_controls": "Βασικά χειριστήρια",
+    "controller_detected": "Εντοπίστηκε χειριστήριο: {name}",
+    "controller_generic": "Γενικό χειριστήριο",
+    "controller_preview": "Εικονίδια στο παιχνίδι:",
+    "controller_sticks": "Δρομέας και χάρτης",
+    "controller_subtitle": "Πατήστε κουμπιά και κινήστε τους μοχλούς για να δείτε ότι το χειριστήριο λειτουργεί και μετά ρυθμίστε το όπως θέλετε.",
+    "controller_title": "Το χειριστήριό σας",
+    "controller_waiting": "Πατήστε ένα κουμπί στο χειριστήριο για να εντοπιστεί.",
+    "done": "Έτοιμο",
+    "step_controller": "Χειριστήριο"
   },
   "flags": {
     "chevron_royal": "Royal Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Ποια σύμβολα κουμπιών εμφανίζουν οι υποδείξεις στην οθόνη. Το Αυτόματο ακολουθεί το χειριστήριό σας.",
     "controller_icons_auto": "Αυτόματο",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Ρύθμιση χειριστηρίου",
+    "controller_setup_desc": "Ελέγξτε το χειριστήριο και ρυθμίστε τα εικονίδια, τον δρομέα και τη δόνηση.",
+    "controller_setup_run": "Επανεκτέλεση της ρύθμισης χειριστηρίου"
   },
   "username": {
     "account_invalid_chars": "Το όνομα χρήστη μπορεί να περιέχει μόνο γράμματα, αριθμούς, κάτω παύλες, παύλες και μεμονωμένα κενά μεταξύ των λέξεων.",

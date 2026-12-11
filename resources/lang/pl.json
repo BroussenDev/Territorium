@@ -1443,7 +1443,17 @@
     "step_ready": "Graj",
     "subtitle": "Możesz go zmienić w każdej chwili za pomocą flagi na dole ekranu.",
     "suggested": "Sugerowany",
-    "title": "Wybierz język"
+    "title": "Wybierz język",
+    "controller_controls": "Główne sterowanie",
+    "controller_detected": "Wykryto kontroler: {name}",
+    "controller_generic": "Kontroler ogólny",
+    "controller_preview": "Ikony w grze:",
+    "controller_sticks": "Kursor i mapa",
+    "controller_subtitle": "Naciskaj przyciski i poruszaj drążkami, aby sprawdzić, czy kontroler działa, a potem dostosuj go do siebie.",
+    "controller_title": "Twój kontroler",
+    "controller_waiting": "Naciśnij przycisk na kontrolerze, aby go wykryć.",
+    "done": "Gotowe",
+    "step_controller": "Kontroler"
   },
   "flags": {
     "chevron_royal": "Królewski szewron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Jakie symbole przycisków pokazują podpowiedzi na ekranie. Automatycznie dopasowuje się do twojego kontrolera.",
     "controller_icons_auto": "Automatycznie",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Konfiguracja kontrolera",
+    "controller_setup_desc": "Sprawdź kontroler i dostosuj ikony, kursor oraz wibracje.",
+    "controller_setup_run": "Uruchom konfigurację kontrolera ponownie"
   },
   "username": {
     "account_invalid_chars": "Nazwa użytkownika może zawierać tylko litery, cyfry, podkreślenia, łączniki i pojedyncze spacje między słowami.",

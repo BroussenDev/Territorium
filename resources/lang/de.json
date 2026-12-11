@@ -1443,7 +1443,17 @@
     "step_ready": "Spielen",
     "subtitle": "Du kannst sie jederzeit über die Flagge unten auf dem Bildschirm ändern.",
     "suggested": "Vorgeschlagen",
-    "title": "Wähle deine Sprache"
+    "title": "Wähle deine Sprache",
+    "controller_controls": "Wichtigste Steuerung",
+    "controller_detected": "Controller erkannt: {name}",
+    "controller_generic": "Allgemeiner Controller",
+    "controller_preview": "Symbole im Spiel:",
+    "controller_sticks": "Cursor und Karte",
+    "controller_subtitle": "Drücke Tasten und bewege die Sticks, um zu prüfen, ob dein Controller funktioniert, und stelle ihn dann nach deinem Geschmack ein.",
+    "controller_title": "Dein Controller",
+    "controller_waiting": "Drücke eine Taste an deinem Controller, damit er erkannt wird.",
+    "done": "Fertig",
+    "step_controller": "Controller"
   },
   "flags": {
     "chevron_royal": "Königlicher Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Welche Tastensymbole die Hinweise auf dem Bildschirm zeigen. Auto richtet sich nach deinem Controller.",
     "controller_icons_auto": "Auto",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Controller-Einrichtung",
+    "controller_setup_desc": "Prüfe deinen Controller und passe Symbole, Cursor und Vibration an.",
+    "controller_setup_run": "Controller-Einrichtung erneut starten"
   },
   "username": {
     "account_invalid_chars": "Benutzername darf nur Buchstaben, Zahlen, Leerzeichen und Unterstriche enthalten.",

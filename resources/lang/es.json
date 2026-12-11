@@ -1443,7 +1443,17 @@
     "step_ready": "Jugar",
     "subtitle": "Puedes cambiarlo en cualquier momento con la bandera de la parte inferior de la pantalla.",
     "suggested": "Sugerido",
-    "title": "Elige tu idioma"
+    "title": "Elige tu idioma",
+    "controller_controls": "Controles principales",
+    "controller_detected": "Mando detectado: {name}",
+    "controller_generic": "Mando genérico",
+    "controller_preview": "Iconos en el juego:",
+    "controller_sticks": "Cursor y mapa",
+    "controller_subtitle": "Pulsa botones y mueve los sticks para comprobar que tu mando funciona; después ajústalo a tu gusto.",
+    "controller_title": "Tu mando",
+    "controller_waiting": "Pulsa un botón del mando para detectarlo.",
+    "done": "Hecho",
+    "step_controller": "Mando"
   },
   "flags": {
     "chevron_royal": "Chevrón real",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Qué símbolos de botones muestran las ayudas en pantalla. Automático sigue a tu mando.",
     "controller_icons_auto": "Automático",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Configuración del mando",
+    "controller_setup_desc": "Comprueba tu mando y ajusta sus iconos, el cursor y la vibración.",
+    "controller_setup_run": "Volver a ejecutar la configuración del mando"
   },
   "username": {
     "account_invalid_chars": "El nombre de usuario solo puede contener letras, números, guiones bajos, guiones y espacios simples entre palabras.",

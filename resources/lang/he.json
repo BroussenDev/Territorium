@@ -1443,7 +1443,17 @@
     "step_ready": "שחק",
     "subtitle": "אפשר לשנות אותה בכל עת דרך הדגל בתחתית המסך.",
     "suggested": "מומלצת",
-    "title": "בחרו שפה"
+    "title": "בחרו שפה",
+    "controller_controls": "פקדים עיקריים",
+    "controller_detected": "זוהה בקר: {name}",
+    "controller_generic": "בקר כללי",
+    "controller_preview": "סמלים במשחק:",
+    "controller_sticks": "סמן ומפה",
+    "controller_subtitle": "לחצו על כפתורים והזיזו את הסטיקים כדי לוודא שהבקר עובד, ואז התאימו אותו לטעמכם.",
+    "controller_title": "הבקר שלכם",
+    "controller_waiting": "לחצו על כפתור בבקר כדי שיזוהה.",
+    "done": "סיום",
+    "step_controller": "בקר"
   },
   "flags": {
     "chevron_royal": "רויאל שברון",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "אילו סמלי כפתורים יוצגו ברמזים שעל המסך. אוטומטי עוקב אחר הבקר שלך.",
     "controller_icons_auto": "אוטומטי",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "הגדרת הבקר",
+    "controller_setup_desc": "בדקו את הבקר והתאימו את הסמלים, הסמן והרטט.",
+    "controller_setup_run": "הפעלת הגדרת הבקר מחדש"
   },
   "username": {
     "account_invalid_chars": "שם משתמש יכול להכיל רק אותיות, מספרים, קווים תחתונים, מקפים ורווחים בודדים בין מילים.",

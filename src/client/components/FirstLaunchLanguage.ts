@@ -1,11 +1,27 @@
 import { html, LitElement } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
+import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { assetUrl } from "../../core/AssetUrls";
 import {
   AudioCategory,
   getDefaultKeybinds,
   UserSettings,
 } from "../../core/game/UserSettings";
+import { highContrastEnabled, reduceMotionEnabled } from "../Accessibility";
+import {
+  getGamepadController,
+  type GamepadController,
+} from "../gamepad/GamepadController";
+import { glyphSvg, type GlyphToken } from "../gamepad/GamepadHints";
+import { isUsablePad, type PadFrame } from "../gamepad/GamepadManager";
+import {
+  chooseGlyphStyle,
+  cleanPadName,
+  type BridgePadType,
+  type PadStyle,
+} from "../gamepad/GamepadMapping";
+import { queryBridgePadType } from "../gamepad/PadBridge";
+import { padTesterSvg, updatePadTester } from "../gamepad/PadTester";
 import {
   keybindConflicts,
   readUserKeybinds,
@@ -19,7 +35,14 @@ import {
   translateText,
 } from "../Utils";
 import "./baseComponents/setting/SettingKeybind";
+import "./baseComponents/setting/SettingSelect";
 import "./baseComponents/setting/SettingSlider";
+import "./baseComponents/setting/SettingToggle";
+import {
+  firstLaunchSteps,
+  type FirstLaunchStep,
+  type InputDevice,
+} from "./FirstLaunchSteps";
 import "./GraphicsCheck";
 
 export interface FirstLaunchLanguageEntry {
@@ -29,7 +52,12 @@ export interface FirstLaunchLanguageEntry {
   svg: string;
 }
 
-type Step = "language" | "audio" | "graphics" | "keys" | "ready";
+type Step = FirstLaunchStep;
+
+// A real mouse event this soon after a pad press is Steam Input echoing the
+// press as a click, not the mouse taking over.
+const PAD_ECHO_MS = 600;
+const PAD_TYPE_POLL_MS = 4000;
 
 /** Fired on window when the first-launch setup closes. */
 export const FIRST_LAUNCH_DONE_EVENT = "first-launch-done";
@@ -97,6 +125,22 @@ export class FirstLaunchLanguage extends LitElement {
   @state() private keybinds: UserKeybinds = {};
   @state() private conflict: string | null = null;
   @state() private previewing = false;
+  // Reopened from Settings: only this step, then closes.
+  @property({ attribute: false }) only: Step | null = null;
+  // The pad driver; the page-wide one unless a test brings its own.
+  @property({ attribute: false }) padController: GamepadController | null =
+    null;
+  // A pad was detected (null: none yet), by its cleaned name.
+  @state() private padName: string | null = null;
+  // The pad was pressed or moved during the setup, not just plugged in.
+  @state() private padUsed = false;
+  @state() private lastDevice: InputDevice | null = null;
+  @state() private bridgeType: BridgePadType | null = null;
+  private padId = "";
+  private pads: GamepadController | null = null;
+  private stopFrames: (() => void) | null = null;
+  private lastPadAt = -Infinity;
+  private lastTypePoll = -Infinity;
 
   private readonly userSettings = new UserSettings();
   private readonly defaultKeybinds = getDefaultKeybinds(Platform.isMac);
@@ -109,25 +153,149 @@ export class FirstLaunchLanguage extends LitElement {
     super.connectedCallback();
     // The game already runs in the suggested language: keep it selected.
     if (this.suggested !== null) this.selected = this.suggested;
-    this.userSettings.setAudioVolume("master", FIRST_LAUNCH_MASTER_VOLUME);
+    if (this.only !== null) this.step = this.only;
+    else {
+      this.userSettings.setAudioVolume("master", FIRST_LAUNCH_MASTER_VOLUME);
+    }
     this.keybinds = readUserKeybinds(this.userSettings);
     document.addEventListener("keydown", this.onKeyDown);
     window.addEventListener(KEYBOARD_LAYOUT_READY_EVENT, this.onLayout);
+    // B arrives as an Escape on window; capture so the page below (the
+    // Settings modal) does not close with it.
+    window.addEventListener("keydown", this.onEscape, true);
+    window.addEventListener("gamepadconnected", this.onPadConnected);
+    window.addEventListener("keydown", this.onKeyboardUsed, true);
+    window.addEventListener("pointerdown", this.onMouseUsed, true);
+    window.addEventListener("mousemove", this.onMouseUsed, true);
+    this.addEventListener("gamepad-tab", this.onPadTab as EventListener);
+    this.pads = this.padController ?? getGamepadController();
+    this.stopFrames = this.pads.addFrameListener(this.onPadFrame);
+    this.scanPads();
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener("keydown", this.onKeyDown);
     window.removeEventListener(KEYBOARD_LAYOUT_READY_EVENT, this.onLayout);
+    window.removeEventListener("keydown", this.onEscape, true);
+    window.removeEventListener("gamepadconnected", this.onPadConnected);
+    window.removeEventListener("keydown", this.onKeyboardUsed, true);
+    window.removeEventListener("pointerdown", this.onMouseUsed, true);
+    window.removeEventListener("mousemove", this.onMouseUsed, true);
+    this.removeEventListener("gamepad-tab", this.onPadTab as EventListener);
+    this.stopFrames?.();
+    this.stopFrames = null;
   }
+
+  // ---- pad detection ----
+
+  /** A pad the browser already exposes: known by name, not yet used. */
+  private scanPads() {
+    const list =
+      typeof navigator !== "undefined" &&
+      typeof navigator.getGamepads === "function"
+        ? navigator.getGamepads()
+        : null;
+    for (const pad of list ?? []) {
+      if (isUsablePad(pad)) {
+        this.notePad(pad.id, false);
+        return;
+      }
+    }
+  }
+
+  private notePad(id: string, used: boolean) {
+    if (id !== "") {
+      this.padId = id;
+      const name = cleanPadName(id);
+      if (name !== this.padName) this.padName = name;
+    } else {
+      this.padName ??= "";
+    }
+    if (used) {
+      this.lastPadAt = performance.now();
+      this.padUsed = true;
+      this.lastDevice = "pad";
+    }
+  }
+
+  // Browsers fire this on the first press of a pad.
+  private onPadConnected = (e: Event) =>
+    this.notePad((e as GamepadEvent).gamepad?.id ?? "", true);
+
+  private onPadFrame = (f: PadFrame, nowMs: number) => {
+    if (f.activity) this.notePad(f.id, true);
+    if (this.step !== "controller") return;
+    updatePadTester(this, f);
+    if (f.activity && nowMs - this.lastTypePoll > PAD_TYPE_POLL_MS) {
+      this.lastTypePoll = nowMs;
+      void this.pollBridge();
+    }
+  };
+
+  private async pollBridge() {
+    const type = await queryBridgePadType();
+    if (type !== this.bridgeType) this.bridgeType = type;
+  }
+
+  private onKeyboardUsed = (e: KeyboardEvent) => {
+    if (e.isTrusted && this.lastDevice !== "keyboard") {
+      this.lastDevice = "keyboard";
+    }
+  };
+
+  private onMouseUsed = (e: Event) => {
+    if (!e.isTrusted || this.lastDevice === "keyboard") return;
+    if (e.type === "mousemove") {
+      const m = e as MouseEvent;
+      if (m.movementX === 0 && m.movementY === 0) return;
+    }
+    if (performance.now() - this.lastPadAt < PAD_ECHO_MS) return;
+    this.lastDevice = "keyboard";
+  };
+
+  /** B (Escape): back one step, or skip the first step. */
+  private onEscape = (e: KeyboardEvent) => {
+    if (e.key !== "Escape") return;
+    // Only the pad sends an untrusted Escape; a real one is left alone
+    // (it may cancel a key being bound), except to close the Settings run.
+    if (e.isTrusted && this.only === null) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    if (this.only !== null) this.finish(false);
+    else if (this.step === "language") this.next();
+    else this.back();
+  };
+
+  /** LB / RB: the previous or next step. */
+  private onPadTab = (e: CustomEvent<{ delta: -1 | 1 }>) => {
+    e.preventDefault();
+    if (e.detail.delta < 0) this.back();
+    else if (this.step !== "ready" && this.only === null) this.next();
+  };
 
   // The keys step shows the player's own letters once they are known.
   private onLayout = () => this.requestUpdate();
 
   private steps(): Step[] {
-    return Platform.isTouch
-      ? ["language", "audio", "graphics", "ready"]
-      : ["language", "audio", "graphics", "keys", "ready"];
+    return firstLaunchSteps({
+      touch: Platform.isTouch,
+      padUsed: this.padUsed,
+      lastDevice: this.lastDevice,
+      current: this.step,
+      only: this.only,
+    });
+  }
+
+  updated(changed: Map<string, unknown>) {
+    if (changed.has("step")) {
+      if (this.step === "controller") void this.pollBridge();
+      // The pad drives the new step: put the ring on it when nothing is.
+      const nav = this.pads?.navigator;
+      if (nav && this.pads?.isPadActive() && nav.currentElement() === null) {
+        nav.focusInitial();
+      }
+    }
   }
 
   private onKeyDown = (e: KeyboardEvent) => {
@@ -156,6 +324,10 @@ export class FirstLaunchLanguage extends LitElement {
       this.finish(true);
       return;
     }
+    if (this.only !== null) {
+      this.finish(false);
+      return;
+    }
     const steps = this.steps();
     this.conflict = null;
     this.step = steps[steps.indexOf(this.step) + 1];
@@ -164,6 +336,8 @@ export class FirstLaunchLanguage extends LitElement {
   /** Closes the setup, into the guided training game or the menu. */
   private finish(training: boolean) {
     this.dispatchEvent(new CustomEvent("close"));
+    // Reopened from Settings: the first-launch flow is not starting again.
+    if (this.only !== null) return;
     window.dispatchEvent(new Event(FIRST_LAUNCH_DONE_EVENT));
     if (training) {
       // After the overlay is gone, so the game starts on a clean page.
@@ -430,6 +604,192 @@ export class FirstLaunchLanguage extends LitElement {
     `;
   }
 
+  private glyphStyle(): PadStyle {
+    return chooseGlyphStyle(
+      this.userSettings.gamepadButtonIcons(),
+      this.bridgeType,
+      this.padId,
+    );
+  }
+
+  private glyphs(tokens: GlyphToken[], style: PadStyle) {
+    return html`<span class="inline-flex items-center gap-0.5"
+      >${unsafeHTML(tokens.map((g) => glyphSvg(g, style)).join(""))}</span
+    >`;
+  }
+
+  private renderController() {
+    const style = this.glyphStyle();
+    const setting = this.userSettings.gamepadButtonIcons();
+    const kind =
+      style === "playstation"
+        ? translateText("user_setting.controller_icons_playstation")
+        : translateText("user_setting.controller_icons_xbox");
+    const name =
+      this.padName === null
+        ? null
+        : this.padName !== ""
+          ? this.padName
+          : translateText("first_launch.controller_generic");
+    const controls: { glyphs: GlyphToken[]; key: string }[] = [
+      { glyphs: ["south"], key: "gamepad.hint_click" },
+      { glyphs: ["east"], key: "gamepad.hint_cancel" },
+      { glyphs: ["west"], key: "gamepad.hint_build" },
+      { glyphs: ["north"], key: "gamepad.hint_radial" },
+      { glyphs: ["stickR", "stickL"], key: "first_launch.controller_sticks" },
+      { glyphs: ["lt", "rt"], key: "gamepad.hint_zoom" },
+      { glyphs: ["start"], key: "gamepad.hint_menu" },
+    ];
+    return html`
+      <div class="text-center">
+        <h1
+          id="first-launch-title"
+          class="font-display text-3xl font-bold text-balance"
+        >
+          ${translateText("first_launch.controller_title")}
+        </h1>
+        <p class="mt-2 text-sm text-white/60 text-balance">
+          ${translateText("first_launch.controller_subtitle")}
+        </p>
+      </div>
+
+      <div
+        class="grid max-h-[52vh] w-full max-w-4xl grid-cols-1 gap-4 overflow-y-auto p-1 lg:grid-cols-2"
+        data-first-launch-controller
+      >
+        <div class="flex flex-col items-center gap-3">
+          <p
+            class="text-sm font-semibold ${name !== null
+              ? "text-emerald-300"
+              : "text-white/60"}"
+            data-pad-name
+            role="status"
+          >
+            ${name !== null
+              ? translateText("first_launch.controller_detected", { name })
+              : translateText("first_launch.controller_waiting")}
+          </p>
+          <div
+            class="flex w-full justify-center rounded-lg border border-white/10 bg-black/30 p-4"
+            data-pad-tester
+          >
+            ${unsafeHTML(
+              padTesterSvg(style, {
+                highContrast: highContrastEnabled(),
+                smooth: !reduceMotionEnabled(),
+              }),
+            )}
+          </div>
+          <div
+            class="flex flex-wrap items-center justify-center gap-2 text-sm text-white/70"
+            data-pad-preview
+          >
+            <span>${translateText("first_launch.controller_preview")}</span>
+            ${this.glyphs(["south", "east", "west", "north"], style)}
+            <span class="font-semibold text-white">${kind}</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <setting-select
+            label=${translateText("user_setting.controller_button_icons")}
+            description=${translateText(
+              "user_setting.controller_button_icons_desc",
+            )}
+            id="first-launch-button-icons"
+            .options=${[
+              {
+                value: "auto",
+                label: translateText("user_setting.controller_icons_auto"),
+              },
+              {
+                value: "xbox",
+                label: translateText("user_setting.controller_icons_xbox"),
+              },
+              {
+                value: "playstation",
+                label: translateText(
+                  "user_setting.controller_icons_playstation",
+                ),
+              },
+            ]}
+            .value=${setting}
+            @change=${(e: CustomEvent<{ value: string }>) => {
+              const v = e.detail?.value;
+              if (v !== "auto" && v !== "xbox" && v !== "playstation") return;
+              this.userSettings.setGamepadButtonIcons(v);
+              this.requestUpdate();
+            }}
+          ></setting-select>
+          <setting-slider
+            label=${translateText("user_setting.controller_cursor_speed")}
+            description=${translateText(
+              "user_setting.controller_cursor_speed_desc",
+            )}
+            id="first-launch-cursor-speed"
+            min="40"
+            max="250"
+            step="5"
+            .value=${Math.round(this.userSettings.gamepadCursorSpeed() * 100)}
+            @change=${(e: CustomEvent<{ value: number }>) => {
+              const v = e.detail?.value;
+              if (typeof v === "number") {
+                this.userSettings.setGamepadCursorSpeed(v / 100);
+              }
+            }}
+          ></setting-slider>
+          <setting-slider
+            label=${translateText("user_setting.controller_dead_zone")}
+            description=${translateText(
+              "user_setting.controller_dead_zone_desc",
+            )}
+            id="first-launch-dead-zone"
+            min="5"
+            max="40"
+            .value=${Math.round(this.userSettings.gamepadDeadZone() * 100)}
+            @change=${(e: CustomEvent<{ value: number }>) => {
+              const v = e.detail?.value;
+              if (typeof v === "number") {
+                this.userSettings.setGamepadDeadZone(v / 100);
+              }
+            }}
+          ></setting-slider>
+          <setting-toggle
+            label=${translateText("user_setting.controller_vibration")}
+            description=${translateText(
+              "user_setting.controller_vibration_desc",
+            )}
+            id="first-launch-vibration"
+            .checked=${this.userSettings.gamepadVibration()}
+            @change=${() =>
+              this.userSettings.setGamepadVibration(
+                !this.userSettings.gamepadVibration(),
+              )}
+          ></setting-toggle>
+        </div>
+
+        <div class="lg:col-span-2" data-pad-controls>
+          <h2
+            class="mb-2 text-xs font-bold uppercase tracking-wider text-white/50"
+          >
+            ${translateText("first_launch.controller_controls")}
+          </h2>
+          <ul
+            class="grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            ${controls.map(
+              (c) =>
+                html`<li class="flex items-center gap-2 text-sm">
+                  ${this.glyphs(c.glyphs, style)}
+                  <span class="text-white/80">${translateText(c.key)}</span>
+                </li>`,
+            )}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
   private renderReady() {
     const choice = (
       training: boolean,
@@ -596,13 +956,16 @@ export class FirstLaunchLanguage extends LitElement {
           ? this.renderAudio()
           : this.step === "graphics"
             ? this.renderGraphics()
-            : this.step === "keys"
-              ? this.renderKeys()
-              : this.renderReady();
+            : this.step === "controller"
+              ? this.renderController()
+              : this.step === "keys"
+                ? this.renderKeys()
+                : this.renderReady();
     return html`
       <div
         role="dialog"
         aria-modal="true"
+        data-gamepad-modal
         aria-labelledby="first-launch-title"
         class="fixed inset-0 z-[10030] flex items-center justify-center overflow-hidden bg-[#050b09] p-4 text-white"
       >
@@ -622,10 +985,10 @@ export class FirstLaunchLanguage extends LitElement {
             class="h-10 w-auto"
             draggable="false"
           />
-          ${this.renderProgress()} ${body}
+          ${this.steps().length > 1 ? this.renderProgress() : null} ${body}
 
           <div class="flex items-center gap-3">
-            ${this.step !== "language"
+            ${this.step !== this.steps()[0]
               ? html`<button
                   type="button"
                   data-first-launch-back
@@ -642,7 +1005,11 @@ export class FirstLaunchLanguage extends LitElement {
                   @click=${() => this.next()}
                   class="min-w-56 rounded-md bg-capital px-10 py-3 font-display text-base font-bold text-capital-ink transition-colors hover:bg-capital-light"
                 >
-                  ${translateText("first_launch.continue")}
+                  ${translateText(
+                    this.only !== null
+                      ? "first_launch.done"
+                      : "first_launch.continue",
+                  )}
                 </button>`
               : null}
           </div>
@@ -650,4 +1017,18 @@ export class FirstLaunchLanguage extends LitElement {
       </div>
     `;
   }
+}
+
+/**
+ * Opens the controller step alone, over the current page (Settings >
+ * Controller). It closes on Done or B and starts nothing else.
+ */
+export function openControllerSetup(): FirstLaunchLanguage {
+  const overlay = document.createElement(
+    "first-launch-language",
+  ) as FirstLaunchLanguage;
+  overlay.only = "controller";
+  overlay.addEventListener("close", () => overlay.remove());
+  document.body.appendChild(overlay);
+  return overlay;
 }

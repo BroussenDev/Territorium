@@ -1443,7 +1443,17 @@
     "step_ready": "Spelen",
     "subtitle": "Je kunt deze altijd wijzigen met de vlag onderaan het scherm.",
     "suggested": "Voorgesteld",
-    "title": "Kies je taal"
+    "title": "Kies je taal",
+    "controller_controls": "Belangrijkste besturing",
+    "controller_detected": "Controller gedetecteerd: {name}",
+    "controller_generic": "Algemene controller",
+    "controller_preview": "Pictogrammen in het spel:",
+    "controller_sticks": "Cursor en kaart",
+    "controller_subtitle": "Druk op knoppen en beweeg de sticks om te controleren of je controller werkt, en stel hem daarna naar wens in.",
+    "controller_title": "Jouw controller",
+    "controller_waiting": "Druk op een knop van je controller om hem te detecteren.",
+    "done": "Klaar",
+    "step_controller": "Controller"
   },
   "flags": {
     "chevron_royal": "Koninklijke Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Welke knopsymbolen de hints op het scherm tonen. Auto volgt je controller.",
     "controller_icons_auto": "Auto",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Controller instellen",
+    "controller_setup_desc": "Controleer je controller en pas de pictogrammen, de cursor en de trillingen aan.",
+    "controller_setup_run": "Controller-instelling opnieuw uitvoeren"
   },
   "username": {
     "account_invalid_chars": "Gebruikersnaam mag alleen letters, cijfers, onderstrepingstekens, koppeltekens en enkele spaties tussen woorden bevatten.",

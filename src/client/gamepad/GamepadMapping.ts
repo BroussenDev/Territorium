@@ -188,6 +188,23 @@ export function padStyleFromId(id: string): PadStyle {
   return "xbox";
 }
 
+/**
+ * A readable pad name from `Gamepad.id`: drops Chrome's "054c-09cc-" id
+ * prefix and the "(STANDARD GAMEPAD Vendor: 054c Product: 09cc)" suffix.
+ * Empty when nothing readable is left.
+ */
+export function cleanPadName(id: string): string {
+  return id
+    .replace(/^[0-9a-f]{4}-[0-9a-f]{4}-/i, "")
+    .replace(
+      /\([^)]*\b(?:standard gamepad|xinput|vendor|product)\b[^)]*\)/gi,
+      "",
+    )
+    .replace(/\b(?:vendor|product):\s*[0-9a-f]+/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /** The "Button icons" setting: follow the pad, or force a glyph set. */
 export type PadStyleSetting = "auto" | "xbox" | "playstation";
 

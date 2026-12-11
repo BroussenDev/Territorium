@@ -1443,7 +1443,17 @@
     "step_ready": "플레이",
     "subtitle": "화면 아래의 깃발에서 언제든지 바꿀 수 있습니다.",
     "suggested": "추천",
-    "title": "언어를 선택하세요"
+    "title": "언어를 선택하세요",
+    "controller_controls": "주요 조작",
+    "controller_detected": "컨트롤러 감지됨: {name}",
+    "controller_generic": "일반 컨트롤러",
+    "controller_preview": "게임 내 아이콘:",
+    "controller_sticks": "커서와 지도",
+    "controller_subtitle": "버튼을 누르고 스틱을 움직여 컨트롤러가 작동하는지 확인한 다음, 원하는 대로 조정하세요.",
+    "controller_title": "내 컨트롤러",
+    "controller_waiting": "컨트롤러의 버튼을 누르면 감지됩니다.",
+    "done": "완료",
+    "step_controller": "컨트롤러"
   },
   "flags": {
     "chevron_royal": "로얄 쉐브론",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "화면 안내에 표시할 버튼 기호입니다. 자동은 사용 중인 컨트롤러에 맞춥니다.",
     "controller_icons_auto": "자동",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "컨트롤러 설정",
+    "controller_setup_desc": "컨트롤러를 확인하고 아이콘, 커서, 진동을 조정하세요.",
+    "controller_setup_run": "컨트롤러 설정 다시 실행"
   },
   "username": {
     "account_invalid_chars": "사용자명에는 문자, 숫자, 밑줄, 하이픈 및 단어 사이의 단일 공백만 사용할 수 있습니다.",

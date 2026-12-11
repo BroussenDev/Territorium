@@ -1443,7 +1443,17 @@
     "step_ready": "開始遊戲",
     "subtitle": "你可以隨時透過畫面底部的旗幟更改語言。",
     "suggested": "推薦",
-    "title": "選擇你的語言"
+    "title": "選擇你的語言",
+    "controller_controls": "主要操作",
+    "controller_detected": "已偵測到控制器：{name}",
+    "controller_generic": "通用控制器",
+    "controller_preview": "遊戲中的圖示：",
+    "controller_sticks": "游標與地圖",
+    "controller_subtitle": "按下按鈕、推動搖桿，確認控制器運作正常，再依喜好調整。",
+    "controller_title": "你的控制器",
+    "controller_waiting": "按下控制器上的任意按鈕即可偵測。",
+    "done": "完成",
+    "step_controller": "控制器"
   },
   "flags": {
     "chevron_royal": "皇家雪佛龍",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "螢幕提示中顯示哪種按鈕符號。自動會跟隨你的手把。",
     "controller_icons_auto": "自動",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "控制器設定",
+    "controller_setup_desc": "檢查控制器，並調整圖示、游標與震動。",
+    "controller_setup_run": "重新執行控制器設定"
   },
   "username": {
     "account_invalid_chars": "使用者名稱只能包含字母、數字、底線、連字號、和單字間的單格空格。",

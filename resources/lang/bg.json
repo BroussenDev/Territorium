@@ -1443,7 +1443,17 @@
     "step_ready": "Играй",
     "subtitle": "Можете да го смените по всяко време от знамето в долната част на екрана.",
     "suggested": "Предложен",
-    "title": "Изберете език"
+    "title": "Изберете език",
+    "controller_controls": "Основни контроли",
+    "controller_detected": "Контролерът е открит: {name}",
+    "controller_generic": "Универсален контролер",
+    "controller_preview": "Икони в играта:",
+    "controller_sticks": "Курсор и карта",
+    "controller_subtitle": "Натискайте бутоните и движете стиковете, за да проверите дали контролерът работи, после го настройте по свой вкус.",
+    "controller_title": "Вашият контролер",
+    "controller_waiting": "Натиснете бутон на контролера, за да бъде открит.",
+    "done": "Готово",
+    "step_controller": "Контролер"
   },
   "flags": {
     "chevron_royal": "Кралски шеврон",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Кои символи на бутоните да показват подсказките на екрана. Автоматично следва вашия контролер.",
     "controller_icons_auto": "Автоматично",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Настройка на контролера",
+    "controller_setup_desc": "Проверете контролера и настройте иконите, курсора и вибрацията.",
+    "controller_setup_run": "Стартиране на настройката на контролера отново"
   },
   "username": {
     "account_invalid_chars": "Името може да съдържа само букви, цифри, долни черти, тирета и единични резстояния между думите.",

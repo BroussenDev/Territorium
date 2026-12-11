@@ -1443,7 +1443,17 @@
     "step_ready": "Играть",
     "subtitle": "Его можно изменить в любой момент с помощью флага внизу экрана.",
     "suggested": "Рекомендуемый",
-    "title": "Выберите язык"
+    "title": "Выберите язык",
+    "controller_controls": "Основное управление",
+    "controller_detected": "Геймпад обнаружен: {name}",
+    "controller_generic": "Обычный геймпад",
+    "controller_preview": "Значки в игре:",
+    "controller_sticks": "Курсор и карта",
+    "controller_subtitle": "Нажимайте кнопки и двигайте стики, чтобы убедиться, что геймпад работает, а затем настройте его под себя.",
+    "controller_title": "Ваш геймпад",
+    "controller_waiting": "Нажмите любую кнопку на геймпаде, чтобы он определился.",
+    "done": "Готово",
+    "step_controller": "Геймпад"
   },
   "flags": {
     "chevron_royal": "Королевский Шеврон",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Какие символы кнопок показывать в подсказках на экране. Авто подстраивается под ваш контроллер.",
     "controller_icons_auto": "Авто",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Настройка геймпада",
+    "controller_setup_desc": "Проверьте геймпад и настройте значки, курсор и вибрацию.",
+    "controller_setup_run": "Запустить настройку геймпада снова"
   },
   "username": {
     "account_invalid_chars": "Имя игрока может содержать только латинские буквы, цифры, подчёркивания, дефисы и единичные пробелы между словами.",

@@ -1443,7 +1443,17 @@
     "step_ready": "Jogar",
     "subtitle": "Pode alterá-lo a qualquer momento através da bandeira no fundo do ecrã.",
     "suggested": "Sugerido",
-    "title": "Escolha o seu idioma"
+    "title": "Escolha o seu idioma",
+    "controller_controls": "Controlos principais",
+    "controller_detected": "Comando detetado: {name}",
+    "controller_generic": "Comando genérico",
+    "controller_preview": "Ícones no jogo:",
+    "controller_sticks": "Cursor e mapa",
+    "controller_subtitle": "Prime os botões e mexe os manípulos para verificar se o comando funciona e depois ajusta-o ao teu gosto.",
+    "controller_title": "O teu comando",
+    "controller_waiting": "Prime um botão do comando para o detetar.",
+    "done": "Concluído",
+    "step_controller": "Comando"
   },
   "flags": {
     "chevron_royal": "Chevron Real",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Que símbolos de botões as dicas no ecrã mostram. Automático segue o teu comando.",
     "controller_icons_auto": "Automático",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Configuração do comando",
+    "controller_setup_desc": "Verifica o comando e ajusta os ícones, o cursor e a vibração.",
+    "controller_setup_run": "Executar novamente a configuração do comando"
   },
   "username": {
     "account_invalid_chars": "O nome de utilizador só pode conter letras, números, sublinhados, hífens e espaços simples entre palavras.",

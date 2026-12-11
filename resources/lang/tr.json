@@ -1443,7 +1443,17 @@
     "step_ready": "Oyna",
     "subtitle": "Ekranın altındaki bayraktan istediğin zaman değiştirebilirsin.",
     "suggested": "Önerilen",
-    "title": "Dilini seç"
+    "title": "Dilini seç",
+    "controller_controls": "Ana kontroller",
+    "controller_detected": "Kontrolcü algılandı: {name}",
+    "controller_generic": "Genel kontrolcü",
+    "controller_preview": "Oyundaki simgeler:",
+    "controller_sticks": "İmleç ve harita",
+    "controller_subtitle": "Kontrolcünüzün çalıştığını görmek için düğmelere basın ve çubukları oynatın, sonra dilediğiniz gibi ayarlayın.",
+    "controller_title": "Kontrolcünüz",
+    "controller_waiting": "Algılanması için kontrolcünüzde bir düğmeye basın.",
+    "done": "Bitti",
+    "step_controller": "Kontrolcü"
   },
   "flags": {
     "chevron_royal": "Kraliyet Şevronu",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Ekrandaki ipuçlarının hangi düğme simgelerini göstereceği. Otomatik, kumandanı takip eder.",
     "controller_icons_auto": "Otomatik",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Kontrolcü kurulumu",
+    "controller_setup_desc": "Kontrolcünüzü kontrol edin; simgeleri, imleci ve titreşimi ayarlayın.",
+    "controller_setup_run": "Kontrolcü kurulumunu yeniden çalıştır"
   },
   "username": {
     "account_invalid_chars": "Kullanıcı adı yalnızca harf, rakam, alt çizgi, kısa çizgi ve kelimeler arasında tek boşluk içerebilir.",

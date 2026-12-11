@@ -1443,7 +1443,17 @@
     "step_ready": "Joacă",
     "subtitle": "O poți schimba oricând din steagul din partea de jos a ecranului.",
     "suggested": "Sugerată",
-    "title": "Alege-ți limba"
+    "title": "Alege-ți limba",
+    "controller_controls": "Comenzi principale",
+    "controller_detected": "Controler detectat: {name}",
+    "controller_generic": "Controler generic",
+    "controller_preview": "Pictograme în joc:",
+    "controller_sticks": "Cursor și hartă",
+    "controller_subtitle": "Apasă butoanele și mișcă manetele ca să verifici dacă controlerul funcționează, apoi reglează-l după preferințe.",
+    "controller_title": "Controlerul tău",
+    "controller_waiting": "Apasă un buton de pe controler pentru a-l detecta.",
+    "done": "Gata",
+    "step_controller": "Controler"
   },
   "flags": {
     "chevron_royal": "Chevron regal",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Ce simboluri de butoane afișează indicațiile de pe ecran. Automat urmează controllerul tău.",
     "controller_icons_auto": "Automat",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Configurarea controlerului",
+    "controller_setup_desc": "Verifică controlerul și reglează pictogramele, cursorul și vibrațiile.",
+    "controller_setup_run": "Rulează din nou configurarea controlerului"
   },
   "username": {
     "account_invalid_chars": "Numele de utilizator poate conține doar litere, numere, linii de subliniere, cratime și spații individuale între cuvinte.",

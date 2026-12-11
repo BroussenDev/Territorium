@@ -1443,7 +1443,17 @@
     "step_ready": "Ludi",
     "subtitle": "Vi povas ŝanĝi ĝin iam ajn per la flago ĉe la malsupro de la ekrano.",
     "suggested": "Proponita",
-    "title": "Elektu vian lingvon"
+    "title": "Elektu vian lingvon",
+    "controller_controls": "Ĉefaj regiloj",
+    "controller_detected": "Ludregilo trovita: {name}",
+    "controller_generic": "Ĝenerala ludregilo",
+    "controller_preview": "Piktogramoj en la ludo:",
+    "controller_sticks": "Kursoro kaj mapo",
+    "controller_subtitle": "Premu butonojn kaj movu la bastonetojn por kontroli ke via ludregilo funkcias, poste ĝustigu ĝin laŭ via plaĉo.",
+    "controller_title": "Via ludregilo",
+    "controller_waiting": "Premu butonon de via ludregilo por ke ĝi estu trovita.",
+    "done": "Farite",
+    "step_controller": "Ludregilo"
   },
   "flags": {
     "chevron_royal": "Reĝa Ĉevrono",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Kiujn butonsimbolojn montras la ekranaj sugestoj. Aŭtomate sekvas vian ludregilon.",
     "controller_icons_auto": "Aŭtomate",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Agordo de la ludregilo",
+    "controller_setup_desc": "Kontrolu vian ludregilon kaj ĝustigu ĝiajn piktogramojn, kursoron kaj vibradon.",
+    "controller_setup_run": "Rekomenci la agordon de la ludregilo"
   },
   "username": {
     "account_invalid_chars": "Uzantnomo povas enhavi nur literojn, ciferojn, substrekojn, streketojn kaj unuopajn spacojn inter vortoj.",

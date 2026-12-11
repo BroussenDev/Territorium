@@ -1443,7 +1443,17 @@
     "step_ready": "Jugar",
     "subtitle": "Pots canviar-lo en qualsevol moment amb la bandera de la part inferior de la pantalla.",
     "suggested": "Suggerit",
-    "title": "Tria el teu idioma"
+    "title": "Tria el teu idioma",
+    "controller_controls": "Controls principals",
+    "controller_detected": "Comandament detectat: {name}",
+    "controller_generic": "Comandament genèric",
+    "controller_preview": "Icones al joc:",
+    "controller_sticks": "Cursor i mapa",
+    "controller_subtitle": "Prem botons i mou els joysticks per comprovar que el comandament funciona; després ajusta'l al teu gust.",
+    "controller_title": "El teu comandament",
+    "controller_waiting": "Prem un botó del comandament per detectar-lo.",
+    "done": "Fet",
+    "step_controller": "Comandament"
   },
   "flags": {
     "chevron_royal": "Chevron reial",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Quins símbols de botons mostren les indicacions en pantalla. Automàtic segueix el teu comandament.",
     "controller_icons_auto": "Automàtic",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Configuració del comandament",
+    "controller_setup_desc": "Comprova el comandament i ajusta'n les icones, el cursor i la vibració.",
+    "controller_setup_run": "Torna a executar la configuració del comandament"
   },
   "username": {
     "account_invalid_chars": "El nom d'usuari només pot contenir lletres, números, guions baixos, guions i espais individuals entre paraules.",

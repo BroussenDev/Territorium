@@ -1443,7 +1443,17 @@
     "step_ready": "খেলুন",
     "subtitle": "স্ক্রিনের নিচের পতাকা থেকে যেকোনো সময় এটি বদলাতে পারবেন।",
     "suggested": "প্রস্তাবিত",
-    "title": "আপনার ভাষা বেছে নিন"
+    "title": "আপনার ভাষা বেছে নিন",
+    "controller_controls": "প্রধান নিয়ন্ত্রণ",
+    "controller_detected": "কন্ট্রোলার শনাক্ত হয়েছে: {name}",
+    "controller_generic": "সাধারণ কন্ট্রোলার",
+    "controller_preview": "গেমে আইকন:",
+    "controller_sticks": "কার্সর ও মানচিত্র",
+    "controller_subtitle": "কন্ট্রোলার ঠিকমতো কাজ করছে কি না দেখতে বোতাম চাপুন ও স্টিক নাড়ুন, তারপর নিজের পছন্দমতো সাজিয়ে নিন।",
+    "controller_title": "আপনার কন্ট্রোলার",
+    "controller_waiting": "শনাক্ত করতে কন্ট্রোলারের একটি বোতাম চাপুন।",
+    "done": "সম্পন্ন",
+    "step_controller": "কন্ট্রোলার"
   },
   "flags": {
     "chevron_royal": "রয়্যাল শেভরন",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "স্ক্রিনের নির্দেশনায় কোন বোতামের চিহ্ন দেখানো হবে। অটো আপনার কন্ট্রোলার অনুসরণ করে।",
     "controller_icons_auto": "অটো",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "কন্ট্রোলার সেটআপ",
+    "controller_setup_desc": "আপনার কন্ট্রোলার পরীক্ষা করুন এবং আইকন, কার্সর ও ভাইব্রেশন ঠিক করুন।",
+    "controller_setup_run": "কন্ট্রোলার সেটআপ আবার চালান"
   },
   "username": {
     "account_invalid_chars": "ব্যবহারকারীর নামের মধ্যে শুধুমাত্র অক্ষর, সংখ্যা, আন্ডারস্কোর, হাইফেন এবং শব্দের মধ্যে একক স্পেস থাকতে পারে।",

@@ -1443,7 +1443,17 @@
     "step_ready": "Igraj",
     "subtitle": "Možete ga promijeniti u bilo kojem trenutku pomoću zastave na dnu ekrana.",
     "suggested": "Predloženo",
-    "title": "Izaberite jezik"
+    "title": "Izaberite jezik",
+    "controller_controls": "Glavne kontrole",
+    "controller_detected": "Kontroler otkriven: {name}",
+    "controller_generic": "Opšti kontroler",
+    "controller_preview": "Ikone u igri:",
+    "controller_sticks": "Kursor i mapa",
+    "controller_subtitle": "Pritišćite tipke i pomičite palice da provjerite radi li kontroler, a zatim ga podesite po želji.",
+    "controller_title": "Vaš kontroler",
+    "controller_waiting": "Pritisnite tipku na kontroleru da bi se otkrio.",
+    "done": "Gotovo",
+    "step_controller": "Kontroler"
   },
   "flags": {
     "chevron_royal": "Roial Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Koje simbole tipki prikazuju savjeti na ekranu. Auto prati tvoj kontroler.",
     "controller_icons_auto": "Auto",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Postavljanje kontrolera",
+    "controller_setup_desc": "Provjerite kontroler i podesite ikone, kursor i vibraciju.",
+    "controller_setup_run": "Ponovo pokreni postavljanje kontrolera"
   },
   "username": {
     "account_invalid_chars": "Korisničko ime može sadržati samo slova, brojeve, donje crte, crtice i pojedinačne razmake između reči.",

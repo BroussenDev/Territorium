@@ -1443,7 +1443,17 @@
     "step_ready": "Грати",
     "subtitle": "Її можна змінити будь-коли за допомогою прапорця внизу екрана.",
     "suggested": "Рекомендована",
-    "title": "Оберіть мову"
+    "title": "Оберіть мову",
+    "controller_controls": "Основне керування",
+    "controller_detected": "Геймпад виявлено: {name}",
+    "controller_generic": "Звичайний геймпад",
+    "controller_preview": "Значки в грі:",
+    "controller_sticks": "Курсор і карта",
+    "controller_subtitle": "Натискайте кнопки й рухайте стіки, щоб переконатися, що геймпад працює, а потім налаштуйте його під себе.",
+    "controller_title": "Ваш геймпад",
+    "controller_waiting": "Натисніть будь-яку кнопку на геймпаді, щоб його виявити.",
+    "done": "Готово",
+    "step_controller": "Геймпад"
   },
   "flags": {
     "chevron_royal": "Королівський шеврон",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Які символи кнопок показувати в підказках на екрані. Авто підлаштовується під ваш контролер.",
     "controller_icons_auto": "Авто",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Налаштування геймпада",
+    "controller_setup_desc": "Перевірте геймпад і налаштуйте значки, курсор та вібрацію.",
+    "controller_setup_run": "Запустити налаштування геймпада знову"
   },
   "username": {
     "account_invalid_chars": "Імʼя гравця може містити лише латинські літери, цифри, знаки підкреслення, дефіси та одинарні пробіли між словами.",

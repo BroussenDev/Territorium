@@ -1443,7 +1443,17 @@
     "step_ready": "Spil",
     "subtitle": "Du kan altid ændre det med flaget nederst på skærmen.",
     "suggested": "Foreslået",
-    "title": "Vælg dit sprog"
+    "title": "Vælg dit sprog",
+    "controller_controls": "Vigtigste kontroller",
+    "controller_detected": "Controller fundet: {name}",
+    "controller_generic": "Generisk controller",
+    "controller_preview": "Ikoner i spillet:",
+    "controller_sticks": "Markør og kort",
+    "controller_subtitle": "Tryk på knapperne og bevæg stickene for at se, at din controller virker, og justér den derefter, som du vil have den.",
+    "controller_title": "Din controller",
+    "controller_waiting": "Tryk på en knap på din controller for at finde den.",
+    "done": "Færdig",
+    "step_controller": "Controller"
   },
   "flags": {
     "chevron_royal": "Royal Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Hvilke knapsymboler de viste hints bruger. Auto følger din controller.",
     "controller_icons_auto": "Auto",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Controlleropsætning",
+    "controller_setup_desc": "Tjek din controller, og justér ikoner, markør og vibration.",
+    "controller_setup_run": "Kør controlleropsætningen igen"
   },
   "username": {
     "account_invalid_chars": "Brugernavn kan kun indeholde bogstaver, tal, understregninger, bindestreger og enkelte mellemrum mellem ord.",

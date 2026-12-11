@@ -1443,7 +1443,17 @@
     "step_ready": "Játék",
     "subtitle": "Bármikor módosíthatod a képernyő alján lévő zászlóval.",
     "suggested": "Javasolt",
-    "title": "Válassz nyelvet"
+    "title": "Válassz nyelvet",
+    "controller_controls": "Fő vezérlők",
+    "controller_detected": "Kontroller észlelve: {name}",
+    "controller_generic": "Általános kontroller",
+    "controller_preview": "Ikonok a játékban:",
+    "controller_sticks": "Kurzor és térkép",
+    "controller_subtitle": "Nyomj meg gombokat és mozgasd a karokat, hogy lásd, működik-e a kontrollered, aztán állítsd be kedved szerint.",
+    "controller_title": "A kontrollered",
+    "controller_waiting": "Nyomj meg egy gombot a kontrolleren, hogy észlelje a játék.",
+    "done": "Kész",
+    "step_controller": "Kontroller"
   },
   "flags": {
     "chevron_royal": "Royal Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Milyen gombszimbólumokat mutassanak a képernyőn lévő súgók. Az Auto a vezérlődet követi.",
     "controller_icons_auto": "Automatikus",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Kontroller beállítása",
+    "controller_setup_desc": "Ellenőrizd a kontrollert, és állítsd be az ikonokat, a kurzort és a rezgést.",
+    "controller_setup_run": "Kontroller beállításának újraindítása"
   },
   "username": {
     "account_invalid_chars": "A felhasználónév csak betűket, számokat, alulvonásokat, kötőjeleket és a szavak között egyetlen szóközt tartalmazhat.",

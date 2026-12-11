@@ -1443,7 +1443,17 @@
     "step_ready": "Spela",
     "subtitle": "Du kan när som helst ändra det med flaggan längst ned på skärmen.",
     "suggested": "Föreslaget",
-    "title": "Välj ditt språk"
+    "title": "Välj ditt språk",
+    "controller_controls": "Huvudkontroller",
+    "controller_detected": "Handkontroll hittad: {name}",
+    "controller_generic": "Allmän handkontroll",
+    "controller_preview": "Ikoner i spelet:",
+    "controller_sticks": "Markör och karta",
+    "controller_subtitle": "Tryck på knapparna och rör spakarna för att se att handkontrollen fungerar, och justera den sedan som du vill.",
+    "controller_title": "Din handkontroll",
+    "controller_waiting": "Tryck på en knapp på handkontrollen så hittas den.",
+    "done": "Klart",
+    "step_controller": "Handkontroll"
   },
   "flags": {
     "chevron_royal": "Royal Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Vilka knappsymboler tipsen på skärmen visar. Auto följer din handkontroll.",
     "controller_icons_auto": "Auto",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Inställning av handkontroll",
+    "controller_setup_desc": "Kontrollera handkontrollen och justera ikoner, markör och vibration.",
+    "controller_setup_run": "Kör inställningen av handkontrollen igen"
   },
   "username": {
     "account_invalid_chars": "Användarnamn kan bara innehålla bokstäver, siffror, understreck, bindestreck och enstaka mellanslag mellan ord.",

@@ -1443,7 +1443,17 @@
     "step_ready": "Chơi",
     "subtitle": "Bạn có thể đổi bất cứ lúc nào bằng lá cờ ở cuối màn hình.",
     "suggested": "Đề xuất",
-    "title": "Chọn ngôn ngữ của bạn"
+    "title": "Chọn ngôn ngữ của bạn",
+    "controller_controls": "Điều khiển chính",
+    "controller_detected": "Đã phát hiện tay cầm: {name}",
+    "controller_generic": "Tay cầm thông dụng",
+    "controller_preview": "Biểu tượng trong game:",
+    "controller_sticks": "Con trỏ và bản đồ",
+    "controller_subtitle": "Nhấn các nút và đẩy cần analog để kiểm tra tay cầm hoạt động, rồi tinh chỉnh theo ý bạn.",
+    "controller_title": "Tay cầm của bạn",
+    "controller_waiting": "Nhấn một nút trên tay cầm để phát hiện.",
+    "done": "Xong",
+    "step_controller": "Tay cầm"
   },
   "flags": {
     "chevron_royal": "Hoàng gia Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Các gợi ý trên màn hình hiển thị ký hiệu nút nào. Tự động sẽ theo tay cầm của bạn.",
     "controller_icons_auto": "Tự động",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Thiết lập tay cầm",
+    "controller_setup_desc": "Kiểm tra tay cầm và chỉnh biểu tượng, con trỏ và độ rung.",
+    "controller_setup_run": "Chạy lại thiết lập tay cầm"
   },
   "username": {
     "account_invalid_chars": "Tên chỉ được chứa chữ cái, số, dấu gạch dưới, dấu gạch ngang và một dấu cách giữa các từ.",

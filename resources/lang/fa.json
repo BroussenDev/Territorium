@@ -1443,7 +1443,17 @@
     "step_ready": "بازی",
     "subtitle": "می‌توانید هر زمان با پرچم پایین صفحه آن را تغییر دهید.",
     "suggested": "پیشنهادی",
-    "title": "زبان خود را انتخاب کنید"
+    "title": "زبان خود را انتخاب کنید",
+    "controller_controls": "کنترل‌های اصلی",
+    "controller_detected": "دسته شناسایی شد: {name}",
+    "controller_generic": "دسته عمومی",
+    "controller_preview": "نمادها در بازی:",
+    "controller_sticks": "نشانگر و نقشه",
+    "controller_subtitle": "دکمه‌ها را فشار دهید و آنالوگ‌ها را حرکت دهید تا مطمئن شوید دسته کار می‌کند، سپس آن را به دلخواه خود تنظیم کنید.",
+    "controller_title": "دسته بازی شما",
+    "controller_waiting": "برای شناسایی، یک دکمه از دسته را فشار دهید.",
+    "done": "انجام شد",
+    "step_controller": "دسته بازی"
   },
   "flags": {
     "chevron_royal": "رویال شورون",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "راهنماهای روی صفحه کدام نماد دکمه‌ها را نشان دهند. حالت خودکار از دسته‌ی شما پیروی می‌کند.",
     "controller_icons_auto": "خودکار",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "تنظیم دسته بازی",
+    "controller_setup_desc": "دسته خود را بررسی کنید و نمادها، نشانگر و لرزش را تنظیم کنید.",
+    "controller_setup_run": "اجرای دوباره تنظیم دسته بازی"
   },
   "username": {
     "account_invalid_chars": "نام کاربری فقط می‌تواند شامل حروف، اعداد، خط زیر (_)، خط تیره (-) و یک فاصله بین کلمات باشد.",

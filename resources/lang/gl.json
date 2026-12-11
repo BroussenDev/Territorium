@@ -1443,7 +1443,17 @@
     "step_ready": "Xogar",
     "subtitle": "Podes cambialo en calquera momento coa bandeira da parte inferior da pantalla.",
     "suggested": "Suxerido",
-    "title": "Escolle o teu idioma"
+    "title": "Escolle o teu idioma",
+    "controller_controls": "Controis principais",
+    "controller_detected": "Mando detectado: {name}",
+    "controller_generic": "Mando xenérico",
+    "controller_preview": "Iconas no xogo:",
+    "controller_sticks": "Cursor e mapa",
+    "controller_subtitle": "Preme botóns e move os sticks para comprobar que o mando funciona; despois axústao ao teu gusto.",
+    "controller_title": "O teu mando",
+    "controller_waiting": "Preme un botón do mando para detectalo.",
+    "done": "Feito",
+    "step_controller": "Mando"
   },
   "flags": {
     "chevron_royal": "Chevron real",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Que símbolos de botóns mostran as axudas en pantalla. Automático segue o teu mando.",
     "controller_icons_auto": "Automático",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Configuración do mando",
+    "controller_setup_desc": "Comproba o mando e axusta as súas iconas, o cursor e a vibración.",
+    "controller_setup_run": "Executar de novo a configuración do mando"
   },
   "username": {
     "account_invalid_chars": "O nome de usuario só pode conter letras, números, guións baixos, guións e espazos individuais entre palabras.",

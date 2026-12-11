@@ -1443,7 +1443,17 @@
     "step_ready": "Играј",
     "subtitle": "Можете да го промените во секое време преку знамето на дното на екранот.",
     "suggested": "Предложен",
-    "title": "Изберете јазик"
+    "title": "Изберете јазик",
+    "controller_controls": "Главни контроли",
+    "controller_detected": "Откриен е контролер: {name}",
+    "controller_generic": "Општ контролер",
+    "controller_preview": "Икони во играта:",
+    "controller_sticks": "Курсор и мапа",
+    "controller_subtitle": "Притиснете копчиња и придвижете ги стиковите за да проверите дали контролерот работи, а потоа прилагодете го по ваш вкус.",
+    "controller_title": "Вашиот контролер",
+    "controller_waiting": "Притиснете копче на контролерот за да се открие.",
+    "done": "Готово",
+    "step_controller": "Контролер"
   },
   "flags": {
     "chevron_royal": "Кралскиот Шеврон",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Кои симболи на копчиња ги прикажуваат подсказките на екранот. Автоматски го следи вашиот контролер.",
     "controller_icons_auto": "Автоматски",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Поставување на контролерот",
+    "controller_setup_desc": "Проверете го контролерот и прилагодете ги иконите, курсорот и вибрацијата.",
+    "controller_setup_run": "Повторно стартувај го поставувањето на контролерот"
   },
   "username": {
     "account_invalid_chars": "Корисничкото име може да содржи само букви, бројки, долни цртички, цртички и единечни празни места помеѓу зборовите.",

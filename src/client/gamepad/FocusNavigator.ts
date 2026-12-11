@@ -269,6 +269,19 @@ export class FocusNavigator {
     const tabs: HTMLElement[] = [];
     const top = findTopModal(this.doc);
     if (top === null && this.switchPage(delta)) return true;
+    // A layer with steps of its own (the first-launch setup) takes LB/RB.
+    if (
+      top !== null &&
+      !top.dispatchEvent(
+        new CustomEvent("gamepad-tab", {
+          detail: { delta },
+          bubbles: true,
+          cancelable: true,
+        }),
+      )
+    ) {
+      return true;
+    }
     const visit = (el: Element) => {
       if (el.getAttribute("role") === "tab" && isUsable(el)) {
         tabs.push(el as HTMLElement);

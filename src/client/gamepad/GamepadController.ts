@@ -101,6 +101,9 @@ export class GamepadController {
   private lastMouseX = -1;
   private lastMouseY = -1;
   private started = false;
+  private readonly frameListeners = new Set<
+    (frame: PadFrame, nowMs: number) => void
+  >();
 
   // Settings, refreshed a few times a second (never parsed per frame).
   private enabled = true;
@@ -137,6 +140,17 @@ export class GamepadController {
       else this.closeKeyboard();
     };
     this.navigator.onNotice = (key) => this.hints.notice(translateText(key));
+  }
+
+  /**
+   * Listens to every polled frame, whether or not the pad is the active
+   * device (the first-launch setup reads the pad here). Returns the remover.
+   */
+  addFrameListener(fn: (frame: PadFrame, nowMs: number) => void): () => void {
+    this.frameListeners.add(fn);
+    return () => {
+      this.frameListeners.delete(fn);
+    };
   }
 
   // ---- glyph style and keyboard ----
@@ -380,6 +394,7 @@ export class GamepadController {
   // ---- frame ----
 
   private onFrame = (f: PadFrame, dtMs: number, nowMs: number): void => {
+    for (const listener of this.frameListeners) listener(f, nowMs);
     if (!this.padActive) {
       if (f.activity) this.activate(nowMs);
       return;

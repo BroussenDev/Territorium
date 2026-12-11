@@ -1443,7 +1443,17 @@
     "step_ready": "Main",
     "subtitle": "Kamu bisa mengubahnya kapan saja lewat bendera di bagian bawah layar.",
     "suggested": "Disarankan",
-    "title": "Pilih bahasamu"
+    "title": "Pilih bahasamu",
+    "controller_controls": "Kontrol utama",
+    "controller_detected": "Kontroler terdeteksi: {name}",
+    "controller_generic": "Kontroler umum",
+    "controller_preview": "Ikon dalam game:",
+    "controller_sticks": "Kursor dan peta",
+    "controller_subtitle": "Tekan tombol dan gerakkan stik untuk memastikan kontroler Anda berfungsi, lalu atur sesuai selera.",
+    "controller_title": "Kontroler Anda",
+    "controller_waiting": "Tekan tombol pada kontroler Anda agar terdeteksi.",
+    "done": "Selesai",
+    "step_controller": "Kontroler"
   },
   "flags": {
     "chevron_royal": "Kerajaan Chevron",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "Simbol tombol mana yang ditampilkan petunjuk di layar. Otomatis mengikuti kontroler Anda.",
     "controller_icons_auto": "Otomatis",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "Pengaturan kontroler",
+    "controller_setup_desc": "Periksa kontroler Anda dan atur ikon, kursor, dan getarannya.",
+    "controller_setup_run": "Jalankan ulang pengaturan kontroler"
   },
   "username": {
     "account_invalid_chars": "Nama pengguna hanya boleh berisi huruf, angka, garis bawah, tanda hubung, dan spasi tunggal antar kata.",

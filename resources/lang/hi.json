@@ -1443,7 +1443,17 @@
     "step_ready": "खेलें",
     "subtitle": "आप इसे कभी भी स्क्रीन के नीचे दिए झंडे से बदल सकते हैं।",
     "suggested": "सुझाई गई",
-    "title": "अपनी भाषा चुनें"
+    "title": "अपनी भाषा चुनें",
+    "controller_controls": "मुख्य नियंत्रण",
+    "controller_detected": "कंट्रोलर मिला: {name}",
+    "controller_generic": "सामान्य कंट्रोलर",
+    "controller_preview": "गेम में आइकन:",
+    "controller_sticks": "कर्सर और मानचित्र",
+    "controller_subtitle": "बटन दबाएँ और स्टिक हिलाएँ ताकि पता चले कि आपका कंट्रोलर काम कर रहा है, फिर उसे अपनी पसंद के अनुसार सेट करें।",
+    "controller_title": "आपका कंट्रोलर",
+    "controller_waiting": "पहचान के लिए अपने कंट्रोलर का कोई बटन दबाएँ।",
+    "done": "हो गया",
+    "step_controller": "कंट्रोलर"
   },
   "flags": {
     "chevron_royal": "रॉयल शेवरॉन",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "स्क्रीन पर दिए संकेत कौन-से बटन चिह्न दिखाएँ। ऑटो आपके कंट्रोलर के अनुसार चलता है।",
     "controller_icons_auto": "ऑटो",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "कंट्रोलर सेटअप",
+    "controller_setup_desc": "अपना कंट्रोलर जाँचें और उसके आइकन, कर्सर और वाइब्रेशन सेट करें।",
+    "controller_setup_run": "कंट्रोलर सेटअप फिर से चलाएँ"
   },
   "username": {
     "account_invalid_chars": "उपयोगकर्ता नाम में केवल अक्षर, संख्याएँ, अंडरस्कोर, हाइफ़न और शब्दों के बीच एकल रिक्त स्थान हो सकते हैं।",

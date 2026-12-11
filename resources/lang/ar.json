@@ -1443,7 +1443,17 @@
     "step_ready": "العب",
     "subtitle": "يمكنك تغييرها في أي وقت من العلم أسفل الشاشة.",
     "suggested": "مقترحة",
-    "title": "اختر لغتك"
+    "title": "اختر لغتك",
+    "controller_controls": "عناصر التحكم الرئيسية",
+    "controller_detected": "تم اكتشاف وحدة التحكم: {name}",
+    "controller_generic": "وحدة تحكم عامة",
+    "controller_preview": "الأيقونات في اللعبة:",
+    "controller_sticks": "المؤشر والخريطة",
+    "controller_subtitle": "اضغط على الأزرار وحرّك العصيّ للتأكد من أن وحدة التحكم تعمل، ثم اضبطها كما تحب.",
+    "controller_title": "وحدة التحكم الخاصة بك",
+    "controller_waiting": "اضغط على زر في وحدة التحكم ليتم اكتشافها.",
+    "done": "تم",
+    "step_controller": "وحدة التحكم"
   },
   "flags": {
     "chevron_royal": "رويال شيفرون",
@@ -3893,7 +3903,10 @@
     "controller_button_icons_desc": "رموز الأزرار التي تظهر في التلميحات على الشاشة. الوضع التلقائي يتبع جهاز التحكم الخاص بك.",
     "controller_icons_auto": "تلقائي",
     "controller_icons_playstation": "PlayStation",
-    "controller_icons_xbox": "Xbox"
+    "controller_icons_xbox": "Xbox",
+    "controller_setup": "إعداد وحدة التحكم",
+    "controller_setup_desc": "تحقق من وحدة التحكم واضبط أيقوناتها والمؤشر والاهتزاز.",
+    "controller_setup_run": "إعادة تشغيل إعداد وحدة التحكم"
   },
   "username": {
     "account_invalid_chars": "يمكن أن يحتوي اسم المستخدم فقط على أحرف وأرقام وشرطات سفلية وواصلات ومسافات مفردة بين الكلمات.",
