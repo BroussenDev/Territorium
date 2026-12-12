@@ -4201,6 +4201,18 @@
       "tier_change_title": "Cambi di abbonamento più equi",
       "video_legend": "Il video di fine partita mostra ora i primi 5 giocatori con nome e quota di territorio, aggiornati durante la partita. La tua voce è evidenziata.",
       "video_legend_title": "Legenda nel video"
+    },
+    "v0_1_187": {
+      "clans": "Ogni settimana i clan lavorano insieme su un obiettivo per ottenere un distintivo e sigilli di clan, da spendere in nuove cornici e simboli per lo stemma. I membri possono anche copiare un link d'invito.",
+      "clans_title": "Sfida settimanale del clan",
+      "controller": "Gioca e naviga in ogni menu con il controller: Xbox, PlayStation o Steam Deck, con le icone dei pulsanti giuste, una tastiera a schermo e un passaggio di configurazione al primo avvio.",
+      "controller_title": "Supporto completo per il controller",
+      "season": "Quando una stagione finisce, rivivila in un riepilogo animato con la tua posizione, la tua vittoria migliore e il tuo rivale, e condividilo come immagine.",
+      "season_title": "Il riepilogo della tua stagione",
+      "settings": "Le impostazioni ora hanno schede, sezioni, una barra di ricerca e un pulsante di ripristino per ogni sezione. Nuove opzioni di accessibilità: riduci movimento e lampeggi, e alto contrasto.",
+      "settings_title": "Impostazioni più ordinate",
+      "shop": "Prova qualsiasi oggetto sul tuo territorio prima di acquistarlo, segui le tue collezioni, salva i look e goditi un'animazione ogni volta che sblocchi qualcosa di nuovo.",
+      "shop_title": "Un nuovo negozio e inventario"
     }
   },
   "win_modal": {

@@ -4201,6 +4201,18 @@
       "tier_change_title": "Pravičnejše spremembe naročnine",
       "video_legend": "Video ob koncu igre zdaj prikazuje 5 najboljših igralcev z imeni in deležem ozemlja, posodobljen med igro. Vaš vnos je poudarjen.",
       "video_legend_title": "Legenda v videu"
+    },
+    "v0_1_187": {
+      "clans": "Vsak teden klani skupaj dosegajo skupni cilj, da si prislužijo značko in klanske pečate, ki jih porabijo za nove okvirje in simbole grba. Člani lahko kopirajo tudi povabilno povezavo.",
+      "clans_title": "Tedenski izziv klana",
+      "controller": "Igrajte in brskajte po vseh menijih z igralnim krmilnikom: Xbox, PlayStation ali Steam Deck, s pravilnimi ikonami gumbov, zaslonsko tipkovnico in korakom nastavitve ob prvem zagonu.",
+      "controller_title": "Popolna podpora za krmilnik",
+      "season": "Ko se sezona konča, jo ponovno doživite v animiranem povzetku z vašo uvrstitvijo, najboljšo zmago in tekmecem ter jo delite kot sliko.",
+      "season_title": "Povzetek tvoje sezone",
+      "settings": "Nastavitve zdaj imajo zavihke, razdelke, iskalno vrstico in gumb za ponastavitev za vsak razdelek. Nove možnosti dostopnosti: manj gibanja in utripanja ter visok kontrast.",
+      "settings_title": "Bolj urejene nastavitve",
+      "shop": "Preizkusite poljuben predmet na svojem ozemlju pred nakupom, spremljajte svoje zbirke, shranite kombinacije in uživajte v animaciji, ko odklenete kaj novega.",
+      "shop_title": "Nova trgovina in inventar"
     }
   },
   "win_modal": {

@@ -4201,6 +4201,18 @@
       "tier_change_title": "Mere retfærdige abonnementsskift",
       "video_legend": "Videoen ved spillets slutning viser nu de 5 bedste spillere med navn og andel af landet, opdateret undervejs. Din egen linje er fremhævet.",
       "video_legend_title": "Forklaring i videoen"
+    },
+    "v0_1_187": {
+      "clans": "Hver uge arbejder klaner sammen om et fælles mål for at vinde et mærke og klanseglet, som bruges på nye vaprammer og symboler. Medlemmer kan også kopiere et invitationslink.",
+      "clans_title": "Klanens ugentlige udfordring",
+      "controller": "Spil og naviger i alle menuer med gamepad: Xbox, PlayStation eller Steam Deck, med de rigtige knapikoner, et skærmtastatur og et opsætningstrin ved første start.",
+      "controller_title": "Fuld controllerunderstøttelse",
+      "season": "Når en sæson slutter, kan du genopleve den i et animeret resumé med din rang, din bedste sejr og din rival, og dele det som et billede.",
+      "season_title": "Dit sæsonresumé",
+      "settings": "Indstillinger har nu faner, afsnit, en søgelinje og en nulstillingsknap pr. afsnit. Nye tilgængelighedsvalg: reducer bevægelse og blink samt højt kontrast.",
+      "settings_title": "Mere overskuelige indstillinger",
+      "shop": "Prøv ethvert item på dit eget territorium før du køber, følg dine samlinger, gem outfits og nyd en animation, når du låser op for noget nyt.",
+      "shop_title": "En ny butik og et nyt lager"
     }
   },
   "win_modal": {

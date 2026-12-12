@@ -4201,6 +4201,18 @@
       "tier_change_title": "Eerlijkere abonnementswissels",
       "video_legend": "De video aan het einde van het spel toont nu de top 5 spelers met naam en aandeel van het land, bijgewerkt tijdens het spel. Je eigen regel is gemarkeerd.",
       "video_legend_title": "Legenda in de video"
+    },
+    "v0_1_187": {
+      "clans": "Elke week werken clans samen aan een gezamenlijk doel om een badge en clanzegels te verdienen. Die besteed je aan nieuwe wapenlijstframes en symbolen. Leden kunnen ook een uitnodigingslink kopiëren.",
+      "clans_title": "Wekelijkse clanuitdaging",
+      "controller": "Speel en navigeer door elk menu met een gamepad: Xbox, PlayStation of Steam Deck, met de juiste knopiconen, een schermtoetsenbord en een instelstap bij de eerste start.",
+      "controller_title": "Volledige controllerondersteuning",
+      "season": "Als een seizoen eindigt, beleef je het opnieuw in een geanimeerd overzicht met je rang, je beste overwinning en je rivaal, en deel je het als afbeelding.",
+      "season_title": "Jouw seizoenoverzicht",
+      "settings": "Instellingen hebben nu tabbladen, secties, een zoekbalk en per sectie een resetknop. Nieuwe toegankelijkheidsopties: minder beweging en flitsen, en hoog contrast.",
+      "settings_title": "Overzichtelijkere instellingen",
+      "shop": "Probeer elk item op je eigen territorium voordat je het koopt, volg je verzamelingen, bewaar outfits en geniet van een animatie wanneer je iets nieuws ontgrendelt.",
+      "shop_title": "Een nieuwe winkel en inventaris"
     }
   },
   "win_modal": {

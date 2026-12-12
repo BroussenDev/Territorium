@@ -322,9 +322,10 @@ export class UserSettingModal extends BaseModal implements SettingsHost {
   private handleEasterEggKey = (e: KeyboardEvent) => {
     if (!this.isModalOpen || this.showEasterEggSettings) return;
 
-    // Validate that the event target is inside this component
-    const target = e.target as Node;
-    if (!this.contains(target)) {
+    // Validate that the event target is inside this component. A key sent by
+    // code (the gamepad's Escape) has the window or no node as its target.
+    const target = e.target;
+    if (!(target instanceof Node) || !this.contains(target)) {
       return;
     }
     // Typing in the search field is not a secret code.

@@ -4201,6 +4201,18 @@
       "tier_change_title": "Uczciwsze zmiany subskrypcji",
       "video_legend": "Film na koniec gry pokazuje teraz 5 najlepszych graczy z nazwami i udziałem w terytorium, aktualizowany w trakcie gry. Twój wpis jest wyróżniony.",
       "video_legend_title": "Legenda w filmie"
+    },
+    "v0_1_187": {
+      "clans": "Co tydzień klany dążą do wspólnego celu, by zdobyć odznakę i pieczęcie klanu, które wydaje się na nowe ramki herbu i symbole. Członkowie mogą też skopiować link z zaproszeniem.",
+      "clans_title": "Cotygodniowe wyzwanie klanu",
+      "controller": "Graj i przeglądaj wszystkie menu padem: Xbox, PlayStation lub Steam Deck, z odpowiednimi ikonami przycisków, klawiaturą ekranową i krokiem konfiguracji przy pierwszym uruchomieniu.",
+      "controller_title": "Pełna obsługa pada",
+      "season": "Gdy sezon się kończy, przeżyj go ponownie w animowanym podsumowaniu z twoją pozycją, najlepszą wygraną i rywalem, i udostępnij je jako obraz.",
+      "season_title": "Podsumowanie Twojego sezonu",
+      "settings": "Ustawienia mają teraz karty, sekcje, pasek wyszukiwania i przycisk resetu dla każdej sekcji. Nowe opcje dostępności: mniej ruchu i migotania oraz wysoki kontrast.",
+      "settings_title": "Uporządkowane ustawienia",
+      "shop": "Przymierz dowolny przedmiot na swoim terytorium przed zakupem, śledź swoje kolekcje, zapisuj zestawy i ciesz się animacją, gdy odblokujesz coś nowego.",
+      "shop_title": "Nowy sklep i ekwipunek"
     }
   },
   "win_modal": {

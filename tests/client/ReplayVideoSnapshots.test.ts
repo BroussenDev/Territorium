@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   maxFramesForBudget,
   OwnerPalette,
+  sampleRows,
   SNAPSHOT_BASE_STRIDE_TICKS,
   SNAPSHOT_MAX_FRAMES,
   SNAPSHOT_MAX_SIDE,
@@ -41,6 +42,47 @@ describe("snapshotGrid", () => {
       width: 400,
       height: 200,
     });
+  });
+});
+
+describe("sampleRows", () => {
+  it("never samples outside the map, even when the last cell is centred past its edge", () => {
+    // 1450 rows sampled every 4 tiles: the last cell row is centred at 1450,
+    // one past the last valid row (1449). The game's map rejects that with
+    // "Invalid coordinates", which used to crash the end-of-game video.
+    const mapW = 8;
+    const mapH = 1450;
+    const grid = snapshotGrid(mapW, mapH, 363);
+    expect(grid.scale).toBe(4);
+    const asked: [number, number][] = [];
+    const source = {
+      ref(x: number, y: number) {
+        if (x < 0 || y < 0 || x >= mapW || y >= mapH) {
+          throw new Error(`Invalid coordinates: ${x},${y}`);
+        }
+        asked.push([x, y]);
+        return y * mapW + x;
+      },
+      ownerID: () => 1,
+      terrainByte: () => 0,
+    };
+    const owners = new Uint8Array(grid.width * grid.height);
+    expect(() =>
+      sampleRows(
+        source,
+        grid,
+        new OwnerPalette(),
+        () => [1, 2, 3],
+        owners,
+        null,
+        0,
+        grid.height,
+        null,
+        mapW,
+        mapH,
+      ),
+    ).not.toThrow();
+    expect(Math.max(...asked.map(([, y]) => y))).toBe(mapH - 1);
   });
 });
 

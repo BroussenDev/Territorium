@@ -4201,6 +4201,18 @@
       "tier_change_title": "Reilummat tilausmuutokset",
       "video_legend": "Pelin lopun video näyttää nyt viisi parasta pelaajaa nimineen ja maa-alueen osuuksineen, päivittyen pelin edetessä. Oma rivisi on korostettu.",
       "video_legend_title": "Selite videossa"
+    },
+    "v0_1_187": {
+      "clans": "Joka viikko klaanit tavoittelevat yhteistä tavoitetta ansaitakseen merkin ja klaaninsinettejä, joilla ostetaan uusia vaakunakehyksiä ja -symboleja. Jäsenet voivat myös kopioida kutsulinkin.",
+      "clans_title": "Klaanin viikkohaaste",
+      "controller": "Pelaa ja selaa kaikkia valikoita ohjaimella: Xbox, PlayStation tai Steam Deck, oikeilla painikekuvakkeilla, näytönäppäimistöllä ja asennusvaiheella ensimmäisellä käynnistyksellä.",
+      "controller_title": "Täysi ohjainten tuki",
+      "season": "Kun kausi päättyy, koe se uudelleen animoidussa yhteenvedossa, jossa näkyvät sijoituksesi, parhaat voittosi ja kilpailijasi, ja jaa se kuvana.",
+      "season_title": "Kauden yhteenveto",
+      "settings": "Asetuksissa on nyt välilehtiä, osioita, hakukenttä ja palautuspainike jokaiselle osiolle. Uudet saavutettavuusasetukset: vähennä liikettä ja välähdyksiä sekä korkea kontrasti.",
+      "settings_title": "Selkeämmät asetukset",
+      "shop": "Kokeile mitä tahansa esinettä omalla alueellasi ennen ostamista, seuraa kokoelmiasi, tallenna asukokoonpanoja ja nauti animaatiosta, kun avaat jotain uutta.",
+      "shop_title": "Uusi kauppa ja varasto"
     }
   },
   "win_modal": {

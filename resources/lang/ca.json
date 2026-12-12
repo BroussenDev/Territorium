@@ -4201,6 +4201,18 @@
       "tier_change_title": "Canvis de subscripció més justos",
       "video_legend": "El vídeo de final de partida mostra ara el top 5 de jugadors amb el seu nom i el percentatge del territori, actualitzat durant la partida. La teva pròpia entrada apareix ressaltada.",
       "video_legend_title": "Llegenda al vídeo"
+    },
+    "v0_1_187": {
+      "clans": "Cada setmana, els clans afronten un objectiu comú per guanyar una insígnia i segells de clan, que es gasten en nous marcs i símbols d'escut. Els membres també poden copiar un enllaç d'invitació.",
+      "clans_title": "Repte setmanal del clan",
+      "controller": "Juga i navega per tots els menús amb el mando: Xbox, PlayStation o Steam Deck, amb les icones de botons adequades, teclat en pantalla i un pas de configuració en el primer inici.",
+      "controller_title": "Suport complet per al mando",
+      "season": "Quan acabi una temporada, reviu-la en un resum animat amb el teu rang, la teva millor victòria i el teu rival, i comparteix-lo com a imatge.",
+      "season_title": "El resum de la teva temporada",
+      "settings": "Les opcions ara tenen pestanyes, seccions, una cerca i un botó de restabliment per a cada secció. Noves opcions d'accessibilitat: reduir el moviment i els flaixos, i alt contrast.",
+      "settings_title": "Opcions més ordenades",
+      "shop": "Prova qualsevol objecte al teu territori abans de comprar-lo, segueix les teves col·leccions, desa vestimentes i gaudeix d'una animació cada cop que desbloquegis alguna cosa.",
+      "shop_title": "Una botiga i un inventari nous"
     }
   },
   "win_modal": {

@@ -4201,6 +4201,18 @@
       "tier_change_title": "Perubahan langganan yang lebih adil",
       "video_legend": "Video akhir permainan kini menampilkan 5 pemain teratas beserta nama dan persentase wilayahnya, diperbarui selama permainan. Barismu sendiri disorot.",
       "video_legend_title": "Legenda di video"
+    },
+    "v0_1_187": {
+      "clans": "Setiap minggu, klan bekerja sama mengejar satu target untuk mendapatkan lencana dan segel klan, yang bisa dibelanjakan untuk bingkai dan simbol lambang baru. Anggota juga bisa menyalin tautan undangan.",
+      "clans_title": "Tantangan mingguan klan",
+      "controller": "Main dan jelajahi setiap menu dengan gamepad: Xbox, PlayStation atau Steam Deck, dengan ikon tombol yang tepat, keyboard di layar, dan langkah pengaturan saat pertama kali dibuka.",
+      "controller_title": "Dukungan pengontrol penuh",
+      "season": "Saat musim berakhir, ulangi kembali dalam rangkuman beranimasi dengan peringkat, kemenangan terbaikmu, dan rivalmu, lalu bagikan sebagai gambar.",
+      "season_title": "Rangkuman musimmu",
+      "settings": "Pengaturan kini memiliki tab, bagian, kolom pencarian, dan tombol reset untuk setiap bagian. Opsi aksesibilitas baru: kurangi gerakan dan kedipan, serta kontras tinggi.",
+      "settings_title": "Pengaturan yang lebih rapi",
+      "shop": "Coba item apa pun di wilayahmu sebelum membeli, pantau koleksimu, simpan outfit, dan nikmati animasi setiap kali kamu membuka sesuatu yang baru.",
+      "shop_title": "Toko dan inventaris baru"
     }
   },
   "win_modal": {

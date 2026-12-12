@@ -4201,6 +4201,18 @@
       "tier_change_title": "Fairere Abowechsel",
       "video_legend": "Das Video am Spielende zeigt jetzt die Top 5 der Spieler mit Namen und Landanteil, aktualisiert im Spielverlauf. Ihr eigener Eintrag ist hervorgehoben.",
       "video_legend_title": "Legende im Video"
+    },
+    "v0_1_187": {
+      "clans": "Jede Woche verfolgen Clans ein gemeinsames Ziel, um ein Abzeichen und Clan-Siegel zu verdienen. Diese können für neue Wappenrahmen und Symbole ausgegeben werden. Mitglieder können auch einen Einladungslink kopieren.",
+      "clans_title": "Wöchentliche Clan-Herausforderung",
+      "controller": "Spiele und navigiere in allen Menüs mit dem Gamepad (Xbox, PlayStation, Steam Deck): passende Tastensymbole, Bildschirmtastatur und Einrichtung beim ersten Start.",
+      "controller_title": "Volle Controller-Unterstützung",
+      "season": "Wenn eine Saison endet, erlebst du sie in einer animierten Zusammenfassung mit deinem Rang, deinem besten Sieg und deinem Rivalen noch einmal und teilst sie als Bild.",
+      "season_title": "Deine Saison-Zusammenfassung",
+      "settings": "Die Einstellungen haben jetzt Reiter, Abschnitte, eine Suchleiste und pro Abschnitt eine Zurücksetzen-Schaltfläche. Neu: Bewegungen und Blinken reduzieren sowie hoher Kontrast.",
+      "settings_title": "Übersichtlichere Einstellungen",
+      "shop": "Probiere jeden Gegenstand vor dem Kauf auf deinem eigenen Territorium aus, verfolge deine Sammlungen, speichere Outfits und freue dich über eine Animation bei jeder Freischaltung.",
+      "shop_title": "Ein neuer Shop und neues Inventar"
     }
   },
   "win_modal": {

@@ -4201,6 +4201,18 @@
       "tier_change_title": "Daha adil abonelik değişiklikleri",
       "video_legend": "Oyun sonu videosu artık ilk 5 oyuncuyu adları ve toprak payıyla, oyun ilerledikçe güncellenerek gösteriyor. Kendi satırın vurgulanır.",
       "video_legend_title": "Videoda gösterge"
+    },
+    "v0_1_187": {
+      "clans": "Her hafta klanlar ortak bir hedefe çalışarak bir rozet ve klan mührü kazanır. Mühürler yeni arma çerçeveleri ve sembollerine harcanır. Üyeler davet bağlantısını da kopyalayabilir.",
+      "clans_title": "Klan haftalık meydan okuması",
+      "controller": "Tüm menüleri oyun kumandasıyla oynayın ve gezinin: Xbox, PlayStation veya Steam Deck; doğru tuş simgeleri, ekran klavyesi ve ilk açılışta kurulum adımıyla.",
+      "controller_title": "Tam denetleyici desteği",
+      "season": "Bir sezon bittiğinde, sıralamanı, en iyi zaferini ve rakibini gösteren animasyonlu bir özetle sezonu yeniden yaşa ve bir resim olarak paylaş.",
+      "season_title": "Sezon özetin",
+      "settings": "Ayarlarda artık sekmeler, bölümler, bir arama çubuğu ve her bölüm için sıfırlama düğmesi var. Yeni erişilebilirlik seçenekleri: hareketi ve yanıp sönmeleri azaltma ve yüksek kontrast.",
+      "settings_title": "Daha düzenli ayarlar",
+      "shop": "Satın almadan önce herhangi bir eşyayı kendi bölgende dene, koleksiyonlarını takip et, kıyafet kombinlerini kaydet ve yeni bir şeyin kilidini açtığında animasyonun keyfini çıkar.",
+      "shop_title": "Yeni mağaza ve envanter"
     }
   },
   "win_modal": {

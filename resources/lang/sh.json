@@ -4201,6 +4201,18 @@
       "tier_change_title": "Pravednije promjene pretplate",
       "video_legend": "Video na kraju igre sada prikazuje 5 najboljih igrača s imenima i udjelom teritorije, ažurirano tokom igre. Tvoj vlastiti red je istaknut.",
       "video_legend_title": "Legenda u videu"
+    },
+    "v0_1_187": {
+      "clans": "Svaki tjedan klanovi rade na zajedničkom cilju kako bi osvojili značku i klanske pečate, koje možete potrošiti na nove okvire i simbole grbova. Članovi mogu i kopirati poveznicu za poziv.",
+      "clans_title": "Tjedni izazov klana",
+      "controller": "Igrajte i krećite se kroz sve menije kontrolerom: Xbox, PlayStation ili Steam Deck, s ispravnim ikonama tipki, tipkovnicom na zaslonu i korakom postavljanja pri prvom pokretanju.",
+      "controller_title": "Puna podrška za kontroler",
+      "season": "Kad sezona završi, proživi je ponovno u animiranom sažetku s tvojim rangom, najboljom pobjedom i rivalom te je podijeli kao sliku.",
+      "season_title": "Sažetak tvoje sezone",
+      "settings": "Postavke sada imaju kartice, odjeljke, traku za pretraživanje i gumb za resetiranje svakog odjeljka. Nove opcije pristupačnosti: smanji pokrete i treptanje te visoki kontrast.",
+      "settings_title": "Preglednije postavke",
+      "shop": "Isprobaj bilo koji predmet na svom teritoriju prije kupnje, prati svoje kolekcije, spremi kombinacije i uživaj u animaciji kad otključaš nešto novo.",
+      "shop_title": "Nova trgovina i inventar"
     }
   },
   "win_modal": {

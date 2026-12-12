@@ -4201,6 +4201,18 @@
       "tier_change_title": "Spravedlivější změny předplatného",
       "video_legend": "Video na konci hry nyní ukazuje 5 nejlepších hráčů s jejich jmény a podílem území, aktualizované v průběhu hry. Váš vlastní řádek je zvýrazněn.",
       "video_legend_title": "Legenda ve videu"
+    },
+    "v0_1_187": {
+      "clans": "Každý týden si kluby plní společný cíl, aby získaly odznak a klanové pečetě. Ty lze utratit za nové rámečky a symboly znaku. Členové mohou také zkopírovat odkaz na pozvánku.",
+      "clans_title": "Týdenní výzva klanu",
+      "controller": "Hrajte a procházejte všechna menu ovladačem: Xbox, PlayStation nebo Steam Deck, se správnými ikonami tlačítek, klávesnicí na obrazovce a nastavením při prvním spuštění.",
+      "controller_title": "Plná podpora ovladače",
+      "season": "Když sezóna skončí, prožij ji znovu v animovaném shrnutí se svým pořadím, nejlepším vítězstvím a soupeřem a sdílej ho jako obrázek.",
+      "season_title": "Shrnutí tvé sezóny",
+      "settings": "Nastavení nyní mají záložky, sekce, vyhledávání a tlačítko obnovení pro každou sekci. Nové možnosti přístupnosti: omezení pohybu a blikání a vysoký kontrast.",
+      "settings_title": "Přehlednější nastavení",
+      "shop": "Vyzkoušejte si libovolný předmět na svém území ještě před koupí, sledujte své sbírky, ukládejte outfity a užijte si animaci při odemčení něčeho nového.",
+      "shop_title": "Nový obchod a inventář"
     }
   },
   "win_modal": {

@@ -4201,6 +4201,18 @@
       "tier_change_title": "Igazságosabb előfizetésváltás",
       "video_legend": "A játék végi videó mostantól az 5 legjobb játékost mutatja nevükkel és területi részesedésükkel, a játék során frissülve. A saját sorod ki van emelve.",
       "video_legend_title": "Jelmagyarázat a videóban"
+    },
+    "v0_1_187": {
+      "clans": "Minden héten a klánok közös célért dolgoznak, hogy jelvényt és klánpecséteket szerezzenek, amelyeket új címerkeretekre és szimbólumokra költhetnek. A tagok meghívólinket is másolhatják.",
+      "clans_title": "Klán heti kihívása",
+      "controller": "Játssz és böngéssz minden menüben kontrollerrel: Xbox, PlayStation vagy Steam Deck, megfelelő gombikonokkal, képernyős billentyűzettel és beállítási lépéssel az első indításkor.",
+      "controller_title": "Teljes kontrollertámogatás",
+      "season": "Amikor a szezon véget ér, élheted át újra egy animált összefoglalóban a rangoddal, a legjobb győzelmeddel és a riválisoddal, és oszthatod meg képként.",
+      "season_title": "A szezonod összefoglalója",
+      "settings": "A beállításokban mostantól fülek, szakaszok, keresősáv és szakaszonkénti visszaállító gomb található. Új akadálymentesítési lehetőségek: kevesebb mozgás és villogás, valamint magas kontraszt.",
+      "settings_title": "Rendezettebb beállítások",
+      "shop": "Próbáld ki bármelyik tárgyat a saját területeden vásárlás előtt, kövesd a gyűjteményeidet, mentsd el az öltözékeidet, és élvezd az animációt, ha valami újat oldasz fel.",
+      "shop_title": "Új bolt és gyűjtemény"
     }
   },
   "win_modal": {

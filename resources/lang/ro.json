@@ -4201,6 +4201,18 @@
       "tier_change_title": "Schimbări de abonament mai echitabile",
       "video_legend": "Videoclipul de la sfârșitul jocului arată acum primii 5 jucători cu numele și ponderea teritoriului, actualizate pe parcursul jocului. Rândul tău este evidențiat.",
       "video_legend_title": "Legendă în videoclip"
+    },
+    "v0_1_187": {
+      "clans": "În fiecare săptămână, clanurile urmăresc un obiectiv comun ca să câștige o insignă și sigilii de clan, cheltuite pe rame noi și simboluri pentru stemă. Membrii pot copia și un link de invitație.",
+      "clans_title": "Provocarea săptămânală a clanului",
+      "controller": "Joacă și navighează prin toate meniurile cu gamepadul: Xbox, PlayStation sau Steam Deck, cu iconițele corecte ale butoanelor, tastatură pe ecran și un pas de configurare la prima pornire.",
+      "controller_title": "Suport complet pentru controler",
+      "season": "Când se încheie un sezon, retrăiește-l într-un rezumat animat cu rangul tău, cea mai bună victorie și rivalul tău, și distribuie-l ca imagine.",
+      "season_title": "Recapitularea sezonului tău",
+      "settings": "Setările au acum file, secțiuni, o bară de căutare și un buton de resetare pentru fiecare secțiune. Opțiuni noi de accesibilitate: reducerea mișcării și a clipirilor, precum și contrast ridicat.",
+      "settings_title": "Setări mai ordonate",
+      "shop": "Încearcă orice obiect pe propriul tău teritoriu înainte de a cumpăra, urmărește-ți colecțiile, salvează ținutele și bucură-te de o animație când deblochezi ceva nou.",
+      "shop_title": "Un magazin și un inventar noi"
     }
   },
   "win_modal": {

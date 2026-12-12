@@ -4201,6 +4201,18 @@
       "tier_change_title": "Fairer subscription changes",
       "video_legend": "The end-of-game video now shows the top 5 players with their names and share of the land, updated as the game goes. Your own entry is highlighted.",
       "video_legend_title": "Video legend"
+    },
+    "v0_1_187": {
+      "clans": "Every week, clans take on a shared goal to earn a badge and clan seals, spent on new crest frames and symbols. Members can also copy an invite link.",
+      "clans_title": "Clan weekly challenge",
+      "controller": "Play and browse every menu with a gamepad: Xbox, PlayStation or Steam Deck, with the right button icons, an on-screen keyboard and a setup step at first launch.",
+      "controller_title": "Full controller support",
+      "season": "When a season ends, relive it in an animated recap with your rank, best win and rival, and share it as an image.",
+      "season_title": "Your season recap",
+      "settings": "Settings now have tabs, sections, a search bar and a reset button per section. New accessibility options: reduce motion and flashes, and high contrast.",
+      "settings_title": "Tidier settings",
+      "shop": "Try any item on your own territory before buying, follow your collections, save outfits, and enjoy a reveal when you unlock something new.",
+      "shop_title": "A new shop and inventory"
     }
   },
   "win_modal": {

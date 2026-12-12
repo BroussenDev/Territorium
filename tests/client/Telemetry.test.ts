@@ -45,6 +45,20 @@ describe("Telemetry", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("does not report what is not a crash: a kick and the anti-bot check timing out", () => {
+    page("prod");
+    reportGameError(
+      "kick_reason.lobby_creator",
+      "error_modal.connection_error",
+    );
+    reportGameError("Turnstile timed out after 15000ms", "crash.page");
+    reportGameError("Turnstile failed: 110200", "crash.page");
+    expect(pendingReport()).toBeNull();
+    // A real crash still goes through.
+    reportGameError("worker failed", "error_modal.crashed");
+    expect(pendingReport()?.errors).toHaveLength(1);
+  });
+
   it("sends a batch to our own API, without any identifier", () => {
     page("prod");
     reportMeasurement("tick_execution", summary);

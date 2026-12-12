@@ -199,13 +199,20 @@ export function sampleRows(
   fromRow: number,
   toRow: number,
   counts: Uint32Array | null = null,
+  mapWidth: number = grid.width * grid.scale,
+  mapHeight: number = grid.height * grid.scale,
 ): void {
   const { scale, width } = grid;
   const half = Math.floor(scale / 2);
+  // The last cell of a row or column can be centred past the edge of the map
+  // (a 1450-high map sampled every 4 tiles puts its last centre at 1450), so
+  // the sample point is clamped to the map.
+  const maxX = mapWidth - 1;
+  const maxY = mapHeight - 1;
   for (let gy = fromRow; gy < toRow; gy++) {
-    const y = gy * scale + half;
+    const y = Math.min(gy * scale + half, maxY);
     for (let gx = 0; gx < width; gx++) {
-      const x = gx * scale + half;
+      const x = Math.min(gx * scale + half, maxX);
       const ref = source.ref(x, y);
       const cell = gy * width + gx;
       const smallID = source.ownerID(ref);
@@ -368,6 +375,8 @@ export class TerritorySnapshotRecorder implements Controller {
         from,
         to,
         job.counts,
+        this.game.width(),
+        this.game.height(),
       );
       job.nextRow = to;
       if (this.now() - started >= SLICE_BUDGET_MS) break;

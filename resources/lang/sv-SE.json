@@ -4201,6 +4201,18 @@
       "tier_change_title": "Rättvisare prenumerationsbyten",
       "video_legend": "Videon i slutet av spelet visar nu de 5 bästa spelarna med namn och andel av landet, uppdaterat under spelets gång. Din egen rad är markerad.",
       "video_legend_title": "Teckenförklaring i videon"
+    },
+    "v0_1_187": {
+      "clans": "Varje vecka arbetar klaner tillsammans mot ett gemensamt mål för att vinna en märke och klansigill, som används till nya vapenramar och symboler. Medlemmar kan också kopiera en inbjudningslänk.",
+      "clans_title": "Klanens veckoutmaning",
+      "controller": "Spela och bläddra i alla menyer med handkontroll: Xbox, PlayStation eller Steam Deck, med rätt knappikoner, skärmtangentbord och ett installationssteg vid första starten.",
+      "controller_title": "Fullt stöd för handkontroll",
+      "season": "När en säsong är slut kan du se om den i en animerad sammanfattning med din rank, din bästa seger och din rival, och dela den som bild.",
+      "season_title": "Din säsongssammanfattning",
+      "settings": "Inställningarna har nu flikar, avsnitt, ett sökfält och en återställningsknapp per avsnitt. Nya tillgänglighetsval: minska rörelse och blinkningar, samt hög kontrast.",
+      "settings_title": "Snyggare ordnade inställningar",
+      "shop": "Prova valfri föremål på ditt eget territorium innan du köper, följ dina samlingar, spara outfits och njut av en animation när du låser upp något nytt.",
+      "shop_title": "Ny butik och nytt inventarie"
     }
   },
   "win_modal": {

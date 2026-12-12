@@ -4201,6 +4201,18 @@
       "tier_change_title": "Changements d'abonnement plus justes",
       "video_legend": "La vidéo de fin de partie affiche désormais le top 5 des joueurs avec leur nom et leur part du territoire, mis à jour au fil de la partie. Votre propre ligne est mise en avant.",
       "video_legend_title": "Légende dans la vidéo"
+    },
+    "v0_1_187": {
+      "clans": "Chaque semaine, les clans relèvent un objectif commun pour gagner un badge et des sceaux, à dépenser en cadres et symboles de blason. Les membres peuvent aussi copier un lien d'invitation.",
+      "clans_title": "Défi de clan de la semaine",
+      "controller": "Jouez et parcourez tous les menus à la manette : Xbox, PlayStation ou Steam Deck, avec les bons symboles, un clavier à l'écran et une étape de configuration au premier lancement.",
+      "controller_title": "Manette complète",
+      "season": "À la fin d'une saison, revivez-la dans un récap animé avec votre rang, votre plus belle victoire et votre rival, et partagez-le en image.",
+      "season_title": "Le récap de votre saison",
+      "settings": "Les paramètres ont des onglets, des sections, une recherche et un bouton de réinitialisation par section. Nouvelles options d'accessibilité : réduire les mouvements et contraste élevé.",
+      "settings_title": "Paramètres mieux rangés",
+      "shop": "Essayez chaque objet sur votre territoire avant de l'acheter, suivez vos collections, enregistrez vos tenues et profitez d'une animation à chaque déblocage.",
+      "shop_title": "Nouvelle boutique et nouvel inventaire"
     }
   },
   "win_modal": {

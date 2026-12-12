@@ -49,7 +49,16 @@ const MAX_STACK = 1500;
 
 // Errors that are not ours to fix: a browser extension's, a cross-origin
 // script's (no detail at all), and a harmless layout notice.
-const IGNORED = [/^Script error\.?$/, /ResizeObserver loop/, /extension:\/\//];
+const IGNORED = [
+  /^Script error\.?$/,
+  /ResizeObserver loop/,
+  /extension:\/\//,
+  // Not crashes: a player kicked from a lobby, and Cloudflare's anti-bot check
+  // not answering in time (the join retries it and only fails the player if
+  // the retry fails too).
+  /^kick_reason\./,
+  /^Turnstile (timed out|failed)/,
+];
 
 /**
  * A stack reduced to what locates a bug and nothing else: per frame, the

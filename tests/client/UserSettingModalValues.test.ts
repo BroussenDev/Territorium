@@ -61,3 +61,31 @@ describe("user-setting easter-egg value handlers", () => {
     expect(warn).not.toHaveBeenCalled();
   });
 });
+
+describe("user-setting easter-egg key handler", () => {
+  beforeEach(() => {
+    document.body.innerHTML = "";
+    localStorage.clear();
+    location.hash = "";
+    modalRouter.register("settings", {
+      tag: "user-setting",
+      pageId: "page-settings",
+    });
+  });
+
+  it("ignores a key whose target is not a node (the gamepad's Escape)", async () => {
+    const el = document.createElement("user-setting") as TestModal;
+    document.body.appendChild(el);
+    await el.updateComplete;
+    el.open({ tab: "game" });
+    await el.updateComplete;
+    // A key sent by code has no element target: it used to throw
+    // "parameter 1 is not of type 'Node'".
+    expect(() =>
+      (el as any).handleEasterEggKey({ target: null, key: "Escape" }),
+    ).not.toThrow();
+    expect(() =>
+      (el as any).handleEasterEggKey({ target: window, key: "Escape" }),
+    ).not.toThrow();
+  });
+});

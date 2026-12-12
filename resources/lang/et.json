@@ -4201,6 +4201,18 @@
       "tier_change_title": "Õiglasemad tellimuse muutmised",
       "video_legend": "Mängu lõpu video näitab nüüd 5 parimat mängijat nende nimede ja maa-osakaaluga, mis uueneb mängu käigus. Sinu enda rida on esile tõstetud.",
       "video_legend_title": "Legend videos"
+    },
+    "v0_1_187": {
+      "clans": "Igal nädalal võtavad klannid ühise eesmärgi, et teenida märgi ja klanipitsatid, mida saab kulutada uutele vapiraamidele ja sümbolitele. Liikmed saavad kopeerida ka kutselingi.",
+      "clans_title": "Klanni nädalane väljakutse",
+      "controller": "Mängi ja liigu kõigis menüüdes mängupuldiga: Xbox, PlayStation või Steam Deck, õigete nupuikoonide, ekraaniklaviatuuri ja esmase seadistusega.",
+      "controller_title": "Täielik kontrolleritugi",
+      "season": "Hooaja lõppedes vaata seda uuesti animeeritud kokkuvõttes oma koha, parima võidu ja rivaaliga ning jaga seda pildina.",
+      "season_title": "Sinu hooaja kokkuvõte",
+      "settings": "Seadetel on nüüd sakid, jaotised, otsinguriba ning igas jaotises lähtestamisnupp. Uued juurdepääsetavuse valikud: vähenda liikumist ja välkumist ning kõrge kontrast.",
+      "settings_title": "Korrastatud seaded",
+      "shop": "Proovi iga eset oma territooriumil enne ostmist, jälgi oma kollektsioone, salvesta outfitid ja naudi animatsiooni, kui midagi uut avad.",
+      "shop_title": "Uus pood ja inventar"
     }
   },
   "win_modal": {

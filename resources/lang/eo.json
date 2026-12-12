@@ -4201,6 +4201,18 @@
       "tier_change_title": "Pli justaj ŝanĝoj de abono",
       "video_legend": "La video je la fino de la ludo nun montras la 5 plej bonajn ludantojn kun iliaj nomoj kaj parto de la tero, ĝisdatigita dum la ludo. Via propra linio estas elstarigita.",
       "video_legend_title": "Klarigo en la video"
+    },
+    "v0_1_187": {
+      "clans": "Ĉiusemaine klanoj atingas komunan celon por gajni insignon kaj klanajn sigelojn, uzeblajn por novaj blazonaj kadroj kaj simboloj. Membroj povas ankaŭ kopii invitan ligilon.",
+      "clans_title": "Semajna defio de klano",
+      "controller": "Ludu kaj navigu ĉiujn menuojn per ludregilo: Xbox, PlayStation aŭ Steam Deck, kun ĝustaj butonaj piktogramoj, ekrana klavaro kaj agordo ĉe la unua starto.",
+      "controller_title": "Plena subteno por regilo",
+      "season": "Kiam sezono finiĝas, revivu ĝin en animacia resumo kun via rango, via plej bona venko kaj via rivalo, kaj dividu ĝin kiel bildon.",
+      "season_title": "Via sezona resumo",
+      "settings": "La agordoj nun havas langetojn, sekciojn, serĉbreton kaj restarigan butonon por ĉiu sekcio. Novaj eblecoj pri alirebleco: malpliigi movadon kaj flagrojn, kaj alta kontrasto.",
+      "settings_title": "Pli ordigitaj agordoj",
+      "shop": "Provu ĉiun objekton sur via propra teritorio antaŭ ol aĉeti, sekvu viajn kolektojn, konservu vestaĵojn kaj ĝuu animacion kiam vi malŝlosas ion novan.",
+      "shop_title": "Nova butiko kaj inventaro"
     }
   },
   "win_modal": {

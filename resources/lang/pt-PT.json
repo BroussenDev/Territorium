@@ -4201,6 +4201,18 @@
       "tier_change_title": "Trocas de subscrição mais justas",
       "video_legend": "O vídeo do fim do jogo mostra agora o top 5 de jogadores com nome e quota do território, atualizado ao longo do jogo. A tua própria linha fica destacada.",
       "video_legend_title": "Legenda no vídeo"
+    },
+    "v0_1_187": {
+      "clans": "Todas as semanas, os clãs unem-se num objetivo comum para ganhar um distintivo e selos de clã, que se gastam em novas molduras e símbolos de brasão. Os membros também podem copiar uma ligação de convite.",
+      "clans_title": "Desafio semanal do clã",
+      "controller": "Jogue e navegue por todos os menus com comando: Xbox, PlayStation ou Steam Deck, com os ícones de botões certos, teclado no ecrã e um passo de configuração no primeiro arranque.",
+      "controller_title": "Suporte total para comando",
+      "season": "Quando uma época termina, reviva-a num resumo animado com a sua posição, a sua melhor vitória e o seu rival, e partilhe-o como imagem.",
+      "season_title": "O resumo da sua época",
+      "settings": "As definições têm agora separadores, secções, uma barra de pesquisa e um botão de repor por secção. Novas opções de acessibilidade: reduzir movimento e cintilações, e alto contraste.",
+      "settings_title": "Definições mais organizadas",
+      "shop": "Experimente qualquer item no seu território antes de comprar, acompanhe as suas coleções, guarde combinações e aproveite uma animação sempre que desbloquear algo novo.",
+      "shop_title": "Nova loja e inventário"
     }
   },
   "win_modal": {

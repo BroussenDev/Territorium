@@ -4201,6 +4201,18 @@
       "tier_change_title": "Cambios de subscrición máis xustos",
       "video_legend": "O vídeo do final da partida mostra agora o top 5 de xogadores co seu nome e a súa porcentaxe do territorio, actualizado durante a partida. A túa propia entrada aparece resaltada.",
       "video_legend_title": "Lenda no vídeo"
+    },
+    "v0_1_187": {
+      "clans": "Cada semana, os clans buscan un obxectivo común para gañar unha insignia e selos de clan, que se gastan en novos marcos e símbolos de escudo. Os membros tamén poden copiar unha ligazón de convite.",
+      "clans_title": "Reto semanal do clan",
+      "controller": "Xoga e navega por todos os menús co mando: Xbox, PlayStation ou Steam Deck, con iconas de botóns correctas, teclado en pantalla e un paso de configuración na primeira execución.",
+      "controller_title": "Compatibilidade total co mando",
+      "season": "Cando remata unha tempada, revívea nun resumo animado co teu rango, a túa mellor vitoria e o teu rival, e comparte o como imaxe.",
+      "season_title": "O resumo da túa tempada",
+      "settings": "Os axustes agora teñen lapelas, seccións, unha barra de busca e un botón de restablecer por sección. Novas opcións de accesibilidade: reducir o movemento e os destellos, e alto contraste.",
+      "settings_title": "Axustes máis ordenados",
+      "shop": "Proba calquera obxecto no teu territorio antes de mercalo, segue as túas coleccións, garda os teus conxuntos e goza dunha animación cada vez que desbloquees algo novo.",
+      "shop_title": "Unha nova tenda e inventario"
     }
   },
   "win_modal": {

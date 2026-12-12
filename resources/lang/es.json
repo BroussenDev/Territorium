@@ -4201,6 +4201,18 @@
       "tier_change_title": "Cambios de suscripción más justos",
       "video_legend": "El vídeo del final de la partida muestra ahora el top 5 de jugadores con su nombre y su porcentaje del territorio, actualizado a lo largo de la partida. Tu propia entrada aparece resaltada.",
       "video_legend_title": "Leyenda en el vídeo"
+    },
+    "v0_1_187": {
+      "clans": "Cada semana, los clanes persiguen un objetivo común para ganar una insignia y sellos de clan, que se gastan en nuevos marcos y símbolos de escudo. Los miembros también pueden copiar un enlace de invitación.",
+      "clans_title": "Desafío semanal de clan",
+      "controller": "Juega y navega por todos los menús con el mando: Xbox, PlayStation o Steam Deck, con los iconos de botones correctos, teclado en pantalla y un paso de configuración al primer inicio.",
+      "controller_title": "Compatibilidad total con mando",
+      "season": "Cuando acaba una temporada, revívela en un resumen animado con tu rango, tu mejor victoria y tu rival, y compártelo como imagen.",
+      "season_title": "Resumen de tu temporada",
+      "settings": "Los ajustes ahora tienen pestañas, secciones, una barra de búsqueda y un botón de restablecer por sección. Nuevas opciones de accesibilidad: reducir movimiento y destellos, y alto contraste.",
+      "settings_title": "Ajustes más ordenados",
+      "shop": "Prueba cualquier objeto en tu territorio antes de comprarlo, sigue tus colecciones, guarda tus atuendos y disfruta de una animación al desbloquear algo nuevo.",
+      "shop_title": "Nueva tienda e inventario"
     }
   },
   "win_modal": {

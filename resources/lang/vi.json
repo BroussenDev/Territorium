@@ -4201,6 +4201,18 @@
       "tier_change_title": "Đổi gói đăng ký công bằng hơn",
       "video_legend": "Video cuối trận giờ hiển thị top 5 người chơi cùng tên và tỷ lệ lãnh thổ, cập nhật theo diễn biến trận đấu. Dòng của bạn được làm nổi bật.",
       "video_legend_title": "Chú giải trong video"
+    },
+    "v0_1_187": {
+      "clans": "Mỗi tuần, các clan cùng nhau hướng tới một mục tiêu chung để nhận huy hiệu và con dấu clan, dùng để mở khung huy hiệu và biểu tượng mới. Thành viên cũng có thể sao chép liên kết mời.",
+      "clans_title": "Thử thách hàng tuần của clan",
+      "controller": "Chơi và duyệt mọi menu bằng tay cầm: Xbox, PlayStation hoặc Steam Deck, với biểu tượng nút đúng, bàn phím ảo và bước thiết lập khi khởi động lần đầu.",
+      "controller_title": "Hỗ trợ tay cầm đầy đủ",
+      "season": "Khi một mùa giải kết thúc, hãy sống lại nó trong bản tổng kết hoạt hình với thứ hạng, chiến thắng tốt nhất và đối thủ của bạn, rồi chia sẻ dưới dạng hình ảnh.",
+      "season_title": "Tổng kết mùa giải của bạn",
+      "settings": "Cài đặt giờ có các thẻ, mục, thanh tìm kiếm và nút đặt lại cho từng mục. Tùy chọn trợ năng mới: giảm chuyển động và nhấp nháy, cùng độ tương phản cao.",
+      "settings_title": "Cài đặt gọn gàng hơn",
+      "shop": "Thử mọi vật phẩm trên lãnh thổ của bạn trước khi mua, theo dõi bộ sưu tập, lưu trang phục và thưởng thức hiệu ứng mỗi khi mở khóa món mới.",
+      "shop_title": "Cửa hàng và kho đồ mới"
     }
   },
   "win_modal": {

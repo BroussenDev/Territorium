@@ -1,5 +1,19 @@
 # Territorium — Changelog
 
+## v0.1.187
+
+- Controller support: play with an Xbox, PlayStation or Steam Deck pad (virtual cursor, every action mapped), browse every menu with the D-pad, matching button icons chosen automatically (with a manual override), Steam's on-screen keyboard for text fields, and a controller step in the first-launch setup.
+- New shop: Featured landing tab, "Try it" on your own territory, honest bundle savings, set completion, wishlist, an unlock reveal after each purchase and your balance after purchase in the confirmation.
+- New inventory: live "Your look" preview, collection tabs with owned counts and "N / M collected" progress, rarity cards, search, sort and filters, saved Outfits, and links from missing items to the shop.
+- Support a creator button in both the shop and the inventory.
+- Settings reorganised into tabs and titled sections with a search bar, a per-section reset, keybinds grouped by category, and the audio test buttons inside their cards.
+- Accessibility: Reduce motion and flashes (follows the system setting until you choose) and High contrast.
+- Web audio now starts at the same audible default as the desktop app.
+- Clan weekly challenge: a shared goal each week, a weekly badge and streak, clan seals, and new crest frames, colours and symbols in the clan shop. Clan members can copy an invite link.
+- Season recap: an animated "Your season" sequence when a season ends, shareable as an image, replayable from your account.
+- Building and world sounds (placement cues and ambience), with a switch and a volume in Settings.
+- Fixes: the end-of-game video no longer crashes on some maps, the gamepad's Escape no longer breaks the settings, players left without a starting point are placed at random, the Steam purchase overlay is ready before the order starts.
+
 ## v0.1.186
 
 - End-of-game video: a live ranking of the top 5 players with their colour, name and share of the land, and your own line highlighted.
