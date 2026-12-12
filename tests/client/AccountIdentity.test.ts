@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  canUnlinkDiscord,
   hasLinkedIdentity,
   isSteamPrimaryUser,
   responseHasLinkedIdentity,
@@ -96,5 +97,23 @@ describe("responseHasLinkedIdentity", () => {
   // identity. hasLinkedIdentity does not, and this form inherits that.
   it("does not count a present-but-empty email as an identity", () => {
     expect(responseHasLinkedIdentity(res({ email: "" }))).toBe(false);
+  });
+});
+
+describe("canUnlinkDiscord", () => {
+  it("needs Discord linked in the first place", () => {
+    expect(canUnlinkDiscord(undefined)).toBe(false);
+    expect(canUnlinkDiscord({ email: "a@b.c" })).toBe(false);
+  });
+
+  it("refuses when Discord is the only way back in", () => {
+    expect(canUnlinkDiscord({ discord })).toBe(false);
+    expect(canUnlinkDiscord({ discord, email: "" })).toBe(false);
+  });
+
+  it("allows it with an email, Google or Steam left", () => {
+    expect(canUnlinkDiscord({ discord, email: "a@b.c" })).toBe(true);
+    expect(canUnlinkDiscord({ discord, google })).toBe(true);
+    expect(canUnlinkDiscord({ discord, steam })).toBe(true);
   });
 });

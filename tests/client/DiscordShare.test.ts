@@ -27,6 +27,7 @@ import "../../src/client/components/DiscordShareToggle";
 import {
   privateGameChanged,
   privateGameEnded,
+  unlinkDiscord,
 } from "../../src/client/DiscordShare";
 
 const fetchMock = vi.fn();
@@ -120,6 +121,65 @@ describe("discord-share-toggle", () => {
     expect(el.querySelector("input")).toBeNull();
     el.querySelector<HTMLButtonElement>("#discord-link-button")!.click();
     expect(linkDiscord).toHaveBeenCalled();
+  });
+});
+
+describe("discord-share-toggle follows the account", () => {
+  it("drops the switch once Discord is unlinked elsewhere", async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ enabled: true, linked: true })),
+    );
+    const el = document.createElement("discord-share-toggle");
+    document.body.appendChild(el);
+    await flush();
+    await (el as unknown as { updateComplete: Promise<void> }).updateComplete;
+    expect(el.querySelector("#discord-share-toggle")).not.toBeNull();
+    getUserMe.mockResolvedValue({ user: { email: "a@b.c" } });
+    document.dispatchEvent(new CustomEvent("userMeResponse", { detail: {} }));
+    await flush();
+    await (el as unknown as { updateComplete: Promise<void> }).updateComplete;
+    expect(el.querySelector("#discord-share-toggle")).toBeNull();
+    expect(el.querySelector("#discord-link-button")).not.toBeNull();
+  });
+});
+
+describe("unlinkDiscord", () => {
+  it("sends DELETE /users/@me/discord with the session", async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ unlinked: true })),
+    );
+    expect(await unlinkDiscord()).toBe("ok");
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("https://api.test/users/@me/discord");
+    expect(init.method).toBe("DELETE");
+    expect(init.headers).toEqual({ Authorization: "Bearer jwt" });
+  });
+
+  it("names each refusal", async () => {
+    const refuse = (status: number, reason?: string) =>
+      fetchMock.mockResolvedValueOnce(
+        new Response(JSON.stringify(reason ? { reason } : {}), { status }),
+      );
+    refuse(409, "discord_only_login");
+    expect(await unlinkDiscord()).toBe("only_login");
+    refuse(409, "discord_not_linked");
+    expect(await unlinkDiscord()).toBe("not_linked");
+    refuse(403, "account_banned");
+    expect(await unlinkDiscord()).toBe("banned");
+    refuse(429);
+    expect(await unlinkDiscord()).toBe("rate_limited");
+    refuse(401);
+    expect(await unlinkDiscord()).toBe("logged_out");
+    refuse(500);
+    expect(await unlinkDiscord()).toBe("failed");
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    expect(await unlinkDiscord()).toBe("failed");
+  });
+
+  it("sends nothing without a session", async () => {
+    getAuthHeader.mockResolvedValue("");
+    expect(await unlinkDiscord()).toBe("logged_out");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 

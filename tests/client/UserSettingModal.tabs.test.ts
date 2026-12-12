@@ -68,6 +68,21 @@ describe("user-setting tabs", () => {
     }
   });
 
+  it("holds the account settings and linked accounts in the Account tab", async () => {
+    const el = await mount(false);
+    el.open({ tab: "account" });
+    await el.updateComplete;
+    const account = el.querySelector('[data-settings-section="account-main"]');
+    expect(account?.querySelector("linked-accounts-panel")).not.toBeNull();
+    expect(account?.querySelector("account-manage-panel")).not.toBeNull();
+    // On the website the privacy policy is one click away.
+    expect(
+      el.querySelector(
+        '[data-settings-section="account-privacy"] a[href="/privacy-policy.html"]',
+      ),
+    ).not.toBeNull();
+  });
+
   it("has an en.json label for every tab, so none renders as a raw key", async () => {
     const el = await mount(false);
     const strings = en.user_setting as Record<string, string | undefined>;

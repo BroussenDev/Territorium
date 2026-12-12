@@ -19,6 +19,7 @@ import "./components/baseComponents/setting/SettingSlider";
 import "./components/baseComponents/setting/SettingToggle";
 import { BaseModal } from "./components/BaseModal";
 import type { GraphicsAdvancedSettings } from "./components/GraphicsAdvancedSettings";
+import type { AccountManagePanel } from "./components/SettingsAccountPanels";
 import { modalHeader } from "./components/ui/ModalHeader";
 import {
   desktopDisplay,
@@ -39,6 +40,7 @@ import {
 import { currentGameVersion } from "./GameVersion";
 import { keybindConflicts, readUserKeybinds } from "./KeybindRules";
 import type { LangSelector } from "./LangSelector";
+import { consumeLinkResult } from "./LinkResult";
 import { pushMapLayerState } from "./MapLayerSettings";
 import { Platform } from "./Platform";
 import {
@@ -960,6 +962,11 @@ export class UserSettingModal extends BaseModal implements SettingsHost {
 
   protected onClose(): void {
     this.leaveDisplayTab();
+    // The delete-account dialog portals to document.body, so it would outlive
+    // this (merely hidden) screen if left open.
+    this.querySelector<AccountManagePanel>(
+      "account-manage-panel",
+    )?.closeDialogs();
     // A new visit starts with an empty search; the tab is what is remembered.
     this.searchQuery = "";
     window.removeEventListener("keydown", this.handleEasterEggKey);
@@ -1348,5 +1355,8 @@ export class UserSettingModal extends BaseModal implements SettingsHost {
     if (typeof args?.onReturn === "function") {
       this.onReturn = args.onReturn as () => void;
     }
+    // Linking Google or Discord from the Account tab returns here with a
+    // `link=<result>` arg: say how it went.
+    consumeLinkResult(args);
   }
 }

@@ -1,5 +1,5 @@
 import type { PropertyValues, TemplateResult } from "lit";
-import { html, nothing } from "lit";
+import { html, nothing, svg } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { isGrantedSubscription, UserMeResponse } from "../core/ApiSchemas";
 import {
@@ -149,6 +149,22 @@ if (
   `;
   document.head.appendChild(style);
 }
+
+/** The small round "+" at the end of a balance pill. */
+const BALANCE_ADD_CLASS =
+  "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-capital-light";
+
+const addIcon = svg`<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  class="size-4"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 6v12M6 12h12" /></svg>`;
 
 /** The store's sections, in the order players look for them. */
 const STORE_TABS: readonly {
@@ -316,6 +332,8 @@ export class StoreModal extends BaseModal {
     if (currency === undefined) return nothing;
     const hard = Number(currency.hard);
     const soft = Number(currency.soft);
+    const getEmeralds = translateText("storefront.get_emeralds");
+    const earnMedals = translateText("storefront.earn_medals_short");
     return html`<div
       data-store-balances
       role="group"
@@ -324,21 +342,54 @@ export class StoreModal extends BaseModal {
     >
       <span
         data-balance="hard"
-        aria-label=${`${hard.toLocaleString()} ${translateText("cosmetics.hard")}`}
-        title=${translateText("cosmetics.hard")}
-        class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3 font-display text-sm font-bold tabular-nums text-emerald-100"
+        class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 pl-3 pr-1 font-display text-sm font-bold tabular-nums text-emerald-100"
       >
-        <plutonium-icon .size=${20}></plutonium-icon>${hard.toLocaleString()}
+        <span
+          class="inline-flex items-center gap-1.5"
+          aria-label=${`${hard.toLocaleString()} ${translateText("cosmetics.hard")}`}
+          title=${translateText("cosmetics.hard")}
+          ><plutonium-icon .size=${20}></plutonium-icon
+          >${hard.toLocaleString()}</span
+        >
+        <button
+          type="button"
+          data-balance-add="hard"
+          aria-label=${getEmeralds}
+          title=${getEmeralds}
+          class="${BALANCE_ADD_CLASS} border-emerald-300/50 bg-emerald-400/20 text-emerald-50 hover:bg-emerald-400/40"
+          @click=${() => this.chooseTab("packs")}
+        >
+          ${addIcon}
+        </button>
       </span>
       <span
         data-balance="soft"
-        aria-label=${`${soft.toLocaleString()} ${translateText("cosmetics.soft")}`}
-        title=${translateText("cosmetics.soft")}
-        class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/10 px-3 font-display text-sm font-bold tabular-nums text-amber-100"
+        class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/10 pl-3 pr-1 font-display text-sm font-bold tabular-nums text-amber-100"
       >
-        <cap-icon .size=${20}></cap-icon>${soft.toLocaleString()}
+        <span
+          class="inline-flex items-center gap-1.5"
+          aria-label=${`${soft.toLocaleString()} ${translateText("cosmetics.soft")}`}
+          title=${translateText("cosmetics.soft")}
+          ><cap-icon .size=${20}></cap-icon>${soft.toLocaleString()}</span
+        >
+        <button
+          type="button"
+          data-balance-add="soft"
+          aria-label=${earnMedals}
+          title=${earnMedals}
+          class="${BALANCE_ADD_CLASS} border-amber-200/50 bg-amber-300/20 text-amber-50 hover:bg-amber-300/40"
+          @click=${() => this.goEarnMedals()}
+        >
+          ${addIcon}
+        </button>
       </span>
     </div>`;
+  }
+
+  /** Medals are earned by playing: the challenges page says how. */
+  private goEarnMedals(): void {
+    this.close();
+    window.showPage?.("page-challenges");
   }
 
   private renderHeader(): TemplateResult {
@@ -1362,10 +1413,7 @@ export class StoreModal extends BaseModal {
             type="button"
             data-earn-medals-footer
             class="group relative flex w-full cursor-pointer items-center gap-4 overflow-hidden rounded-2xl border border-capital/40 bg-gradient-to-r from-capital/15 via-capital/5 to-transparent px-5 py-4 text-start transition-all hover:border-capital/70 hover:from-capital/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-capital-light"
-            @click=${() => {
-              this.close();
-              window.showPage?.("page-challenges");
-            }}
+            @click=${() => this.goEarnMedals()}
           >
             <span
               class="flex size-12 shrink-0 items-center justify-center rounded-full border border-capital/50 bg-capital/15 text-capital shadow-[0_0_18px_rgba(242,182,50,0.25)] transition-transform group-hover:scale-105"

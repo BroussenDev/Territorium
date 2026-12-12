@@ -18,7 +18,6 @@ import { UserSettings } from "../core/game/UserSettings";
 import { initAccessibility } from "./Accessibility";
 import "./AccountModal";
 import { claimAccountNameIfMissing } from "./AccountNameClaim";
-import "./AccountSettingsModal";
 import { getUserMe, invalidateUserMe } from "./Api";
 import {
   getDesktopSessionState,
@@ -436,8 +435,10 @@ class Client {
       tag: "account-modal",
       pageId: "page-account",
     });
+    // Account settings moved into Settings > Account and privacy; the old
+    // link (the desktop app opens it on the website) still lands there.
+    modalRouter.alias("account-settings", "settings", { tab: "account" });
     // Profile-menu modals: popup style, so no pageId.
-    modalRouter.register("account-settings", { tag: "account-settings-modal" });
     modalRouter.register("change-username", { tag: "change-username-modal" });
     modalRouter.register("subscription", { tag: "subscription-modal" });
     modalRouter.register("stats", {
@@ -1614,7 +1615,6 @@ class Client {
         "steam-handoff-modal",
         "matchmaking-modal",
         "clan-modal",
-        "account-settings-modal",
         "change-username-modal",
         "subscription-modal",
         "lang-selector",

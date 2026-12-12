@@ -41,7 +41,7 @@ const LINK_RESULT_KEYS: Record<string, string> = {
  *
  * `linkGoogle()` / `linkSteam()` send the current URL as the redirect target,
  * so the result lands on whichever modal started the flow — the account modal
- * or the standalone account-settings modal. Both call this on open: surface the
+ * or Settings (its Account tab). Both call this on open: surface the
  * outcome, then strip the one-shot param so a refresh or re-open can't replay
  * it.
  */

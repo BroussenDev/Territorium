@@ -26,9 +26,9 @@ type MenuItem = {
 
 /**
  * The nav profile control: the account avatar/sign-in trigger plus, once signed
- * in, a chevron that opens the account menu (account settings, username,
- * subscription, log out). Game settings are a top-level nav item, not a menu
- * entry.
+ * in, a chevron that opens the account menu (profile, username, subscription,
+ * log out). Settings, account settings included (Settings > Account and
+ * privacy), are a top-level nav item, not a menu entry.
  *
  * The trigger keeps `nav-menu-item[data-page="page-account"]`, so the signed-out
  * state still falls through to Navigation's delegated router and opens the
@@ -222,12 +222,6 @@ export class NavAccountMenu extends LitElement {
         onSelect: () => {
           window.showPage?.("page-account");
         },
-      },
-      {
-        key: "account-settings",
-        labelKey: "nav_account_menu.account_settings",
-        icon: iconGear,
-        onSelect: () => this.openModal("account-settings"),
       },
       {
         key: "change-username",
@@ -494,7 +488,6 @@ export class NavAccountMenu extends LitElement {
 const accountIcon = (id: UiIconId) => uiIcon(id, "w-full h-full");
 const iconShare = accountIcon("share");
 const iconUser = accountIcon("user");
-const iconGear = accountIcon("settings");
 const iconTag = accountIcon("tag");
 const iconCard = accountIcon("card");
 const iconLogOut = accountIcon("logout");

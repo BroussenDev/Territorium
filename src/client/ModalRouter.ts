@@ -26,8 +26,15 @@ interface RoutableModal extends HTMLElement {
   close(args?: Record<string, unknown>): void;
 }
 
+/** An old modal name that now opens another modal (with fixed args). */
+interface AliasEntry {
+  target: string;
+  args: Record<string, string>;
+}
+
 class ModalRouter {
   private registry = new Map<string, RegistryEntry>();
+  private aliases = new Map<string, AliasEntry>();
   /** Name of the modal currently reflected in the URL, if any. */
   private currentName: string | null = null;
   /** True while we're routing from the URL (suppress modal→URL sync). */
@@ -35,6 +42,15 @@ class ModalRouter {
 
   register(name: string, entry: RegistryEntry): void {
     this.registry.set(name, entry);
+  }
+
+  /**
+   * Keeps an old `#modal=<name>` link working after its modal moved into
+   * another one: it opens `target` with `args` (e.g. a tab) added to the
+   * link's own args, and the URL then shows the new route.
+   */
+  alias(name: string, target: string, args: Record<string, string>): void {
+    this.aliases.set(name, { target, args });
   }
 
   /**
@@ -48,8 +64,19 @@ class ModalRouter {
     const hash = window.location.hash;
     if (!hash.startsWith("#")) return false;
     const params = new URLSearchParams(hash.slice(1));
-    const name = params.get("modal");
+    let name = params.get("modal");
     if (!name) return false;
+
+    const alias = this.aliases.get(name);
+    if (alias !== undefined) {
+      name = alias.target;
+      for (const [key, value] of Object.entries(alias.args)) {
+        params.set(key, value);
+      }
+      params.set("modal", name);
+      // The page reads the new route from now on (a reload, a shared link).
+      this.replaceHash("#" + params.toString());
+    }
 
     const entry = this.registry.get(name);
     if (!entry) {

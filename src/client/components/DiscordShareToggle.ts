@@ -28,8 +28,19 @@ export class DiscordShareToggle extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    // A link or unlink elsewhere (the linked accounts list) is broadcast.
+    document.addEventListener("userMeResponse", this.onUserMe);
     void this.load();
   }
+
+  disconnectedCallback() {
+    document.removeEventListener("userMeResponse", this.onUserMe);
+    super.disconnectedCallback();
+  }
+
+  private onUserMe = () => {
+    void this.load();
+  };
 
   private async load() {
     const me = await getUserMe();

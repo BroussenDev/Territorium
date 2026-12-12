@@ -128,11 +128,12 @@ describe("nav-account-menu", () => {
     expect(itemKeys()).toEqual([
       "copy-profile-url",
       "view-account",
-      "account-settings",
       "change-username",
       "log-out",
     ]);
     expect(itemKeys()).not.toContain("game-settings");
+    // Account settings live in Settings > Account and privacy now.
+    expect(itemKeys()).not.toContain("account-settings");
 
     // The menu stays open across the refresh, so it re-renders with the extra
     // item as soon as the subscription appears on the session.
@@ -182,7 +183,7 @@ describe("nav-account-menu", () => {
     await el.updateComplete;
     await click(trigger());
 
-    expect(itemKeys()).toContain("account-settings");
+    expect(itemKeys()).toContain("change-username");
     expect(itemKeys()).not.toContain("log-out");
   });
 

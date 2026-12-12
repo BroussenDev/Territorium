@@ -21,9 +21,8 @@ type UserMeUser = UserMeResponse["user"];
  * Account settings: marketing-consent control (with the bind-an-email flow when
  * the account has no verified email) and self-service account deletion.
  *
- * Extracted from AccountModal so the standalone account-settings modal opened
- * from the nav profile menu and the account modal's settings tab render the
- * exact same controls.
+ * Shown in Settings > Account and privacy (<account-manage-panel>, which also
+ * keeps the old #modal=account-settings links landing there).
  */
 @customElement("account-settings-panel")
 export class AccountSettingsPanel extends LitElement {

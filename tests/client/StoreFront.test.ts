@@ -207,6 +207,41 @@ describe("StoreModal storefront", () => {
       ).toContain((3200).toLocaleString());
     });
 
+    it("opens the emerald packs from the + on the emeralds pill", async () => {
+      await openStore();
+      await signIn(userMe(840, 3200));
+      const add = store!.querySelector<HTMLButtonElement>(
+        '[data-balance-add="hard"]',
+      )!;
+      expect(add.tagName).toBe("BUTTON");
+      expect(add.getAttribute("aria-label")).toBe("storefront.get_emeralds");
+      expect(add.getAttribute("title")).toBe("storefront.get_emeralds");
+      add.click();
+      await store!.updateComplete;
+      expect(
+        (
+          store!.querySelector(
+            '[role="tab"][aria-selected="true"]',
+          ) as HTMLElement
+        ).dataset.storeTab,
+      ).toBe("packs");
+    });
+
+    it("sends the + on the medals pill to the challenges, like the earn banner", async () => {
+      const showPage = vi.fn();
+      (window as unknown as { showPage: unknown }).showPage = showPage;
+      await openStore();
+      await signIn(userMe(840, 3200));
+      const add = store!.querySelector<HTMLButtonElement>(
+        '[data-balance-add="soft"]',
+      )!;
+      expect(add.getAttribute("aria-label")).toBe(
+        "storefront.earn_medals_short",
+      );
+      add.click();
+      expect(showPage).toHaveBeenCalledWith("page-challenges");
+    });
+
     it("carries the creator button and the search field", async () => {
       await openStore();
       expect(store!.querySelector("support-creator-button")).toBeTruthy();

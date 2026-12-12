@@ -44,3 +44,17 @@ export function responseHasLinkedIdentity(
 ): boolean {
   return userMeResponse !== false && hasLinkedIdentity(userMeResponse.user);
 }
+
+// May the player unlink Discord without losing their way back in? Only when
+// another sign-in is left: an email (or the Google account behind one), or
+// Steam. The API applies the same rule and refuses otherwise.
+export function canUnlinkDiscord(
+  user: UserMeResponse["user"] | undefined,
+): boolean {
+  if (user?.discord === undefined) return false;
+  return (
+    user.google !== undefined ||
+    user.steam !== undefined ||
+    (user.email ?? "") !== ""
+  );
+}

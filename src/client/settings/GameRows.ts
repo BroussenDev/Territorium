@@ -4,6 +4,7 @@ import { desktopDiscordLink, isDesktopShell } from "../DesktopShell";
 import { OPENFRONT_NOTICE } from "../LegalNotice";
 import { canHandOffToSteam } from "../SteamHandoff";
 import "../components/DiscordShareToggle";
+import "../components/SettingsAccountPanels";
 import { actionRow, infoRow, t } from "./RowTemplates";
 import type {
   SettingRowDef,
@@ -587,6 +588,13 @@ export const ACCESSIBILITY_ROWS: SettingRowDef[] = [
 
 export const ACCOUNT_SECTIONS: SettingsSectionDef[] = [
   {
+    id: "account-main",
+    tab: "account",
+    titleKey: "user_setting.section_account",
+    // Account data: never touched by a reset.
+    resettable: false,
+  },
+  {
     id: "account-discord",
     tab: "account",
     titleKey: "user_setting.tab_discord",
@@ -602,6 +610,24 @@ export const ACCOUNT_SECTIONS: SettingsSectionDef[] = [
 ];
 
 export const ACCOUNT_ROWS: SettingRowDef[] = [
+  {
+    id: "linked-accounts",
+    tab: "account",
+    section: "account-main",
+    labelKey: "user_setting.section_account_linked",
+    descKey: "user_setting.linked_accounts_desc",
+    keywords: ["discord", "google", "steam", "email", "unlink", "login"],
+    render: () => html`<linked-accounts-panel></linked-accounts-panel>`,
+  },
+  {
+    id: "account-manage",
+    tab: "account",
+    section: "account-main",
+    labelKey: "user_setting.account_manage_label",
+    descKey: "user_setting.account_manage_desc",
+    keywords: ["email", "2fa", "delete", "gdpr", "rgpd", "newsletter"],
+    render: () => html`<account-manage-panel></account-manage-panel>`,
+  },
   {
     id: "discord",
     tab: "account",
@@ -629,6 +655,24 @@ export const ACCOUNT_ROWS: SettingRowDef[] = [
         .checked=${!host.settings.lobbyIdVisibility()}
         @change=${() => host.settings.toggleLobbyIdVisibility()}
       ></setting-toggle>`,
+  },
+  {
+    id: "privacy-documents",
+    tab: "account",
+    section: "account-privacy",
+    labelKey: "user_setting.privacy_documents_label",
+    descKey: "user_setting.privacy_documents_desc",
+    keywords: ["gdpr", "rgpd", "privacy", "terms", "data"],
+    // The desktop app lists the same links under About. On the website they
+    // are the site's own pages, as in the footer.
+    isAvailable: () => !isDesktopShell(),
+    render: () =>
+      infoRow(
+        t("user_setting.privacy_documents_label"),
+        t("user_setting.privacy_documents_desc"),
+        html`${aboutLink("/privacy-policy.html", t("main.privacy_policy"))}
+        ${aboutLink("/terms-of-service.html", t("main.terms_of_service"))}`,
+      ),
   },
 ];
 

@@ -41,6 +41,41 @@ export async function setDiscordShare(enabled: boolean): Promise<boolean> {
   }
 }
 
+export type UnlinkDiscordResult =
+  | "ok"
+  // Discord is the only way into the account: unlinking would lock it out.
+  | "only_login"
+  | "not_linked"
+  | "banned"
+  | "rate_limited"
+  | "logged_out"
+  | "failed";
+
+// DELETE /users/@me/discord. The API refuses when Discord is the account's
+// only sign-in, so the player can never lock themselves out.
+export async function unlinkDiscord(): Promise<UnlinkDiscordResult> {
+  try {
+    const auth = await getAuthHeader();
+    if (!auth) return "logged_out";
+    const response = await fetch(`${getApiBase()}/users/@me/discord`, {
+      method: "DELETE",
+      headers: { Authorization: auth },
+    });
+    if (response.ok) return "ok";
+    if (response.status === 401) return "logged_out";
+    if (response.status === 429) return "rate_limited";
+    const body = await response.json().catch(() => null);
+    const reason = typeof body?.reason === "string" ? body.reason : "";
+    if (reason === "discord_only_login") return "only_login";
+    if (reason === "discord_not_linked") return "not_linked";
+    if (reason === "account_banned") return "banned";
+    return "failed";
+  } catch (e) {
+    console.error("unlinkDiscord: request failed", e);
+    return "failed";
+  }
+}
+
 export interface PrivateGameInfo {
   map: string;
   mode: string;

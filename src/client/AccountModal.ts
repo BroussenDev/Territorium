@@ -559,8 +559,8 @@ export class AccountModal extends BaseModal {
 
   // Discord link state, for accounts that signed up another way. Shown only
   // while no Discord account is linked: once one is, the account counts as a
-  // Discord account and its header names it. Like Steam, the link is
-  // permanent, so the warning sits under the button, before the click.
+  // Discord account and its header names it. Unlike Steam it can be
+  // unlinked later (Settings > Account and privacy), which the note says.
   // Not shown inside the desktop shell, which signs in through Steam.
   private renderDiscordLink(): TemplateResult {
     if (isDesktopShell() || this.userMeResponse?.user?.discord) return html``;
@@ -580,7 +580,7 @@ export class AccountModal extends BaseModal {
           >
         </button>
         <span class="text-white/40 text-xs text-center">
-          ${translateText("account_modal.link_discord_permanent")}
+          ${translateText("account_modal.link_discord_unlink_later")}
         </span>
       </div>
     `;
