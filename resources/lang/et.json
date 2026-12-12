@@ -1699,6 +1699,8 @@
     "under_attack": "Teid rünnatakse. Hoidke vägesid piiril, mida rünnatakse."
   },
   "gamepad": {
+    "disconnected_online": "Kontroller ühendus katkes. Mäng jätkub: ühenda see uuesti või lülitu hiirele.",
+    "disconnected_paused": "Kontroller ühendus katkes. Mäng on peatatud: ühenda see uuesti või jätka hiirega.",
     "hint_back": "Tagasi",
     "hint_build": "Ehita",
     "hint_cancel": "Tühista",
@@ -3139,9 +3141,11 @@
     "low_stock": "Seni {count}. Poes on veel avastada.",
     "missing": "Puudub:",
     "more_missing": "+{count} veel",
+    "new_badge": "Uus",
     "no_match": "Ükski ese ei sobi. Proovi teisi filtreid.",
     "not_owned": "Pole sinu oma",
     "nothing_equipped": "Midagi pole veel varustatud",
+    "obtained_on": "Saadud {date}",
     "outfit_n": "Komplekt {n}",
     "outfit_name_placeholder": "Komplekti nimi",
     "outfit_rename": "Nimeta komplekt ümber",

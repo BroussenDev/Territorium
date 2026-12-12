@@ -1699,6 +1699,8 @@
     "under_attack": "Du bliver angrebet. Hold tropper ved grænsen, der bliver ramt."
   },
   "gamepad": {
+    "disconnected_online": "Controller frakoblet. Spillet fortsætter: tilslut den igen, eller skift til musen.",
+    "disconnected_paused": "Controller frakoblet. Spillet er sat på pause: tilslut den igen, eller fortsæt med musen.",
     "hint_back": "Tilbage",
     "hint_build": "Byg",
     "hint_cancel": "Annuller",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} indtil videre. Der er mere at finde i butikken.",
     "missing": "Mangler:",
     "more_missing": "+{count} mere",
+    "new_badge": "Ny",
     "no_match": "Ingen genstande passer. Prøv andre filtre.",
     "not_owned": "Ikke ejet",
     "nothing_equipped": "Intet udstyret endnu",
+    "obtained_on": "Opnået {date}",
     "outfit_n": "Outfit {n}",
     "outfit_name_placeholder": "Outfittets navn",
     "outfit_rename": "Omdøb outfit",

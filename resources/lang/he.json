@@ -1699,6 +1699,8 @@
     "under_attack": "אתה מותקף. השאר חיילים על הגבול שמותקף."
   },
   "gamepad": {
+    "disconnected_online": "הבקר נותק. המשחק נמשך: חבר אותו מחדש, או עבור לעכבר.",
+    "disconnected_paused": "הבקר נותק. המשחק מושהה: חבר אותו מחדש, או המשך עם העכבר.",
     "hint_back": "חזרה",
     "hint_build": "בנייה",
     "hint_cancel": "ביטול",
@@ -3139,9 +3141,11 @@
     "low_stock": "עד כה {count}. בחנות יש עוד הרבה לגלות.",
     "missing": "חסרים:",
     "more_missing": "עוד {count}",
+    "new_badge": "חדש",
     "no_match": "אף פריט לא תואם. נסה מסננים אחרים.",
     "not_owned": "לא ברשותך",
     "nothing_equipped": "עדיין לא מצוייד דבר",
+    "obtained_on": "התקבל ב-{date}",
     "outfit_n": "תלבושת {n}",
     "outfit_name_placeholder": "שם התלבושת",
     "outfit_rename": "שינוי שם תלבושת",

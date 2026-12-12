@@ -1699,6 +1699,8 @@
     "under_attack": "You are under attack. Keep troops on the border being hit."
   },
   "gamepad": {
+    "disconnected_online": "Controller disconnected. The game goes on: reconnect it, or switch to the mouse.",
+    "disconnected_paused": "Controller disconnected. The game is paused: reconnect it, or keep playing with the mouse.",
     "hint_back": "Back",
     "hint_build": "Build",
     "hint_cancel": "Cancel",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} so far. There is more to find in the store.",
     "missing": "Missing:",
     "more_missing": "+{count} more",
+    "new_badge": "New",
     "no_match": "No item matches. Try other filters.",
     "not_owned": "Not owned",
     "nothing_equipped": "Nothing equipped yet",
+    "obtained_on": "Obtained {date}",
     "outfit_n": "Outfit {n}",
     "outfit_name_placeholder": "Outfit name",
     "outfit_rename": "Rename outfit",

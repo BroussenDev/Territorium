@@ -1699,6 +1699,8 @@
     "under_attack": "攻撃を受けています。攻撃されている国境に兵を残しましょう。"
   },
   "gamepad": {
+    "disconnected_online": "コントローラーが切断されました。ゲームは続行中です。再接続するか、マウスに切り替えてください。",
+    "disconnected_paused": "コントローラーが切断されました。ゲームは一時停止中です。再接続するか、マウスで続けてください。",
     "hint_back": "戻る",
     "hint_build": "建設",
     "hint_cancel": "キャンセル",
@@ -3139,9 +3141,11 @@
     "low_stock": "今のところ {count} 個。ストアにはまだ見つけられるものがあります。",
     "missing": "未所持:",
     "more_missing": "ほか {count} 件",
+    "new_badge": "新着",
     "no_match": "一致するアイテムがありません。別のフィルターを試してください。",
     "not_owned": "未所持",
     "nothing_equipped": "まだ何も装備していません",
+    "obtained_on": "{date} に入手",
     "outfit_n": "コーデ {n}",
     "outfit_name_placeholder": "コーデ名",
     "outfit_rename": "コーデ名を変更",

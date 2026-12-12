@@ -1699,6 +1699,8 @@
     "under_attack": "Te están atacando. Mantén tropas en la frontera que recibe el ataque."
   },
   "gamepad": {
+    "disconnected_online": "Mando desconectado. La partida sigue: vuelve a conectarlo o cambia al ratón.",
+    "disconnected_paused": "Mando desconectado. La partida está en pausa: vuelve a conectarlo o sigue jugando con el ratón.",
     "hint_back": "Atrás",
     "hint_build": "Construir",
     "hint_cancel": "Cancelar",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} por ahora. Hay más por descubrir en la tienda.",
     "missing": "Faltan:",
     "more_missing": "+{count} más",
+    "new_badge": "Nuevo",
     "no_match": "Ningún objeto coincide. Prueba otros filtros.",
     "not_owned": "No lo tienes",
     "nothing_equipped": "Nada equipado todavía",
+    "obtained_on": "Obtenido el {date}",
     "outfit_n": "Conjunto {n}",
     "outfit_name_placeholder": "Nombre del conjunto",
     "outfit_rename": "Renombrar conjunto",

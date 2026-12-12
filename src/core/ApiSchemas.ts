@@ -249,6 +249,10 @@ export const UserMeResponseSchema = z.object({
     // null both mean a rename is allowed.
     nextUsernameChangeAt: z.iso.datetime().nullable().optional(),
     flares: z.string().array().optional(),
+    // When the player obtained each owned item (ms since epoch), by flare.
+    // Optional: older servers do not send it, and free or clan items have no
+    // date.
+    flareDates: z.record(z.string(), z.number()).optional(),
     achievements: z.object({
       singleplayerMap: z.array(SingleplayerMapAchievementSchema),
       // Optional with a default rather than required: prod and staging deploy

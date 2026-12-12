@@ -1699,6 +1699,8 @@
     "under_attack": "Sie werden angegriffen. Halten Sie Truppen an der getroffenen Grenze."
   },
   "gamepad": {
+    "disconnected_online": "Controller getrennt. Das Spiel läuft weiter: Verbinde ihn erneut oder wechsle zur Maus.",
+    "disconnected_paused": "Controller getrennt. Das Spiel ist pausiert: Verbinde ihn erneut oder spiele mit der Maus weiter.",
     "hint_back": "Zurück",
     "hint_build": "Bauen",
     "hint_cancel": "Abbrechen",
@@ -3139,9 +3141,11 @@
     "low_stock": "Bisher {count}. Im Shop gibt es noch mehr zu entdecken.",
     "missing": "Fehlend:",
     "more_missing": "+{count} weitere",
+    "new_badge": "Neu",
     "no_match": "Kein Gegenstand passt. Probiere andere Filter.",
     "not_owned": "Nicht im Besitz",
     "nothing_equipped": "Noch nichts ausgerüstet",
+    "obtained_on": "Erhalten am {date}",
     "outfit_n": "Outfit {n}",
     "outfit_name_placeholder": "Name des Outfits",
     "outfit_rename": "Outfit umbenennen",

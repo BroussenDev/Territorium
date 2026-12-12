@@ -1699,6 +1699,8 @@
     "under_attack": "你正遭到进攻。在被攻击的边境保留部队。"
   },
   "gamepad": {
+    "disconnected_online": "手柄已断开连接。游戏继续进行：请重新连接，或切换到鼠标。",
+    "disconnected_paused": "手柄已断开连接。游戏已暂停：请重新连接，或改用鼠标继续。",
     "hint_back": "返回",
     "hint_build": "建造",
     "hint_cancel": "取消",
@@ -3139,9 +3141,11 @@
     "low_stock": "目前 {count} 件。商店里还有更多等你发现。",
     "missing": "缺少：",
     "more_missing": "还有 {count} 件",
+    "new_badge": "新",
     "no_match": "没有匹配的物品。试试其他筛选。",
     "not_owned": "未拥有",
     "nothing_equipped": "尚未装备任何物品",
+    "obtained_on": "获得于 {date}",
     "outfit_n": "套装 {n}",
     "outfit_name_placeholder": "套装名称",
     "outfit_rename": "重命名套装",

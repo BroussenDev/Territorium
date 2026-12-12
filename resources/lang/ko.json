@@ -1699,6 +1699,8 @@
     "under_attack": "공격을 받고 있습니다. 공격당하는 국경에 병력을 유지하세요."
   },
   "gamepad": {
+    "disconnected_online": "컨트롤러 연결이 끊겼습니다. 게임은 계속됩니다. 다시 연결하거나 마우스로 전환하세요.",
+    "disconnected_paused": "컨트롤러 연결이 끊겼습니다. 게임이 일시정지되었습니다. 다시 연결하거나 마우스로 계속하세요.",
     "hint_back": "뒤로",
     "hint_build": "건설",
     "hint_cancel": "취소",
@@ -3139,9 +3141,11 @@
     "low_stock": "지금까지 {count}개. 상점에 더 찾아볼 것이 있어요.",
     "missing": "없는 것:",
     "more_missing": "{count}개 더",
+    "new_badge": "신규",
     "no_match": "일치하는 아이템이 없어요. 다른 필터를 써 보세요.",
     "not_owned": "미보유",
     "nothing_equipped": "아직 장착한 것이 없어요",
+    "obtained_on": "{date} 획득",
     "outfit_n": "코디 {n}",
     "outfit_name_placeholder": "코디 이름",
     "outfit_rename": "코디 이름 바꾸기",

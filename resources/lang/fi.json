@@ -1699,6 +1699,8 @@
     "under_attack": "Sinua hyökätään. Pidä joukkoja rajalla, johon isketään."
   },
   "gamepad": {
+    "disconnected_online": "Ohjain irrotettiin. Peli jatkuu: yhdistä ohjain uudelleen tai siirry hiireen.",
+    "disconnected_paused": "Ohjain irrotettiin. Peli on tauolla: yhdistä ohjain uudelleen tai jatka hiirellä.",
     "hint_back": "Takaisin",
     "hint_build": "Rakenna",
     "hint_cancel": "Peruuta",
@@ -3139,9 +3141,11 @@
     "low_stock": "Toistaiseksi {count}. Kaupasta löytyy lisää.",
     "missing": "Puuttuu:",
     "more_missing": "+{count} lisää",
+    "new_badge": "Uusi",
     "no_match": "Mikään kohde ei täsmää. Kokeile muita suodattimia.",
     "not_owned": "Ei omistettu",
     "nothing_equipped": "Ei vielä mitään varustettuna",
+    "obtained_on": "Saatu {date}",
     "outfit_n": "Asu {n}",
     "outfit_name_placeholder": "Asun nimi",
     "outfit_rename": "Nimeä asu uudelleen",

@@ -1699,6 +1699,8 @@
     "under_attack": "Jesteś atakowany. Utrzymaj wojska na granicy, która jest atakowana."
   },
   "gamepad": {
+    "disconnected_online": "Kontroler odłączony. Gra trwa dalej: podłącz go ponownie lub przełącz się na mysz.",
+    "disconnected_paused": "Kontroler odłączony. Gra jest wstrzymana: podłącz go ponownie lub graj dalej myszą.",
     "hint_back": "Wstecz",
     "hint_build": "Buduj",
     "hint_cancel": "Anuluj",
@@ -3139,9 +3141,11 @@
     "low_stock": "Na razie {count}. W sklepie jest jeszcze sporo do odkrycia.",
     "missing": "Brakuje:",
     "more_missing": "jeszcze {count}",
+    "new_badge": "Nowe",
     "no_match": "Żaden przedmiot nie pasuje. Spróbuj innych filtrów.",
     "not_owned": "Nie posiadasz",
     "nothing_equipped": "Nic jeszcze nie założono",
+    "obtained_on": "Zdobyto {date}",
     "outfit_n": "Zestaw {n}",
     "outfit_name_placeholder": "Nazwa zestawu",
     "outfit_rename": "Zmień nazwę zestawu",

@@ -1699,6 +1699,8 @@
     "under_attack": "Ste napadnutí. Udržiavajte jednotky na hranici, na ktorú sa útočí."
   },
   "gamepad": {
+    "disconnected_online": "Ovládač odpojený. Hra pokračuje: znova ho pripojte, alebo prepnite na myš.",
+    "disconnected_paused": "Ovládač odpojený. Hra je pozastavená: znova ho pripojte, alebo pokračujte myšou.",
     "hint_back": "Späť",
     "hint_build": "Stavať",
     "hint_cancel": "Zrušiť",
@@ -3139,9 +3141,11 @@
     "low_stock": "Zatiaľ {count}. V obchode je ešte čo objavovať.",
     "missing": "Chýba:",
     "more_missing": "+{count} ďalších",
+    "new_badge": "Nové",
     "no_match": "Žiadna položka nezodpovedá. Skús iné filtre.",
     "not_owned": "Nevlastníš",
     "nothing_equipped": "Zatiaľ nič nevybavené",
+    "obtained_on": "Získané {date}",
     "outfit_n": "Outfit {n}",
     "outfit_name_placeholder": "Názov outfitu",
     "outfit_rename": "Premenovať outfit",

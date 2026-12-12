@@ -1699,6 +1699,8 @@
     "under_attack": "Du blir attackerad. Håll trupper vid gränsen som träffas."
   },
   "gamepad": {
+    "disconnected_online": "Handkontrollen kopplades ur. Spelet fortsätter: anslut den igen eller byt till musen.",
+    "disconnected_paused": "Handkontrollen kopplades ur. Spelet är pausat: anslut den igen eller fortsätt med musen.",
     "hint_back": "Tillbaka",
     "hint_build": "Bygg",
     "hint_cancel": "Avbryt",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} hittills. Det finns mer att upptäcka i butiken.",
     "missing": "Saknas:",
     "more_missing": "+{count} till",
+    "new_badge": "Ny",
     "no_match": "Inget föremål matchar. Prova andra filter.",
     "not_owned": "Inte ägd",
     "nothing_equipped": "Inget utrustat ännu",
+    "obtained_on": "Erhållen {date}",
     "outfit_n": "Outfit {n}",
     "outfit_name_placeholder": "Outfitens namn",
     "outfit_rename": "Byt namn på outfit",

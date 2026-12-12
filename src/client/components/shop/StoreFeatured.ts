@@ -185,10 +185,34 @@ export function shelfCard(
   </div>`;
 }
 
-/** Cards per shelf: a couple of full rows on a wide screen. */
-const SHELF_MAX = 10;
+/**
+ * A shelf is one row. The row holds 2, 3, 4 or 5 cards depending on the width
+ * (the same breakpoints as the grid below), so each card past the second only
+ * shows from the breakpoint that has room for it; the others are display:none
+ * (out of the tab order too), never a second row.
+ */
+const SHELF_ROW =
+  "grid grid-cols-2 items-stretch gap-3 pb-2 pt-1 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5";
+const SHELF_SLOT = [
+  "",
+  "",
+  "hidden sm:block",
+  "hidden lg:block",
+  "hidden 2xl:block",
+];
+// Many cards, equal size, wrapping rows (used where every card matters: the
+// missing pieces of a set).
 const SHELF_GRID =
-  "grid grid-cols-2 gap-3 pb-2 pt-1 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5";
+  "grid grid-cols-2 items-stretch gap-3 pb-2 pt-1 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5";
+
+/** A shelf card in its slot: only the first row's worth is shown. */
+function shelfSlots(cards: readonly TemplateResult[]): TemplateResult[] {
+  return cards
+    .slice(0, SHELF_SLOT.length)
+    .map(
+      (card, i) => html`<div class="min-w-0 ${SHELF_SLOT[i]}">${card}</div>`,
+    );
+}
 
 /** A titled shelf: a wrapping grid (no sideways scrolling), capped to two rows. */
 export function shelf(
@@ -202,7 +226,7 @@ export function shelf(
       <h3 class="font-display text-xl font-bold text-white">${title}</h3>
       ${note ?? nothing}
     </div>
-    <div data-shelf-grid class=${SHELF_GRID}>${cards.slice(0, SHELF_MAX)}</div>
+    <div data-shelf-grid class=${SHELF_ROW}>${shelfSlots(cards)}</div>
   </section>`;
 }
 
@@ -433,10 +457,10 @@ export function featuredTab(
         ${translateText("storefront.wishlist_title")}
       </h3>
       ${extras.wishlistGroups.length > 0
-        ? html`<div data-shelf-grid class=${SHELF_GRID}>
-            ${extras.wishlistGroups
-              .slice(0, SHELF_MAX)
-              .map((group) => shelfCard(group, view))}
+        ? html`<div data-shelf-grid class=${SHELF_ROW}>
+            ${shelfSlots(
+              extras.wishlistGroups.map((group) => shelfCard(group, view)),
+            )}
           </div>`
         : html`<p data-wishlist-empty class="px-1 text-sm text-white/60">
             ${translateText("storefront.wishlist_empty")}

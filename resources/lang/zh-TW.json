@@ -1699,6 +1699,8 @@
     "under_attack": "你正遭到進攻。在被攻擊的邊境保留部隊。"
   },
   "gamepad": {
+    "disconnected_online": "手把已中斷連線。遊戲繼續進行：請重新連線，或切換到滑鼠。",
+    "disconnected_paused": "手把已中斷連線。遊戲已暫停：請重新連線，或改用滑鼠繼續。",
     "hint_back": "返回",
     "hint_build": "建造",
     "hint_cancel": "取消",
@@ -3139,9 +3141,11 @@
     "low_stock": "目前 {count} 件。商店裡還有更多等你發現。",
     "missing": "缺少：",
     "more_missing": "還有 {count} 件",
+    "new_badge": "新",
     "no_match": "沒有符合的物品。試試其他篩選。",
     "not_owned": "未擁有",
     "nothing_equipped": "尚未裝備任何物品",
+    "obtained_on": "獲得於 {date}",
     "outfit_n": "套裝 {n}",
     "outfit_name_placeholder": "套裝名稱",
     "outfit_rename": "重新命名套裝",

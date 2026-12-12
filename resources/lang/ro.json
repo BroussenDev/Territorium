@@ -1699,6 +1699,8 @@
     "under_attack": "Sunteți atacat. Păstrați trupe la granița atacată."
   },
   "gamepad": {
+    "disconnected_online": "Controler deconectat. Jocul continuă: reconectează-l sau treci la mouse.",
+    "disconnected_paused": "Controler deconectat. Jocul este pus pe pauză: reconectează-l sau continuă cu mouse-ul.",
     "hint_back": "Înapoi",
     "hint_build": "Construiește",
     "hint_cancel": "Anulează",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} până acum. În magazin mai ai de descoperit.",
     "missing": "Lipsesc:",
     "more_missing": "încă {count}",
+    "new_badge": "Nou",
     "no_match": "Niciun obiect nu se potrivește. Încearcă alte filtre.",
     "not_owned": "Nedeținut",
     "nothing_equipped": "Nimic echipat încă",
+    "obtained_on": "Obținut pe {date}",
     "outfit_n": "Ținuta {n}",
     "outfit_name_placeholder": "Numele ținutei",
     "outfit_rename": "Redenumește ținuta",

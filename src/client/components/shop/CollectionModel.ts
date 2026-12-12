@@ -123,6 +123,41 @@ export const DEFAULT_QUERY: CollectionQuery = {
 export interface QueryContext {
   isEquipped: (group: ItemGroup) => boolean;
   nameOf: (item: ResolvedCosmetic) => string;
+  /**
+   * When the player obtained the group (ms since epoch), or null when unknown
+   * (a free or clan item, or a server that sends no dates). The "recent" sort
+   * puts the newest first and falls back to catalogue order for the rest.
+   */
+  obtainedAt?: (group: ItemGroup) => number | null;
+}
+
+/** An item obtained this recently shows a "New" badge. */
+export const NEW_ITEM_DAYS = 7;
+
+/** Whether an acquisition date is recent enough for the "New" badge. */
+export function isNewlyObtained(
+  obtainedAt: number | null | undefined,
+  now: number = Date.now(),
+): boolean {
+  return (
+    typeof obtainedAt === "number" &&
+    obtainedAt <= now &&
+    now - obtainedAt < NEW_ITEM_DAYS * 24 * 60 * 60 * 1000
+  );
+}
+
+/** The date a group was obtained: the earliest among its owned variants. */
+export function groupObtainedAt(
+  group: ItemGroup,
+  flareDates: Readonly<Record<string, number>> | undefined,
+): number | null {
+  if (flareDates === undefined) return null;
+  let found: number | null = null;
+  for (const item of group) {
+    const at = flareDates[item.key];
+    if (typeof at === "number" && (found === null || at < found)) found = at;
+  }
+  return found;
 }
 
 function normalise(text: string): string {
@@ -131,9 +166,10 @@ function normalise(text: string): string {
 
 /**
  * Applies search, rarity filter, "equipped only" and the sort order. The input
- * order is the catalogue order: "recent" shows the newest catalogue entries
- * first (the catalogue is append-only), "rarity" the rarest first, "name"
- * A to Z. Ties keep catalogue order, so the result is stable.
+ * order is the catalogue order: "recent" shows what the player obtained last
+ * first (the catalogue's newest entries first for items with no date),
+ * "rarity" the rarest first, "name" A to Z. Ties keep catalogue order, so the
+ * result is stable.
  */
 export function queryGroups(
   groups: readonly ItemGroup[],
@@ -142,7 +178,11 @@ export function queryGroups(
 ): ItemGroup[] {
   const needle = normalise(query.search);
   const indexed = groups
-    .map((group, index) => ({ group, index }))
+    .map((group, index) => ({
+      group,
+      index,
+      at: context.obtainedAt?.(group) ?? null,
+    }))
     .filter(({ group }) => {
       const head = group[0];
       if (query.rarities.size > 0 && !query.rarities.has(rarityOf(head))) {
@@ -156,7 +196,14 @@ export function queryGroups(
       );
     });
   indexed.sort((a, b) => {
-    if (query.sort === "recent") return b.index - a.index;
+    if (query.sort === "recent") {
+      // Newest acquisition first; items with no date come after the dated
+      // ones, newest catalogue entry first.
+      if (a.at !== null && b.at !== null && a.at !== b.at) return b.at - a.at;
+      if (a.at !== null && b.at === null) return -1;
+      if (a.at === null && b.at !== null) return 1;
+      return b.index - a.index;
+    }
     if (query.sort === "rarity") {
       return (
         rarityRank(rarityOf(b.group[0])) - rarityRank(rarityOf(a.group[0])) ||

@@ -102,6 +102,9 @@ export class CloseViewEvent implements GameEvent {
 /** Escape (or its rebound key) pressed with nothing left to close. */
 export class ToggleGameMenuEvent implements GameEvent {}
 
+/** The controller that was playing the match was disconnected. */
+export class GamepadDisconnectedEvent implements GameEvent {}
+
 export class RefreshGraphicsEvent implements GameEvent {}
 
 export class ToggleRenderDebugGuiEvent implements GameEvent {}
@@ -382,6 +385,7 @@ export class InputHandler {
       toggleGameMenu: () => this.eventBus.emit(new ToggleGameMenuEvent()),
       boatAttack: () => this.eventBus.emit(new DoBoatAttackEvent()),
       setAlternateView: (on) => this.eventBus.emit(new AlternateViewEvent(on)),
+      padDisconnected: () => this.eventBus.emit(new GamepadDisconnectedEvent()),
     });
   }
 

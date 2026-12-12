@@ -1699,6 +1699,8 @@
     "under_attack": "Támadás alatt áll. Tartson csapatokat a megtámadott határon."
   },
   "gamepad": {
+    "disconnected_online": "Kontroller leválasztva. A játék folytatódik: csatlakoztasd újra, vagy válts egérre.",
+    "disconnected_paused": "Kontroller leválasztva. A játék szünetel: csatlakoztasd újra, vagy folytasd egérrel.",
     "hint_back": "Vissza",
     "hint_build": "Építés",
     "hint_cancel": "Mégse",
@@ -3139,9 +3141,11 @@
     "low_stock": "Eddig {count}. Az áruházban még sok mindent felfedezhetsz.",
     "missing": "Hiányzik:",
     "more_missing": "+{count} további",
+    "new_badge": "Új",
     "no_match": "Egy tárgy sem egyezik. Próbálj más szűrőket.",
     "not_owned": "Nincs meg",
     "nothing_equipped": "Még nincs semmi felszerelve",
+    "obtained_on": "Megszerezve: {date}",
     "outfit_n": "{n}. szett",
     "outfit_name_placeholder": "A szett neve",
     "outfit_rename": "Szett átnevezése",

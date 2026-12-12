@@ -40,6 +40,8 @@ import {
   CollectionQuery,
   DEFAULT_QUERY,
   featuredItems,
+  groupObtainedAt,
+  isNewlyObtained,
   ItemGroup,
   newlyOwned,
   ownedGroups,
@@ -433,11 +435,20 @@ export class InventoryModal extends BaseModal {
 
   private nameOf = (item: ResolvedCosmetic) => cosmeticDisplayName(item);
 
+  /** When each owned item was obtained, as the server sends it (may be empty). */
+  private flareDates(): Readonly<Record<string, number>> | undefined {
+    return this.userMeResponse === false
+      ? undefined
+      : this.userMeResponse.player.flareDates;
+  }
+
   private visibleGroups(category: CollectionCategory): ItemGroup[] {
     const keys = this.equippedKeys(category);
     const context = {
       isEquipped: (group: ItemGroup) => group.some((i) => keys.has(i.key)),
       nameOf: this.nameOf,
+      obtainedAt: (group: ItemGroup) =>
+        groupObtainedAt(group, this.flareDates()),
     };
     const result = queryGroups(this.groupsFor(category), this.query, context);
     if (category !== "flags") return result;
@@ -793,10 +804,13 @@ export class InventoryModal extends BaseModal {
     const keys = this.equippedKeys(category);
     const worn = group.find((i) => keys.has(i.key));
     const active = worn ?? group[0];
+    const obtainedAt = groupObtainedAt(group, this.flareDates());
     return html`<rarity-card
       .resolved=${active}
       .variants=${group}
       .activeVariantKey=${active.key}
+      .obtainedAt=${obtainedAt}
+      .isNew=${isNewlyObtained(obtainedAt)}
       .equipped=${worn !== undefined}
       .onActivate=${(item: ResolvedCosmetic) => this.toggleEquip(item)}
       .onVariantActivate=${(item: ResolvedCosmetic) => this.equipVariant(item)}

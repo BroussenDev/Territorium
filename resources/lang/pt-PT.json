@@ -1699,6 +1699,8 @@
     "under_attack": "Está a ser atacado. Mantenha tropas na fronteira atingida."
   },
   "gamepad": {
+    "disconnected_online": "Comando desligado. O jogo continua: volte a ligá-lo ou passe para o rato.",
+    "disconnected_paused": "Comando desligado. O jogo está em pausa: volte a ligá-lo ou continue com o rato.",
     "hint_back": "Voltar",
     "hint_build": "Construir",
     "hint_cancel": "Cancelar",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} até agora. Ainda há mais para descobrir na loja.",
     "missing": "Em falta:",
     "more_missing": "+{count} mais",
+    "new_badge": "Novo",
     "no_match": "Nenhum item corresponde. Experimenta outros filtros.",
     "not_owned": "Não possuído",
     "nothing_equipped": "Ainda nada equipado",
+    "obtained_on": "Obtido em {date}",
     "outfit_n": "Visual {n}",
     "outfit_name_placeholder": "Nome do visual",
     "outfit_rename": "Mudar o nome do visual",

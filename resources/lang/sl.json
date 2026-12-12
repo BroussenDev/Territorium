@@ -1699,6 +1699,8 @@
     "under_attack": "Napadeni ste. Ohranite vojsko na meji, ki je napadena."
   },
   "gamepad": {
+    "disconnected_online": "Krmilnik je odklopljen. Igra se nadaljuje: znova ga povežite ali preklopite na miško.",
+    "disconnected_paused": "Krmilnik je odklopljen. Igra je v premoru: znova ga povežite ali nadaljujte z miško.",
     "hint_back": "Nazaj",
     "hint_build": "Gradi",
     "hint_cancel": "Prekliči",
@@ -3139,9 +3141,11 @@
     "low_stock": "Zaenkrat {count}. V trgovini je še veliko za odkriti.",
     "missing": "Manjka:",
     "more_missing": "še {count}",
+    "new_badge": "Novo",
     "no_match": "Noben predmet ne ustreza. Poskusi z drugimi filtri.",
     "not_owned": "Ni v lasti",
     "nothing_equipped": "Še nič ni opremljeno",
+    "obtained_on": "Pridobljeno {date}",
     "outfit_n": "Obleka {n}",
     "outfit_name_placeholder": "Ime obleke",
     "outfit_rename": "Preimenuj obleko",

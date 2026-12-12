@@ -13,6 +13,7 @@ import { crazyGamesSDK } from "../../CrazyGamesSDK";
 import { isDesktopShell } from "../../DesktopShell";
 import { showInGameAlert, showInGameConfirm } from "../../InGameModal";
 import {
+  GamepadDisconnectedEvent,
   ToggleGameMenuEvent,
   TogglePauseIntentEvent,
 } from "../../InputHandler";
@@ -122,6 +123,23 @@ export class GameRightSidebar extends LitElement implements Controller {
       const menu = document.querySelector("settings-modal");
       if (menu instanceof SettingsModal && menu.isOpen) menu.closeModal();
       else this.onSettingsButtonClick();
+    });
+
+    // The controller that was playing went away. Alone (solo or training) the
+    // game pauses by opening its menu, which holds the pause until it closes;
+    // in an online match nobody can pause for the others, so the player only
+    // hears about it and can carry on with the mouse.
+    this.eventBus.on(GamepadDisconnectedEvent, () => {
+      const alone = this._isSinglePlayer && !this.game?.config()?.isReplay();
+      if (alone) {
+        const menu = document.querySelector("settings-modal");
+        if (!(menu instanceof SettingsModal && menu.isOpen)) {
+          this.onSettingsButtonClick();
+        }
+        showToast(translateText("gamepad.disconnected_paused"), "red", 8000);
+      } else {
+        showToast(translateText("gamepad.disconnected_online"), "red", 8000);
+      }
     });
 
     this.eventBus.on(TogglePauseIntentEvent, () => {

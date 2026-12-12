@@ -240,6 +240,15 @@ describe("StoreModal storefront", () => {
       await openStore();
       expect(store!.querySelector("[data-shelf-scroller]")).toBeNull();
       expect(store!.querySelector("[data-shelf-grid]")).toBeTruthy();
+      // One row: never more cards than the widest row holds (5), and every
+      // card past the second is hidden until its breakpoint has room.
+      for (const grid of store!.querySelectorAll("[data-shelf-grid]")) {
+        const slots = [...grid.children] as HTMLElement[];
+        expect(slots.length).toBeLessThanOrEqual(5);
+        slots.slice(2).forEach((slot) => {
+          expect(slot.className).toMatch(/hidden/);
+        });
+      }
     });
 
     it("never claims a saving the prices do not support", async () => {

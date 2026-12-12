@@ -54,6 +54,8 @@ export interface GameBindings {
   toggleGameMenu(): void;
   boatAttack(): void;
   setAlternateView(on: boolean): void;
+  /** The pad that was driving the match was unplugged or went to sleep. */
+  padDisconnected?(): void;
 }
 
 /** A pointer id that no real device uses. */
@@ -220,7 +222,14 @@ export class GamepadController {
     this.readSettings();
     this.manager.onFrame = this.onFrame;
     this.manager.onConnectionChange = (connected) => {
-      if (!connected) this.deactivate();
+      if (!connected) {
+        // Only a pad that was playing the match matters: one that was merely
+        // plugged in while the player used the mouse is not worth a pause.
+        const wasPlaying = this.padActive && this.game !== null;
+        const game = this.game;
+        this.deactivate();
+        if (wasPlaying) game?.padDisconnected?.();
+      }
     };
     this.manager.setEnabled(this.enabled);
     this.manager.start();

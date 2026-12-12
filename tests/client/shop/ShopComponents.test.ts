@@ -5,6 +5,8 @@ import {
   computeProgress,
   DEFAULT_QUERY,
   featuredItems,
+  groupObtainedAt,
+  isNewlyObtained,
   newlyOwned,
   queryGroups,
   setProgress,
@@ -187,6 +189,44 @@ describe("filters, sorting and search", () => {
     expect(keys("name")).toEqual(["skin:alpha", "skin:beta", "skin:gamma"]);
   });
 
+  it("sorts by the date the player obtained each item, newest first, undated items last", () => {
+    const dates: Record<string, number> = {
+      "skin:alpha": 3000,
+      "skin:beta": 9000,
+    };
+    const withDates = {
+      ...context(),
+      obtainedAt: (g: ItemGroup) => groupObtainedAt(g, dates),
+    };
+    const keys = queryGroups(
+      groups,
+      { ...DEFAULT_QUERY, sort: "recent" },
+      withDates,
+    ).map((g) => g[0].key);
+    // beta (9000), alpha (3000), then gamma (no date).
+    expect(keys).toEqual(["skin:beta", "skin:alpha", "skin:gamma"]);
+  });
+
+  it("takes the earliest date among a group's variants", () => {
+    const variants = [catalogue[0], catalogue[1]];
+    expect(
+      groupObtainedAt(variants, {
+        [catalogue[0].key]: 500,
+        [catalogue[1].key]: 200,
+      }),
+    ).toBe(200);
+    expect(groupObtainedAt(variants, undefined)).toBeNull();
+    expect(groupObtainedAt(variants, {})).toBeNull();
+  });
+
+  it("calls an item new for a week", () => {
+    const now = 10 * 24 * 3600 * 1000;
+    expect(isNewlyObtained(now - 2 * 24 * 3600 * 1000, now)).toBe(true);
+    expect(isNewlyObtained(now - 8 * 24 * 3600 * 1000, now)).toBe(false);
+    expect(isNewlyObtained(null, now)).toBe(false);
+    expect(isNewlyObtained(now + 1000, now)).toBe(false);
+  });
+
   it("filters by rarity, equipped only and search", () => {
     const run = (q: Partial<typeof DEFAULT_QUERY>, eq: string[] = []) =>
       queryGroups(
@@ -283,6 +323,17 @@ describe("RarityCard", () => {
       el.querySelector("[data-rarity-card]")!.getAttribute("data-rarity"),
     ).toBe("epic");
     expect(el.querySelector('[data-rarity-badge="owned"]')).toBeTruthy();
+  });
+
+  it("shows when the item was obtained and a New badge for a fresh one", async () => {
+    await render({ obtainedAt: Date.UTC(2026, 11, 1), isNew: true });
+    expect(el.querySelector("[data-rarity-obtained]")).toBeTruthy();
+    expect(el.querySelector('[data-rarity-badge="new"]')).toBeTruthy();
+    // The owned/equipped badge is still there next to it.
+    expect(el.querySelector('[data-rarity-badge="owned"]')).toBeTruthy();
+    await render({ obtainedAt: null, isNew: false });
+    expect(el.querySelector("[data-rarity-obtained]")).toBeNull();
+    expect(el.querySelector('[data-rarity-badge="new"]')).toBeNull();
   });
 
   it("marks the equipped card as pressed", async () => {

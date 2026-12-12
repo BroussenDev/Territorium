@@ -1699,6 +1699,8 @@
     "under_attack": "Je wordt aangevallen. Houd troepen aan de grens die wordt geraakt."
   },
   "gamepad": {
+    "disconnected_online": "Controller losgekoppeld. Het spel gaat door: koppel hem opnieuw aan of schakel over naar de muis.",
+    "disconnected_paused": "Controller losgekoppeld. Het spel is gepauzeerd: koppel hem opnieuw aan of speel verder met de muis.",
     "hint_back": "Terug",
     "hint_build": "Bouwen",
     "hint_cancel": "Annuleren",
@@ -3139,9 +3141,11 @@
     "low_stock": "Tot nu toe {count}. In de winkel is nog meer te ontdekken.",
     "missing": "Ontbreekt:",
     "more_missing": "+{count} meer",
+    "new_badge": "Nieuw",
     "no_match": "Geen item komt overeen. Probeer andere filters.",
     "not_owned": "Niet in bezit",
     "nothing_equipped": "Nog niets uitgerust",
+    "obtained_on": "Verkregen op {date}",
     "outfit_n": "Outfit {n}",
     "outfit_name_placeholder": "Naam van de outfit",
     "outfit_rename": "Outfit hernoemen",

@@ -1699,6 +1699,8 @@
     "under_attack": "Napadnuti ste. Držite vojsku na granici koja je pogođena."
   },
   "gamepad": {
+    "disconnected_online": "Kontroler je isključen. Igra se nastavlja: ponovo ga povežite ili pređite na miš.",
+    "disconnected_paused": "Kontroler je isključen. Igra je pauzirana: ponovo ga povežite ili nastavite mišem.",
     "hint_back": "Nazad",
     "hint_build": "Izgradi",
     "hint_cancel": "Odustani",
@@ -3139,9 +3141,11 @@
     "low_stock": "Za sada {count}. U trgovini ima još toga za otkriti.",
     "missing": "Nedostaje:",
     "more_missing": "još {count}",
+    "new_badge": "Novo",
     "no_match": "Nijedan predmet ne odgovara. Probaj druge filtere.",
     "not_owned": "Nemaš",
     "nothing_equipped": "Još ništa nije opremljeno",
+    "obtained_on": "Dobijeno {date}",
     "outfit_n": "Odjeća {n}",
     "outfit_name_placeholder": "Naziv odjeće",
     "outfit_rename": "Preimenuj odjeću",

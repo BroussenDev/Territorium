@@ -1699,6 +1699,8 @@
     "under_attack": "Vi estas atakata. Konservu trupojn ĉe la limo, kiu estas trafata."
   },
   "gamepad": {
+    "disconnected_online": "Regilo malkonektita. La ludo daŭras: rekonektu ĝin, aŭ ŝanĝu al la muso.",
+    "disconnected_paused": "Regilo malkonektita. La ludo estas paŭzigita: rekonektu ĝin, aŭ daŭrigu per la muso.",
     "hint_back": "Reen",
     "hint_build": "Konstrui",
     "hint_cancel": "Nuligi",
@@ -3139,9 +3141,11 @@
     "low_stock": "Ĝis nun {count}. En la vendejo ankoraŭ estas multe por malkovri.",
     "missing": "Mankas:",
     "more_missing": "+{count} pliaj",
+    "new_badge": "Nova",
     "no_match": "Neniu objekto kongruas. Provu aliajn filtrilojn.",
     "not_owned": "Ne posedata",
     "nothing_equipped": "Ankoraŭ nenio ekipita",
+    "obtained_on": "Akirita je {date}",
     "outfit_n": "Vestaro {n}",
     "outfit_name_placeholder": "Nomo de la vestaro",
     "outfit_rename": "Renomi vestaron",

@@ -1699,6 +1699,8 @@
     "under_attack": "Kamu sedang diserang. Pertahankan pasukan di perbatasan yang diserang."
   },
   "gamepad": {
+    "disconnected_online": "Pengontrol terputus. Permainan berlanjut: sambungkan kembali, atau beralih ke mouse.",
+    "disconnected_paused": "Pengontrol terputus. Permainan dijeda: sambungkan kembali, atau lanjutkan dengan mouse.",
     "hint_back": "Kembali",
     "hint_build": "Bangun",
     "hint_cancel": "Batal",
@@ -3139,9 +3141,11 @@
     "low_stock": "Sejauh ini {count}. Masih banyak yang bisa ditemukan di toko.",
     "missing": "Kurang:",
     "more_missing": "+{count} lagi",
+    "new_badge": "Baru",
     "no_match": "Tidak ada item yang cocok. Coba filter lain.",
     "not_owned": "Belum dimiliki",
     "nothing_equipped": "Belum ada yang terpasang",
+    "obtained_on": "Diperoleh pada {date}",
     "outfit_n": "Setelan {n}",
     "outfit_name_placeholder": "Nama setelan",
     "outfit_rename": "Ganti nama setelan",

@@ -1699,6 +1699,8 @@
     "under_attack": "Sei sotto attacco. Mantieni truppe sul confine colpito."
   },
   "gamepad": {
+    "disconnected_online": "Controller disconnesso. La partita continua: ricollegalo o passa al mouse.",
+    "disconnected_paused": "Controller disconnesso. La partita è in pausa: ricollegalo o continua con il mouse.",
     "hint_back": "Indietro",
     "hint_build": "Costruisci",
     "hint_cancel": "Annulla",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} finora. Nel negozio c'è ancora molto da scoprire.",
     "missing": "Mancano:",
     "more_missing": "altri {count}",
+    "new_badge": "Nuovo",
     "no_match": "Nessun oggetto corrisponde. Prova altri filtri.",
     "not_owned": "Non posseduto",
     "nothing_equipped": "Ancora nulla di equipaggiato",
+    "obtained_on": "Ottenuto il {date}",
     "outfit_n": "Outfit {n}",
     "outfit_name_placeholder": "Nome dell'outfit",
     "outfit_rename": "Rinomina outfit",

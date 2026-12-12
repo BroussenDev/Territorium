@@ -80,6 +80,7 @@ function bindings(canvas: HTMLElement): Record<string, any> {
     toggleGameMenu: vi.fn(),
     boatAttack: vi.fn(),
     setAlternateView: vi.fn(),
+    padDisconnected: vi.fn(),
   } as any;
 }
 
@@ -321,6 +322,23 @@ describe("GamepadController in a match", () => {
     press(pad, PadButton.RB, false);
     h.step();
     expect(game.setAlternateView).toHaveBeenLastCalledWith(false);
+  });
+
+  it("tells the match when the pad that was playing disconnects", () => {
+    activate();
+    expect(controller.isPadActive()).toBe(true);
+    // The pad goes away: the harness reports it as gone on the next frame.
+    h.pads[0] = null;
+    h.step();
+    expect(game.padDisconnected).toHaveBeenCalledTimes(1);
+    expect(controller.isPadActive()).toBe(false);
+  });
+
+  it("stays quiet when a pad that nobody was using disconnects", () => {
+    // Plugged in, never touched: the player is on the mouse.
+    h.pads[0] = null;
+    h.step();
+    expect(game.padDisconnected).not.toHaveBeenCalled();
   });
 
   it("a trusted mouse move hands control back to the mouse", () => {

@@ -1699,6 +1699,8 @@
     "under_attack": "Estás a ser atacado. Mantén tropas na fronteira atacada."
   },
   "gamepad": {
+    "disconnected_online": "Mando desconectado. A partida continúa: volve conectalo ou pasa ao rato.",
+    "disconnected_paused": "Mando desconectado. A partida está en pausa: volve conectalo ou continúa co rato.",
     "hint_back": "Atrás",
     "hint_build": "Construír",
     "hint_cancel": "Cancelar",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} por agora. Na tenda hai máis cousas por descubrir.",
     "missing": "Faltan:",
     "more_missing": "+{count} máis",
+    "new_badge": "Novo",
     "no_match": "Ningún obxecto coincide. Proba outros filtros.",
     "not_owned": "Non o tes",
     "nothing_equipped": "Aínda nada equipado",
+    "obtained_on": "Obtido o {date}",
     "outfit_n": "Conxunto {n}",
     "outfit_name_placeholder": "Nome do conxunto",
     "outfit_rename": "Cambiar o nome do conxunto",

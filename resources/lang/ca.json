@@ -1699,6 +1699,8 @@
     "under_attack": "Estàs sota atac. Mantín tropes a la frontera atacada."
   },
   "gamepad": {
+    "disconnected_online": "Comandament desconnectat. La partida continua: torna'l a connectar o canvia al ratolí.",
+    "disconnected_paused": "Comandament desconnectat. La partida està en pausa: torna'l a connectar o continua amb el ratolí.",
     "hint_back": "Enrere",
     "hint_build": "Construir",
     "hint_cancel": "Cancel·lar",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} de moment. A la botiga hi ha més coses per descobrir.",
     "missing": "Falten:",
     "more_missing": "+{count} més",
+    "new_badge": "Nou",
     "no_match": "Cap objecte coincideix. Prova altres filtres.",
     "not_owned": "No el tens",
     "nothing_equipped": "Encara res equipat",
+    "obtained_on": "Obtingut el {date}",
     "outfit_n": "Conjunt {n}",
     "outfit_name_placeholder": "Nom del conjunt",
     "outfit_rename": "Canvia el nom del conjunt",

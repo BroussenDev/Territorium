@@ -1,7 +1,7 @@
 import { html, LitElement, nothing, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ResolvedCosmetic, translateCosmetic } from "../../Cosmetics";
-import { translateText } from "../../Utils";
+import { currentLanguage, translateText } from "../../Utils";
 import {
   cosmeticDisplayName,
   cosmeticRarity,
@@ -50,7 +50,11 @@ if (typeof document !== "undefined" && !document.getElementById(STYLE_ID)) {
       from { transform: translateX(-120%) skewX(-15deg); }
       to { transform: translateX(260%) skewX(-15deg); }
     }
-    rarity-card { display: block; }
+    rarity-card { display: block; height: 100%; }
+    /* Same-height cards in a row: the art and name stay on top, the price and
+       the buttons sit at the bottom whatever the card holds in between. */
+    [data-rarity-card] [data-rarity-main] { flex: 1 1 auto; }
+    [data-rarity-card] [data-rarity-price] { margin-top: auto; }
     [data-rarity-card] {
       --rc: rgba(255,255,255,0.22);
       --rc-soft: rgba(255,255,255,0.05);
@@ -99,6 +103,10 @@ export class RarityCard extends LitElement {
   @property({ type: Boolean }) locked = false;
   @property({ type: Boolean }) interactive = true;
   @property({ type: Boolean }) hideNotOwned = false;
+  /** When the player obtained the item (ms since epoch); null when unknown. */
+  @property({ attribute: false }) obtainedAt: number | null = null;
+  /** Shows a "New" badge (obtained in the last days). */
+  @property({ type: Boolean }) isNew = false;
   /** Overrides the owned flag derived from the item's relationship. */
   @property({ attribute: false }) owned: boolean | null = null;
   @property({ attribute: false }) onActivate?: (r: ResolvedCosmetic) => void;
@@ -167,6 +175,17 @@ export class RarityCard extends LitElement {
   }
 
   private renderBadge(owned: boolean) {
+    if (this.isNew && owned) {
+      return html`<span
+          data-rarity-badge="new"
+          class="absolute right-2 top-2 z-[2] inline-flex items-center rounded-full bg-capital px-2 py-0.5 text-[11px] font-bold text-capital-ink shadow-lg"
+          >${translateText("shop.new_badge")}</span
+        >${this.renderBadgeMain(owned)}`;
+    }
+    return this.renderBadgeMain(owned);
+  }
+
+  private renderBadgeMain(owned: boolean) {
     if (this.equipped) {
       return html`<span
         data-rarity-badge="equipped"
@@ -217,6 +236,18 @@ export class RarityCard extends LitElement {
           style="color: var(--rc)"
           >${shopIcon("gem", "size-3.5")}${rarityLabel}</span
         >
+        ${this.obtainedAt !== null
+          ? html`<span
+              data-rarity-obtained
+              class="text-[11px] font-medium text-white/50"
+              >${translateText("shop.obtained_on", {
+                date: new Date(this.obtainedAt).toLocaleDateString(
+                  currentLanguage(),
+                  { day: "numeric", month: "short", year: "numeric" },
+                ),
+              })}</span
+            >`
+          : nothing}
       </span>
     `;
     return html`<div

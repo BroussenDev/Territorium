@@ -1699,6 +1699,8 @@
     "under_attack": "Vous êtes attaqué : gardez des troupes sur la frontière touchée."
   },
   "gamepad": {
+    "disconnected_online": "Manette déconnectée. La partie continue : reconnectez-la, ou passez à la souris.",
+    "disconnected_paused": "Manette déconnectée. La partie est en pause : reconnectez-la, ou continuez à la souris.",
     "hint_back": "Retour",
     "hint_build": "Construire",
     "hint_cancel": "Annuler",
@@ -3139,9 +3141,11 @@
     "low_stock": "{count} pour l'instant. Il y a encore à découvrir en boutique.",
     "missing": "Manquants :",
     "more_missing": "+{count} de plus",
+    "new_badge": "Nouveau",
     "no_match": "Aucun objet ne correspond. Essaie d'autres filtres.",
     "not_owned": "Non possédé",
     "nothing_equipped": "Rien d'équipé pour l'instant",
+    "obtained_on": "Obtenu le {date}",
     "outfit_n": "Tenue {n}",
     "outfit_name_placeholder": "Nom de la tenue",
     "outfit_rename": "Renommer la tenue",

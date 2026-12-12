@@ -1699,6 +1699,8 @@
     "under_attack": "Saldırı altındasınız. Vurulan sınırda birlikler bulundurun."
   },
   "gamepad": {
+    "disconnected_online": "Denetleyici bağlantısı kesildi. Oyun devam ediyor: yeniden bağlayın veya fareye geçin.",
+    "disconnected_paused": "Denetleyici bağlantısı kesildi. Oyun duraklatıldı: yeniden bağlayın veya fareyle devam edin.",
     "hint_back": "Geri",
     "hint_build": "İnşa et",
     "hint_cancel": "İptal",
@@ -3139,9 +3141,11 @@
     "low_stock": "Şimdilik {count}. Mağazada keşfedilecek daha çok şey var.",
     "missing": "Eksik:",
     "more_missing": "+{count} tane daha",
+    "new_badge": "Yeni",
     "no_match": "Eşleşen öğe yok. Başka filtreler dene.",
     "not_owned": "Sahip değilsin",
     "nothing_equipped": "Henüz hiçbir şey kuşanılmadı",
+    "obtained_on": "{date} tarihinde alındı",
     "outfit_n": "Kombin {n}",
     "outfit_name_placeholder": "Kombin adı",
     "outfit_rename": "Kombini yeniden adlandır",

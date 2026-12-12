@@ -1699,6 +1699,8 @@
     "under_attack": "Bạn đang bị tấn công. Giữ quân ở biên giới đang bị đánh."
   },
   "gamepad": {
+    "disconnected_online": "Tay cầm đã ngắt kết nối. Trò chơi vẫn tiếp tục: kết nối lại, hoặc chuyển sang chuột.",
+    "disconnected_paused": "Tay cầm đã ngắt kết nối. Trò chơi đã tạm dừng: kết nối lại, hoặc tiếp tục bằng chuột.",
     "hint_back": "Quay lại",
     "hint_build": "Xây dựng",
     "hint_cancel": "Hủy",
@@ -3139,9 +3141,11 @@
     "low_stock": "Hiện có {count}. Cửa hàng còn nhiều thứ để khám phá.",
     "missing": "Còn thiếu:",
     "more_missing": "thêm {count}",
+    "new_badge": "Mới",
     "no_match": "Không có vật phẩm phù hợp. Hãy thử bộ lọc khác.",
     "not_owned": "Chưa sở hữu",
     "nothing_equipped": "Chưa trang bị gì",
+    "obtained_on": "Nhận vào {date}",
     "outfit_n": "Bộ đồ {n}",
     "outfit_name_placeholder": "Tên bộ đồ",
     "outfit_rename": "Đổi tên bộ đồ",

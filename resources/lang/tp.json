@@ -218,6 +218,8 @@
     "under_attack": "ma sina li utala. o awen e kulupu tawa ma ni."
   },
   "gamepad": {
+    "disconnected_online": "ilo kontrol li weka. musi li tawa awen: o lawa e ilo kontrol sin, anu o ante tawa soweli lili.",
+    "disconnected_paused": "ilo kontrol li weka. musi li lape: o lawa e ilo kontrol sin, anu o musi kepeken soweli lili.",
     "hint_back": "tawa monsi",
     "hint_build": "pali",
     "hint_cancel": "ala",
@@ -825,9 +827,11 @@
     "low_stock": "ijo {count} li lon. ijo mute li lon esun.",
     "missing": "ijo ala:",
     "more_missing": "+{count}",
+    "new_badge": "sin",
     "no_match": "ijo ala li sama. o ante e kule.",
     "not_owned": "sina jo ala e ni",
     "nothing_equipped": "sina jo ala e ijo",
+    "obtained_on": "{date}",
     "outfit_n": "len {n}",
     "outfit_name_placeholder": "nimi pi len ni",
     "outfit_rename": "o ante e nimi",
